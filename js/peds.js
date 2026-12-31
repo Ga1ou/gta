@@ -1,6 +1,6 @@
 // ---------- Pedestrians ----------
-const NP=mob?46:80,PN=NP+24,peds=[];
-for(let i=0;i<PN;i++){const p={i:floor(rnd()*N),j:floor(rnd()*N),s:rnd()*200,d:rnd()<.5?1:-1,sp:rr(1.1,1.75),off:rr(-.8,.8),ph:rnd()*9,dx:0,dz:0,flee:0,cow:0,hup:0,stun:0,block:0,k:rr(.94,1.06),hp:60,down:null,st:newState(),A:0,pv:0,idle:null,it:rnd()*30};peds.push(p);if(i>=NP){p.npc=1;p.on=0;p.x=9e3;p.z=0}}
+const NP=mob?46:136,PN=NP+24,peds=[];{let s0=4711;const rx=()=>(s0=s0*16807%2147483647)/2147483647;
+for(let i=0;i<PN;i++){const rnd2=i<(mob?70:104)?rnd:rx,rr=(a,b)=>a+rnd2()*(b-a),p={i:floor(rnd2()*N),j:floor(rnd2()*N),s:rnd2()*200,d:rnd2()<.5?1:-1,sp:rr(1.1,1.75),off:rr(-.8,.8),ph:rnd2()*9,dx:0,dz:0,flee:0,cow:0,hup:0,stun:0,block:0,k:rr(.94,1.06),hp:60,down:null,st:newState(),A:0,pv:0,idle:null,it:rnd2()*30};peds.push(p);if(i>=NP){p.npc=1;p.on=0;p.x=9e3;p.z=0}}}
 const inCity=(x,z)=>max(abs(x),abs(z))<SHORE+60;
 function pedStep(dt){const L=C-R-4,PL=L*4,far=170,near=inCity(P.x,P.z);peds.forEach((p,i)=>{if(p.npc){npcStep(p,i,dt);return}if(p.down&&downStep(p,dt))return;
   let x0=rc(p.i)+C/2,z0=rc(p.j)+C/2;if(p.i<0||hypot(x0-P.x,z0-P.z)>far){if(!near){p.X=undefined;return}for(let q=0;q<4;q++){p.i=clamp(floor((P.x+(random()-.5)*250-rc(0))/C),0,N-1);p.j=clamp(floor((P.z+(random()-.5)*250-rc(0))/C),0,N-1);if(hypot(rc(p.i)+C/2-P.x,rc(p.j)+C/2-P.z)>62)break}Object.assign(p,{dx:0,dz:0,hp:60,flee:0,cow:0,hup:0,stun:0,hurtW:0,bruise:0,down:null,idle:null});p.st.w.length=0;p.st.act=null;return}

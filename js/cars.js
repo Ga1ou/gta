@@ -150,7 +150,7 @@ function ai(c,dt){const q=c.path;let t=q.slow?6.5:12.5;if(c.panic>0){c.panic-=dt
   if(c.sp<.4&&blk){c.wait+=dt;if(c.wait>7){c.ign=2.5;c.wait=0;if(random()<.4)horn(c)}}else c.wait=0;
   c.br=t<c.sp-.5;c.sp+=clamp(t-c.sp,-16*dt,5.5*dt);q.s+=c.sp*dt;if(q.s>=q.len){const o=q.s-q.len;c.path=q.next||turn(q);c.path.s=o}
   const w=c.path,u=clamp(w.s/w.len,0,1),e=1-u,x=e*e*w.p0[0]+2*e*u*w.p1[0]+u*u*w.p2[0],z=e*e*w.p0[1]+2*e*u*w.p1[1]+u*u*w.p2[1],hx=e*(w.p1[0]-w.p0[0])+u*(w.p2[0]-w.p1[0]),hz=e*(w.p1[1]-w.p0[1])+u*(w.p2[1]-w.p1[1]),nh=atan2(hx,hz);c.spin=angd(c.h,nh)/max(dt,.001)*.3;c.steer=clamp(angd(c.h,nh)*12,-1,1);c.h=nh;c.x=x;c.z=z;c.vx=sin(nh)*c.sp;c.vz=cos(nh)*c.sp}
-for(let i=0;i<30;i++){const c=new Car(['sedan','viper','taxi','van','sport','sedan'][i%6]);if(!place(c,0,0,0,400))c.x=9e3}
+for(let i=0;i<(mob?26:44);i++){const c=new Car(['sedan','viper','taxi','van','sport','sedan'][i%6]);if(!place(c,0,0,0,400))c.x=9e3}
 for(let i=0;i<11;i++){const c=new Scooter('scooter');if(!place(c,0,0,0,400))c.x=9e3}
 const parkAt=(i,j,ax,s,k,c)=>{const v=new Car(k,c),m=rc(j)+C/2+s;if(ax){v.x=m;v.z=rc(i)+7.7;v.h=PI/2*1}else{v.x=rc(i)-7.7;v.z=m;v.h=0}v.home=1;v.hx=v.x;v.hz=v.z;v.hh=v.h;return v};
 for(let n=0;n<22;n++)parkAt(floor(rr(0,N+1)),floor(rr(0,N)),rnd()<.5,rr(-16,16),pick(['sedan','viper','sport','van','taxi']));

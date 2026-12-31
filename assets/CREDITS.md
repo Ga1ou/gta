@@ -14,6 +14,7 @@
 | `asphalt_c.webp` | [asphalt_02](https://polyhaven.com/a/asphalt_02) | Rob Tuytel | CC0 |
 | `rooms.webp` (the rooms behind the windows) | [comfy_cafe](https://polyhaven.com/a/comfy_cafe), [bush_restaurant](https://polyhaven.com/a/bush_restaurant), [colorful_studio](https://polyhaven.com/a/colorful_studio), [provence_studio](https://polyhaven.com/a/provence_studio), [artist_workshop](https://polyhaven.com/a/artist_workshop), [reading_room](https://polyhaven.com/a/reading_room), [st_fagans_interior](https://polyhaven.com/a/st_fagans_interior), [vintage_measuring_lab](https://polyhaven.com/a/vintage_measuring_lab), [photo_studio_loft_hall](https://polyhaven.com/a/photo_studio_loft_hall), [hotel_room](https://polyhaven.com/a/hotel_room), [lythwood_room](https://polyhaven.com/a/lythwood_room), [childrens_hospital](https://polyhaven.com/a/childrens_hospital) | Poly Haven | CC0 |
 | `trees.bin`, `trees.json`, and the ash and oak twigs in `leaves.webp` | [ez-tree](https://github.com/dgreenheck/ez-tree) | Daniel Greenheck | MIT, see `LICENSE-ez-tree.txt` |
+| `hits.bin`, `hits.json` (recorded punches, metal, glass, wood and footsteps) | [Impact Sounds](https://kenney.nl/assets/impact-sounds) | Kenney, www.kenney.nl | CC0 |
 | `grass_c.webp` | aerial_grass_rock from Texture Haven, now [Poly Haven](https://polyhaven.com/) | Poly Haven | CC0 |
 
 ## Changes made
@@ -23,4 +24,5 @@
 - V12 Goblin: reduced triangle counts, texture baked into vertex colours, wheels replaced with those of Car Concept, recoloured, and given a race version with liveries, a wing, a splitter and a diffuser made in code.
 - Photo materials, bark and smoke: resized and converted to WebP. The asphalt was made seamless.
 - Interiors: twelve panoramas turned into small cube maps, with exposure and white balance evened out.
+- Recorded sounds: trimmed, made mono, 24 kHz, packed into one file and mixed with the sounds the game makes in code.
 - Trees: three shapes grown with ez-tree at two levels of detail, with new normals and shading. The palm leaf in the same sheet was drawn for this game.

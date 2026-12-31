@@ -128,7 +128,7 @@ function looseStep(dt){for(let n=loose.length-1;n>=0;n--){const l=loose[n],{p,q,
       if(w.lengthSq()>400)w.setLength(20)}
     const v=hypot(l.vx,l.vy,l.vz)+w.length()*.3;l.still=v<.28?l.still+dt:0;if(p.y<-4){gone(l);loose.splice(n,1)}}}
 // Sheet metal landing on the road
-const clank=(x,z,k=1)=>{if(!AC)return;const v=near(x,z,70)*k;if(v<.03)return;const t=AC.currentTime,j=R1(.8,1.25);nz(.3*v,.06,1900*j,2,'bandpass',fxB,t);for(const f of[320,610,980,1720,2650])note('triangle',f*j*R1(.96,1.05),.055*v,R1(.07,.3),fxB,t+random()*.012,.001);thump(140*j,70,.25*v,.07,t)};
+const clank=(x,z,k=1)=>{if(!AC)return;const v=near(x,z,70)*k;if(v<.03)return;const t=AC.currentTime,j=R1(.8,1.25);rec(k>.8?'plate':'metalM',.5*v,j,fxB,t);nz(.2*v,.06,1900*j,2,'bandpass',fxB,t);for(const f of[320,610,980,1720,2650])note('triangle',f*j*R1(.96,1.05),.055*v,R1(.07,.3),fxB,t+random()*.012,.001);thump(140*j,70,.25*v,.07,t)};
 
 // ---------- Every frame ----------
 const cSteam=col('#e4e8ea'),engZ=c=>c.d.fit=='rival'?-1.15:1.6*(FIT[c.d.fit]?.[3]||1);

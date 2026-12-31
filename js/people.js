@@ -29,15 +29,20 @@ const CH=[0,2,4,7,11],CHK=[120,95,120,60,60],CHD=[13,11,10,9,9];
 const jolt=(st,ch,x,y,z)=>{st.hw[ch*3]+=x;st.hw[ch*3+1]+=y;st.hw[ch*3+2]+=z;st.hot=1.6};
 const rotSub=(q,b,x,y,z)=>{const a=Math.sqrt(x*x+y*y+z*z);if(a<1e-4)return;const s=sin(a/2)/a;r4[0]=x*s;r4[1]=y*s;r4[2]=z*s;r4[3]=cos(a/2);for(const j of SUB[b])qmul(r4,0,q,j*4,q,j*4)};
 /* o: {up:clip, uph:phase, uw:weight, legs:yaw of the lower body, pitch, look} */
+const smooth3=x=>x*x*(3-2*x);
 function pose(st,i,clip,ph,dt,o){const B=BODY[i],q=st.q;if(st.c!=clip){if(st.c)freeze(st,o?.fade??.2);st.c=clip}
   let base=clip,bp=ph;const A=st.act;if(A){A.t+=dt/A.d;if(A.t>=1&&!A.hold){st.act=null;freeze(st,.16)}else if(!A.up){base=A.c;bp=lerp(A.from,A.to,min(1,A.t))}}
   sample(B,base,bp,tq,tp);
   if(o?.legs)for(const b of[0,14,18]){const h=o.legs/2;r4[0]=r4[2]=0;r4[1]=sin(h);r4[3]=cos(h);if(b)for(const j of SUB[b])qmul(r4,0,tq,j*4,tq,j*4);else qmul(r4,0,tq,0,tq,0)}
-  const U=st.act?.up?st.act.c:o?.up;if(U){const w=st.act?.up?1:o.uw??1,p2=st.act?.up?lerp(st.act.from,st.act.to,min(1,st.act.t)):o.uph||0;sample(B,U,p2,uq,up);for(const b of UPPER)qlerp(tq,b*4,uq,b*4,w,tq,b*4)}
+  const U=st.act?st.act.up?st.act.c:null:o?.up; // a full-body move also owns the arms
+ if(U){const w=st.act?.up?1:o.uw??1,p2=st.act?.up?lerp(st.act.from,st.act.to,min(1,st.act.t)):o.uph||0;sample(B,U,p2,uq,up);for(const b of UPPER)qlerp(tq,b*4,uq,b*4,w,tq,b*4)}
   if(st.b<1){st.b=min(1,st.b+dt/st.bt);const t=st.b*st.b*(3-2*st.b);for(let k=0;k<104;k+=4)qlerp(st.oq,k,tq,k,t,q,k);for(let k=0;k<3;k++)st.p[k]=lerp(st.op[k],tp[k],t)}else{q.set(tq);st.p.set(tp)}
   // Layers on top are written to a copy so they never feed back into the blend
   const s=st.sq;s.set(q);const pt=o?.pitch||0;st.pitch=lerp(st.pitch,pt,1-exp(-16*dt));if(abs(st.pitch)>.003){rotSub(s,2,st.pitch*.45,0,0);rotSub(s,3,st.pitch*.45,0,0);rotSub(s,5,st.pitch*.1,0,0)}
   st.look=lerp(st.look,clamp(o?.look||0,-1.1,1.1),1-exp(-6*dt));if(abs(st.look)>.01){rotSub(s,4,0,st.look*.4,0);rotSub(s,5,0,st.look*.6,0)}
+  if(st.smp!==undefined){// Stamping: knee up, then straight down
+    const p=st.smp,u=p<.42?smooth3(p/.42):p<.52?1-(p-.42)/.1:0;rotSub(s,18,-1.3*u,0,0);rotSub(s,19,1.55*u,0,0);rotSub(s,2,.12+.3*(p>.42&&p<.75?1:0)*(1-u),0,0)}
+  if(o?.bat)batPose(B,s,st,o.bat,dt);else st.bk=null;
   if(st.hot>0){st.hot-=dt;const n=max(1,Math.ceil(dt/.012)),h=dt/n;for(let c=0;c<5;c++){for(let k=c*3;k<c*3+3;k++)for(let u=0;u<n;u++){st.hw[k]+=(-CHK[c]*st.hr[k]-CHD[c]*st.hw[k])*h;st.hr[k]=clamp(st.hr[k]+st.hw[k]*h,-1.1,1.1)}rotSub(s,CH[c],st.hr[c*3],st.hr[c*3+1],st.hr[c*3+2])}}
   tJ[0]=st.p[0];tJ[1]=st.p[1];tJ[2]=st.p[2];fk(B,s,tJ)}
 

@@ -29,6 +29,7 @@ function swimStep(dt){
 // Wading: slower the deeper it gets, with drops around the legs
 function wade(dt){const q=P.car||P.sw?0:wetAt(P.x,P.z,P.y+P.gy);P.wq=q;if(q>.05&&P.sp>1&&P.y<.1){if(random()<dt*P.sp*5)for(let i=0;i<(mob?1:4);i++)drops.add(P.x+(random()-.5)*.5,WL+.04,P.z+(random()-.5)*.5,sin(P.md)*P.sp*.5+(random()-.5)*2,1+random()*P.sp*.4,cos(P.md)*P.sp*.5+(random()-.5)*2,.7,.01+random()*.014,{c:cW,g:9,st:.01});if((P.ws=(P.ws||0)-dt*P.sp*.7)<0){P.ws=1;FXW.ring(P.x,P.z,.45,1.1);if(AC)nz(.09,.2,1500,.6,'bandpass',fxB,AC.currentTime,600,.02)}}return q>0?lerp(1,.36,min(1,q/1.25)):1}
 
+PL.碼頭=[-SHORE-20,PIER.z];
 // ---- The pier
 {const pts=[],q=PIER,W=(c,k)=>'#'+new T.Color(c).multiplyScalar(k).getHexString();let s0=777;const rq=()=>(s0=s0*16807%2147483647)/2147483647,B=(w,h,d,x,y,z,c)=>pts.push([bx(w,h,d,x,y,z),c]),Cc=(r,h,x,y,z,c,n=10)=>pts.push([new T.CylinderGeometry(r,r,h,n).translate(x,y,z),c]);
   for(let x=q.x0-.1;x>q.x1;x-=.215){const y=pierH(x,q.z)??q.y,wd=x<q.hx?q.hz:q.w,sl=x>q.x0-5?Math.atan(q.y/5):0,g=new T.BoxGeometry(.195,.05,wd*2+rq()*.07);if(sl)g.rotateZ(-sl);pts.push([g.translate(x,y-.025,q.z),W(['#a58a66','#9c815d','#ae936f','#8f7652'][floor(rq()*4)],.82+rq()*.3)])}

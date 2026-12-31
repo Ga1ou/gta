@@ -32,7 +32,10 @@ let bcT=-9;function bodyHitsCar(st,c,x,y,z,nx,nz,v){if(tm-bcT<.12)return;bcT=tm;
 const alarmM=lm('#ffb347',2.6);
 // A quick step out of the way. Just in time, it leaves the attacker open
 function dodge(){if(P.dgT>-.25||P.atk&&P.atk.t<P.atk.h||P.y>.05||P.dead)return;const[sx,sy]=ax(),l=hypot(sx,sy);P.dgA=l>.2?yaw+atan2(sx,sy):P.h+PI;P.dgT=.34;P.atk=null;act(P.st,'dodge',{from:.06,to:.62,sp:1.35,fade:.06});whoosh(P.x,P.z,1.5);P.cd=.2}
-P.dgT=-1;const foes=r=>peds.some(p=>p.npc&&p.on&&p.hot&&!p.down&&!p.sur&&hypot(p.x-P.x,p.z-P.z)<r);
-function brawlStep(dt){P.ctr=max(0,P.ctr-dt);P.dgT-=dt;if(P.dgT>0){const v=7.2*min(1,P.dgT/.2);P.x+=sin(P.dgA)*v*dt;P.z+=cos(P.dgA)*v*dt}if(P.st.smp!==undefined&&(P.st.smp+=dt/.56)>=1)P.st.smp=undefined;
+P.dgT=-1;P.rlT=-1;
+// With a gun in the hand it is a roll: quick, low and hard to hit
+function rollAway(){if(P.rlT>-.25||P.y>.05||P.dead||P.dn||P.ent)return;const[sx,sy]=ax(),l=hypot(sx,sy);P.rlA=l>.2?yaw+atan2(sx,sy):yaw;P.h=P.md=P.rlA;P.rlT=.84;P.atk=null;P.rel=0;act(P.st,'roll',{from:.12,to:.8,sp:1.48,fade:.07});whoosh(P.x,P.z,1.2);if(AC){rec('soft',.35,.9,fxB,AC.currentTime+.28);rec('soft',.25,1.1,fxB,AC.currentTime+.5)}}
+const foes=r=>peds.some(p=>p.npc&&p.on&&p.hot&&!p.down&&!p.sur&&hypot(p.x-P.x,p.z-P.z)<r);
+function brawlStep(dt){P.ctr=max(0,P.ctr-dt);P.dgT-=dt;P.rlT-=dt;if(P.rlT>0){const v=5.6*min(1,P.rlT/.22);P.x+=sin(P.rlA)*v*dt;P.z+=cos(P.rlA)*v*dt;P.cd=max(P.cd,.12);P.h=P.md=P.rlA;P.sp=0}if(P.dgT>0){const v=7.2*min(1,P.dgT/.2);P.x+=sin(P.dgA)*v*dt;P.z+=cos(P.dgA)*v*dt}if(P.st.smp!==undefined&&(P.st.smp+=dt/.56)>=1)P.st.smp=undefined;
   for(const s of rags){const R=s.rag;if(!R||R.sleep||R.t>4)continue;const x=R.x,h=R.h||.016,vx=(x[48]-R.o[48])/h,vz=(x[50]-R.o[50])/h,v=hypot(vx,vz);if(v<2.2||x[49]>1.6)continue;const a=floor(x[48]/12),b=floor(x[50]/12);for(let i=a-1;i<=a+1;i++)for(let j=b-1;j<=b+1;j++)for(const p of propGrid.get(i*4096+j)||[])if(p.on&&PROPS[p.k].mass<3&&hypot(p.x-x[48],p.z-x[50])<PROPS[p.k].r+.34)knock(p,{vx:vx*.7,vz:vz*.7},v)}
   for(const c of cars)if(c.alarm>0){c.alarm-=dt;const on=c.alarm>0&&floor(c.alarm*4)%2;if(c.mh)c.mh.material=on?alarmM:headM;if(c.mt)c.mt.material=on?brakeM:tailM;if(on&&!c.al2&&hypot(c.x-P.x,c.z-P.z)<60){lastHorn=0;horn(c)}c.al2=on}}

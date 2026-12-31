@@ -3,6 +3,8 @@ const NB2=mob?16:66,NP=mob?62:202,PN=NP+24,peds=[];{let s0=4711;const rx=()=>(s0
 for(let i=0;i<PN;i++){const rnd2=i<(mob?70:104)?rnd:rx,rr=(a,b)=>a+rnd2()*(b-a),p={i:floor(rnd2()*N),j:floor(rnd2()*N),s:rnd2()*200,d:rnd2()<.5?1:-1,sp:rr(1.1,1.75),off:rr(-.8,.8),ph:rnd2()*9,dx:0,dz:0,flee:0,cow:0,hup:0,stun:0,block:0,k:rr(.94,1.06),hp:60,down:null,st:newState(),A:0,pv:0,idle:null,it:rnd2()*30};peds.push(p);if(i>=NP){p.npc=1;p.on=0;p.x=9e3;p.z=0}}}
 for(let i=0;i<NB2;i++){const p=peds[NP-1-i];p.bc={s:null,g:i%5>2?1:0};p.X=undefined}
 const inCity=(x,z)=>max(abs(x),abs(z))<SHORE+60;
+// Run into somebody and they tell you what they think
+function bumped(p,nx,nz){if(P.sp<2.4||p.insT>tm||p.flee>0||p.down||p.hup>0||p.cow>0)return;p.insT=tm+10;jolt(p.st,1,nz*2.2,0,-nx*2.2);if(random()<.25){p.flee=2.5;return}p.stun=2.5;p.ins=tm+2.5;p.idle=null;act(p.st,random()<.6?'ins':'mad',{fade:.22,sp:random()<.6?1:.9,to:.95});if(AC)rec('soft',.4)}
 function pedStep(dt){const L=C-R-4,PL=L*4,far=170,near=inCity(P.x,P.z);peds.forEach((p,i)=>{if(p.npc){npcStep(p,i,dt);return}if(p.down&&downStep(p,dt))return;if(p.bc){LIFE.beach(p,dt);return}
   let x0=rc(p.i)+C/2,z0=rc(p.j)+C/2;if(p.i<0||hypot(x0-P.x,z0-P.z)>far){if(!near){p.X=undefined;return}for(let q=0;q<4;q++){p.i=clamp(floor((P.x+(random()-.5)*250-rc(0))/C),0,N-1);p.j=clamp(floor((P.z+(random()-.5)*250-rc(0))/C),0,N-1);if(hypot(rc(p.i)+C/2-P.x,rc(p.j)+C/2-P.z)>62)break}Object.assign(p,{dx:0,dz:0,hp:60,flee:0,cow:0,hup:0,stun:0,hurtW:0,bruise:0,down:null,idle:null});p.st.w.length=0;p.st.act=null;return}
   p.stun-=dt;p.flee-=dt;p.cow-=dt;p.hup-=dt;p.it-=dt;if(p.it<0){p.it=8+random()*22;p.idle=!p.idle&&random()<.3?['phone','film','look','look'][floor(random()*4)]:null}if(p.flee>0){p.idle=null;if(!p.run){p.run=1;const e=floor(p.s/L),u=[[1,0],[0,1],[-1,0],[0,-1]][e%4];p.d=(u[0]*(P.x-p.X)+u[1]*(P.z-p.Z))>0?-1:1}}else p.run=0;
@@ -10,8 +12,8 @@ function pedStep(dt){const L=C-R-4,PL=L*4,far=170,near=inCity(P.x,P.z);peds.forE
   p.dx*=exp(-.8*dt);p.dz*=exp(-.8*dt);let X=x+p.dx,Z=z+p.dz;
   for(const c of cars){if(c.mode=='parked'||abs(c.x-X)>20||abs(c.z-Z)>20||c.y>2)continue;const u=X-c.x,w=Z-c.z,v=hypot(c.vx,c.vz);if(v<4)continue;const S=sin(c.h),k=cos(c.h),lo=u*S+w*k,la=u*k-w*S;if(abs(lo)<(c.hl||2.2)+.25&&abs(la)<c.r+.22&&c.mode!='ai'){p.X=X;p.Z=Z;p.vx=p.vz=0;runOver(p,c,v);if(p.down){if(c==P.car&&random()<.5)big('撞到人了','罰點 +1');return}}
     if(c.mode=='ai')continue;const s=c.vx/v,q=c.vz/v,fw=u*s+w*q,l2=u*q-w*s;if(fw>0&&fw<v*.7&&abs(l2)<2.4){const g=l2<0?-1:1;p.dx+=q*g*dt*7;p.dz-=s*g*dt*7;p.flee=max(p.flee,2)}}
-  if(!P.car&&!P.dead){const u=X-P.x,w=Z-P.z,d=hypot(u,w)||.1;if(d<.68){p.dx+=u/d*(.68-d);p.dz+=w/d*(.68-d);X+=u/d*(.68-d);Z+=w/d*(.68-d)}}
-  const q=hit(X,Z,.3);if(q){X+=q.nx*q.p;Z+=q.nz*q.p}const mvx=(X-(p.X??X))/max(dt,.001),mvz=(Z-(p.Z??Z))/max(dt,.001);p.X=X;p.Z=Z;const off=hypot(p.dx,p.dz)>.8&&hypot(mvx,mvz)>.5,ta=p.hup>0?atan2(P.x-X,P.z-Z):off?atan2(mvx,mvz):a;p.A+=angd(p.A,ta)*(1-exp(-8*dt));p.pv=p.cv;p.ph+=p.pv*dt/(p.pv>2.4?3:1.62)})}
+  if(!P.car&&!P.dead){const u=X-P.x,w=Z-P.z,d=hypot(u,w)||.1;if(d<.68){p.dx+=u/d*(.68-d);p.dz+=w/d*(.68-d);X+=u/d*(.68-d);Z+=w/d*(.68-d);bumped(p,u/d,w/d)}}
+  const q=hit(X,Z,.3);if(q){X+=q.nx*q.p;Z+=q.nz*q.p}const mvx=(X-(p.X??X))/max(dt,.001),mvz=(Z-(p.Z??Z))/max(dt,.001);p.X=X;p.Z=Z;const off=hypot(p.dx,p.dz)>.8&&hypot(mvx,mvz)>.5,ta=p.hup>0||p.ins>tm?atan2(P.x-X,P.z-Z):off?atan2(mvx,mvz):a;p.A+=angd(p.A,ta)*(1-exp(-8*dt));p.pv=p.cv;p.ph+=p.pv*dt/(p.pv>2.4?3:1.62)})}
 
 // ---------- Player ----------
 const P={x:0,z:0,y:0,vy:0,h:0,sp:0,car:null,ph:0,gy:0,md:0,upT:0,uw:0,legs:0,m:{visible:true}};

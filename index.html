@@ -32,6 +32,7 @@ body.racing #cash,body.racing #heat,body.racing #clock,body.racing #hp{display:n
 #msg{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);width:min(470px,48vw);background:var(--deep);padding:12px 18px;border-radius:12px;text-shadow:none}
 #msg b{color:var(--sun)}
 #big{position:absolute;left:0;right:0;top:25%;text-align:center;font-size:clamp(30px,6vw,58px);font-weight:900;line-height:1.15;transition:opacity .4s;opacity:0}
+#fade{position:fixed;inset:0;background:#000;opacity:0;transition:opacity .45s;pointer-events:none;z-index:4}
 #big small{display:block;font-size:20px;font-weight:700}
 #hint{position:absolute;left:50%;bottom:150px;transform:translateX(-50%);background:#fff7ea;color:var(--deep);text-shadow:none;font-weight:700;padding:6px 16px;border-radius:8px;white-space:nowrap}
 #start{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(20px,5vw,64px);background:linear-gradient(#0d3b4200 35%,#0d3b42e8)}
@@ -70,7 +71,7 @@ body.touch #msg{bottom:auto;top:14px;width:38vw;font-size:14px;padding:8px 14px}
  <div id="rh" hidden><b id="rp">4</b> <em id="rn">/ 6</em><span id="rl"></span><span id="rtm"></span><span id="rgp"></span><span id="rbl"></span><span id="rwr" hidden>逆向了，快掉頭</span></div>
  <canvas id="map" width="380" height="380"></canvas>
  <div id="speed"><canvas id="tach" width="320" height="320"></canvas><span id="cn"></span></div>
- <div id="hint" hidden></div><div id="msg" hidden></div><div id="big"></div>
+ <div id="hint" hidden></div><div id="msg" hidden></div><div id="big"></div><div id="fade"></div>
 </div>
 <div id="touch" hidden><div id="stick" class="f"><i></i></div><div id="steer" class="c"><i></i><i></i></div><div id="btns"><button class="c g" data-k="KeyQ">換武器</button><button class="c g fire" data-k="Fire">射擊</button><button class="c g" data-k="KeyH">喇叭</button><button class="c" data-k="KeyF">下車</button><button class="c" data-k="ShiftLeft">氮氣</button><button class="c gas" data-k="KeyW">油門</button><button class="c" data-k="Space">甩尾</button><button class="c" data-k="KeyS">煞車</button><button class="f" data-k="KeyF">上車</button><button class="f" data-k="KeyQ">換武器</button><button class="f" data-k="Aim">瞄準</button><button class="f" data-k="ShiftLeft">跑</button><button class="f fire big" data-k="Fire" id="fire">攻擊</button><button class="f" data-k="Space">跳</button></div><div id="top"><button data-k="KeyC">視角</button><button data-k="KeyM">地圖</button><button data-k="KeyN">電台</button><button class="c" data-k="KeyR">翻正</button></div></div>
 <div id="start"><h1>鹽灣</h1><p id="intro">你是這座海島城市的新快遞員。車可以借，路可以抄，貨一定要準時到。有人擋路，就自己處理。</p><p id="rot">把手機橫過來玩，視野比較大。</p>
@@ -87,8 +88,8 @@ addEventListener('error',e=>{const g=document.getElementById('go');if(!g.disable
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
 // Fetch the artwork first, then run the game files in order. They share one scope, so the order matters
-const VER='20270101a',mob=matchMedia('(pointer:coarse)').matches,AS={img:{}},QT=['brick','whitebrick','concrete','plaster'];
-(async()=>{let done=0;const go=document.getElementById('go'),files=['people.json','people.bin','car.json','car.bin','car2.json','car2.bin',...QT.flatMap(n=>[n+'_c.webp',n+'_n.webp']),'grass_c.webp','bark2_c.webp','leaf_c.webp','smoke_c.webp','asphalt_c.webp'],js=['core','city','people','cars','peds','fx','ragdoll','engine-synth','audio','game','fight','track','race','weather','main'],all=files.length+12+js.length,step=()=>{done++;if(go.disabled&&!go.dataset.bad)go.textContent=`載入城市中 ${Math.round(done/all*100)}%`},
+const VER='20270101b',mob=matchMedia('(pointer:coarse)').matches,AS={img:{}},QT=['brick','whitebrick','concrete','plaster'];
+(async()=>{let done=0;const go=document.getElementById('go'),files=['people.json','people.bin','car.json','car.bin','car2.json','car2.bin',...QT.flatMap(n=>[n+'_c.webp',n+'_n.webp']),'grass_c.webp','bark2_c.webp','leaf_c.webp','smoke_c.webp','asphalt_c.webp'],js=['core','city','people','cars','peds','fx','ragdoll','engine-synth','audio','game','fight','damage','track','race','weather','main'],all=files.length+12+js.length,step=()=>{done++;if(go.disabled&&!go.dataset.bad)go.textContent=`載入城市中 ${Math.round(done/all*100)}%`},
 get=async n=>{const q=await fetch(`assets/${n}?v=${VER}`);if(!q.ok)throw Error('asset '+n);AS.img[n]=/json$/.test(n)?await q.json():/bin$/.test(n)?await q.arrayBuffer():await createImageBitmap(await q.blob(),{imageOrientation:'flipY'});step()};
 await Promise.all(files.map(get));await Promise.all(AS.img['people.json'].people.map(p=>get(p.tex+'.webp')));
 for(const f of js)await new Promise((ok,no)=>{const s=document.createElement('script');s.src=`js/${f}.js?v=${VER}`;s.onload=()=>{step();setTimeout(ok)};s.onerror=()=>no(Error('asset '+f));document.body.append(s)});

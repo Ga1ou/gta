@@ -89,10 +89,10 @@ const rects=[],circ=[],rg=new Map,cg=new Map,key=(x,z)=>floor(x/24)*1000+floor(z
 const addRect=(x,z,w,d,h)=>{const r={x0:x-w/2,x1:x+w/2,z0:z-d/2,z1:z+d/2,h};rects.push(r);for(let a=floor(r.x0/24);a<=floor(r.x1/24);a++)for(let b=floor(r.z0/24);b<=floor(r.z1/24);b++){const k=a*1000+b;(rg.get(k)||rg.set(k,[]).get(k)).push(r)}};
 const addCirc=(x,z,r)=>{for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){const k=key(x+a*24,z+b*24);(cg.get(k)||cg.set(k,[]).get(k)).push({x,z,r})}};
 const nearR=function*(x,z,m=3){const seen=new Set;for(const a of[-m,m])for(const b of[-m,m]){const k=key(x+a,z+b);if(seen.has(k))continue;seen.add(k);yield*rg.get(k)||[]}};
-function hit(x,z,r,y=0){ // push-out vector for a circle, or null
+function hit(x,z,r,y=0,ins=0){ // push-out vector for a circle, or null
   for(const q of nearR(x,z)){if(y>q.h)continue;const cx=clamp(x,q.x0,q.x1),cz=clamp(z,q.z0,q.z1),dx=x-cx,dz=z-cz,d=hypot(dx,dz);
     if(d<r){if(d>1e-4)return{nx:dx/d,nz:dz/d,p:r-d};const a=[x-q.x0,q.x1-x,z-q.z0,q.z1-z],i=a.indexOf(min(...a));return{nx:[-1,1,0,0][i],nz:[0,0,-1,1][i],p:a[i]+r}}}
-  if(x>345){const q=trackHit(x,z,r,y);if(q)return q}
+  if(x>345){const q=trackHit(x,z,r,y,ins);if(q)return q}
   if(y<3)for(const q of cg.get(key(x,z))||[]){const dx=x-q.x,dz=z-q.z,d=hypot(dx,dz)||.01;if(d<r+q.r)return{nx:dx/d,nz:dz/d,p:r+q.r-d}}
   return null}
 

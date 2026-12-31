@@ -1,6 +1,6 @@
 # Salt Bay (鹽灣快遞)
 
-A 3D open-world driving game that runs in the browser. You are the new courier in Salt Bay, an island city: borrow any car, take any shortcut, and get the delivery there on time.
+A 3D open-world driving game that runs in the browser. You are the new courier in Salt Bay, an island city: borrow any car, take any shortcut, get the delivery there on time, and deal with anyone who stands in the way.
 
 **[Play it now](https://ga1ou.github.io/gta/)** on a phone or a computer. Nothing to install.
 
@@ -12,9 +12,9 @@ The whole game is a single `index.html`, with no build step.
 |---|---|
 | ![Rain](screenshots/rain.jpg) | ![Helicopter](screenshots/helicopter.jpg) |
 
-| Scooter | Ramp |
+| Combat | Street |
 |---|---|
-| ![Scooter](screenshots/scooter.jpg) | ![Ramp](screenshots/jump.jpg) |
+| ![Combat](screenshots/combat.jpg) | ![Street](screenshots/street.jpg) |
 
 ## How to play
 
@@ -29,6 +29,10 @@ Open the [live demo](https://ga1ou.github.io/gta/) and press the start button (�
 | `Space` | Handbrake drift, jump |
 | `Shift` | Nitro, run |
 | Mouse | Look around |
+| Left click or `J` | Punch, slash, shoot |
+| Right click or `E` | Aim |
+| `1` to `4` or `Q` | Fists, knife, pistol, SMG |
+| `T` | Reload |
 | `C` | Change camera |
 | `N` | Change radio station |
 | `H` | Horn |
@@ -50,6 +54,7 @@ Touch controls appear automatically. Landscape works best.
 | 甩尾 | Handbrake drift |
 | 氮氣 | Nitro |
 | 上車 / 下車 | Get in / get out |
+| 攻擊 / 換武器 | Attack (auto-aim) / switch weapon |
 | 跑 / 跳 | Run / jump (on foot) |
 | 視角 / 地圖 | Camera / map |
 
@@ -62,16 +67,23 @@ On foot, use the stick on the left to walk. Drag on the screen to look around.
 - 2 helicopters (teal dots on the map). Land on a rooftop and step out
 - Rain and lightning, with wet roads that mirror the city lights and grip less
 - Drifting refills your nitro, and there are 7 jump ramps on the beach
-- 6 story missions, including a flight through the skyline, followed by randomly generated delivery jobs
+- Combat with fists, a knife, a pistol and an SMG. Vehicles take damage, burn and explode
+- Gangs that fight back, and police who get out of their cars. Health recovers when you stay out of trouble
+- 7 story missions, including a flight through the skyline and a dockside shoot-out, followed by randomly generated delivery jobs
 - Traffic that obeys the lights, pedestrians that jump out of the way, and police that chase you
 - A day and night cycle of about 13 minutes
 - Progress is saved in your browser (localStorage)
+
+## Content note
+
+Cartoon action violence with guns and explosions. No blood or gore: people are knocked out, and pedestrians get back up.
 
 ## Tech
 
 - [three.js](https://threejs.org/) r160, MIT licensed
 - The city, cars, characters and textures are all generated in code, with no external models or images
-- Bloom, colour grading and the road mirror are hand-written shaders
+- Hand-written shaders for bloom, ambient occlusion, colour grading, the road mirror and the 3D rooms behind every window
+- Car paint reflects the street around you in real time
 - Engine sounds, sirens, rain and radio music are synthesised live with Web Audio
 - Effects and resolution drop automatically when the computer cannot keep up
 

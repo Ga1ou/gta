@@ -4,7 +4,7 @@ A 3D open-world driving game that runs in the browser. You are the new courier i
 
 **[Play it now](https://ga1ou.github.io/gta/)** on a phone or a computer. Nothing to install.
 
-The whole game is a single `index.html`, with no build step.
+No build step: the game is `index.html` plus the `assets` folder.
 
 ![Title screen](screenshots/title.jpg)
 
@@ -18,7 +18,7 @@ The whole game is a single `index.html`, with no build step.
 
 ## How to play
 
-Open the [live demo](https://ga1ou.github.io/gta/) and press the start button (開始遊戲). To run your own copy, download `index.html` and open it in a browser. You need an internet connection, because the 3D engine and the font load from a CDN. The in-game text is in Traditional Chinese.
+Open the [live demo](https://ga1ou.github.io/gta/) and press the start button (開始遊戲). To run your own copy, download the repository and serve the folder with any web server, for example `python -m http.server`. Opening the file directly does not work, because browsers block it from loading the models. You need an internet connection, because the 3D engine and the font load from a CDN. The in-game text is in Traditional Chinese.
 
 ### Computer
 
@@ -64,6 +64,7 @@ On foot, use the stick on the left to walk. Drag on the screen to look around.
 
 ## Features
 
+- Realistic people with motion-captured walking and running, a detailed car model, and walls made from photographs of real brick and concrete
 - An island city of 81 blocks: downtown, shopping streets, houses, a harbour, parks and beaches
 - 5 types of car plus scooters, and you can borrow any of them on the road
 - 2 helicopters (teal dots on the map). Land on a rooftop and step out
@@ -83,7 +84,8 @@ Cartoon action violence with guns and explosions. No blood or gore: people are k
 ## Tech
 
 - [three.js](https://threejs.org/) r160, MIT licensed
-- The city, cars, characters and textures are all generated in code, with no external models or images
+- The city layout, buildings, trees, scooters, helicopters and effects are generated in code
+- People are skinned on the GPU, with one draw call per model and detail level
 - Hand-written shaders for bloom, ambient occlusion, colour grading, the road mirror and the 3D rooms behind every window
 - Car paint reflects the street around you in real time
 - Engine sounds, sirens, rain and radio music are synthesised live with Web Audio
@@ -91,9 +93,9 @@ Cartoon action violence with guns and explosions. No blood or gore: people are k
 
 ## Known limitations
 
-- Buildings cannot be entered, characters are simple shapes, and there is no voice acting
+- Buildings cannot be entered, and there is no voice acting
 - Not yet fully tested across different graphics cards and phones
 
 ## About
 
-Made with Claude. The city, characters, shop names and cars are original. This project is not affiliated with any existing game or its publisher.
+Made with Claude. The city, story and shop names are original. The people, the car body and the photo materials come from free libraries, listed with their authors and licences in [assets/CREDITS.md](assets/CREDITS.md). This project is not affiliated with any existing game or its publisher.

@@ -1,26 +1,34 @@
 # Salt Bay (鹽灣快遞)
 
-A 3D open-world driving game that runs in the browser. You are the new courier in Salt Bay, an island city: borrow any car, take any shortcut, get the delivery there on time, and deal with anyone who stands in the way. When work is done, race five rivals on the circuit across the bay.
+A 3D open-world game that runs in the browser. You are the new courier in Salt Bay, an island city: borrow any car, boat or helicopter, take any shortcut, get the delivery there on time, and deal with anyone who stands in the way. When work is done, race five rivals on the circuit across the bay.
 
 **[Play it now](https://ga1ou.github.io/gta/)** on a phone or a computer. Nothing to install.
 
-![Race start](screenshots/race-start.jpg)
+![Speedboat at sunset](screenshots/boat.jpg)
 
-| Corner | Bridge |
+| Race start | Racing through a corner |
 |---|---|
-| ![Racing through a corner](screenshots/race-corner.jpg) | ![Bridge at 209 km/h](screenshots/race-bridge.jpg) |
+| ![Race start](screenshots/race-start.jpg) | ![Racing through a corner](screenshots/race-corner.jpg) |
+
+| Buskers on the square | Beach party |
+|---|---|
+| ![Buskers on the square](screenshots/square.jpg) | ![Beach party](screenshots/beach.jpg) |
+
+| Five stars | Rain at night |
+|---|---|
+| ![Police helicopter at five stars](screenshots/police.jpg) | ![Rain at night](screenshots/rain.jpg) |
 
 | Crash damage | Dockside fight |
 |---|---|
 | ![Crash damage](screenshots/race-damage.jpg) | ![Dockside fight](screenshots/fight.jpg) |
 
-| City | Rain |
+| City street | Helicopter |
 |---|---|
-| ![City street](screenshots/street.jpg) | ![Rain at night](screenshots/rain.jpg) |
+| ![City street](screenshots/street.jpg) | ![Helicopter](screenshots/helicopter.jpg) |
 
-| Helicopter | Title screen |
+| Bridge in the rain | Title screen |
 |---|---|
-| ![Helicopter](screenshots/helicopter.jpg) | ![Title screen](screenshots/title.jpg) |
+| ![Bridge in the rain](screenshots/race-bridge.jpg) | ![Title screen](screenshots/title.jpg) |
 
 ## How to play
 
@@ -38,14 +46,16 @@ To run your own copy, download the repository and serve the folder with any web 
 
 | Key | Action |
 |---|---|
-| `W A S D` or arrow keys | Move, drive |
-| `F` | Get in or out of a vehicle |
-| `Space` | Handbrake drift, jump |
-| `Shift` | Nitro, run |
+| `W A S D` or arrow keys | Move, drive, swim |
+| `F` | Get in or out of a car, boat or helicopter. At speed you jump out |
+| `Space` in a car | Handbrake drift |
+| `Space` on foot | Jump. In a fist fight: step aside. While aiming a gun: roll. In the water: climb onto the pier |
+| `Shift` | Nitro, run, swim faster |
 | Mouse | Look around |
-| Left click or `J` | Punch, slash, shoot |
-| Right click or `E` | Aim, or block with fists or a knife |
-| `1` to `5` or `Q` | Fists, knife, pistol, SMG, shotgun |
+| Left click or `J` | Punch, slash, swing, shoot |
+| Right click or `E` | Aim, or block with fists, a knife or the bat. A block at the last moment parries |
+| `1` to `6`, `Q` or the mouse wheel | Fists, knife, pistol, SMG, shotgun, baseball bat |
+| Hold `Tab` | Weapon wheel, with time slowed down |
 | `T` | Reload |
 | `C` | Change camera |
 | `B` | Look behind while driving |
@@ -54,7 +64,7 @@ To run your own copy, download the repository and serve the folder with any web 
 | `R` | Put the car back on the road |
 | `M` or `P` | Map, pause, leave a race |
 
-In a helicopter, `Space` climbs, `Shift` descends and `W A S D` flies.
+In a helicopter, `Space` climbs, `Shift` descends and `W A S D` flies. In a boat, `W` and `S` are the throttle and `A` and `D` steer.
 
 ### Phone
 
@@ -68,10 +78,10 @@ Touch controls appear automatically. Landscape works best.
 | 油門 / 煞車 | Gas / brake and reverse |
 | 甩尾 | Handbrake drift |
 | 氮氣 | Nitro |
-| 上車 / 下車 | Get in / get out |
+| 上車 / 下車 | Get in / get out, boats and helicopters too |
 | 攻擊 / 射擊 | Attack on foot / shoot from a car (auto-aim, drag to look) |
 | 瞄準 / 換武器 | Aim on or off / switch weapon |
-| 跑 / 跳 | Run / jump (on foot) |
+| 跑 / 跳 | Run / jump (on foot), climb onto the pier |
 | 視角 / 地圖 / 電台 / 翻正 | Camera / map / radio / put the car back on the road |
 | 喇叭 | Horn |
 
@@ -87,47 +97,65 @@ On foot, use the stick on the left to walk. Drag on the screen to look around.
 - Slipstreaming, a launch boost for good timing at the start lights, and nitro that refills when you drift
 - Tyres that grip and slide, a car body that leans and dives, and a gearbox you can hear. Stability control keeps the car catchable on a keyboard, and the handbrake still breaks it loose
 - Motion blur, camera shake, tyre smoke, sparks, spray in the rain and skid marks that stay
-- Bodywork that dents where it was hit
+- Cars that crumple where they were hit. Doors, bonnets and bumpers hang loose and fly off, glass shatters, wheels bend, and a badly damaged engine smokes and burns
 
 **Fighting**
 
-- Fists, a knife, a pistol, an SMG and a shotgun, with combos, and blocking on both sides
-- People react to where they are hit, fall with physical ragdolls and get back up if they can
+- Fists, a knife, a baseball bat, a pistol, an SMG and a shotgun, with combos, blocking, parries, side steps and combat rolls
+- Finishing blows on somebody who is dazed, and stamping on somebody who is down
+- People react to where they are hit, fall with physical ragdolls, get back up if they can, limp, crawl or put their hands up
+- Enemies bring knives, bats and guns. What they drop, you can pick up
+- Bodies dent cars and break windows, and parked cars sound their alarm
 - Blood on clothes, walls and the ground. It can be switched off
-- Gangs that fight back, and police who get out of their cars. Health recovers when you stay out of trouble
 
 **City**
 
 - 81 blocks: downtown, shopping streets, houses, a container harbour, parks and beaches
-- Five types of road car, two race cars, police cars and scooters, and you can borrow any of them on the road
-- 2 helicopters (teal dots on the map). Land on a rooftop and step out
+- More than 1,200 parked cars and about 65 vehicles in traffic: coupes, sedans, vans, taxis, supercars, pickups, box trucks, scooters and city buses with passengers on board. Every one of them can be yours
+- People chat in groups, sit on benches and at cafe tables, listen to buskers, dance at the beach, work out, fish from the pier and put up umbrellas when it rains. Run into them and they tell you what they think
+- Traffic that obeys the lights, street furniture you can knock over, and hydrants that burst
 - Rain and lightning, with wet roads that mirror the city lights and grip less
-- 8 story missions, from noodle deliveries to a flight through the skyline and a race final, followed by randomly generated jobs
-- Traffic that obeys the lights, pedestrians that jump out of the way, and police that chase you
 - A day and night cycle of about 13 minutes, and 7 jump ramps on the beach
+
+**On the water and in the air**
+
+- Wade in and swim, climb onto the pier in the west, or take a speedboat or a jet ski from there
+- Drive a car into the sea and it goes down, while you swim back
+- 2 helicopters (teal dots on the map, like the boats). Land on a rooftop and step out
+
+**Police**
+
+- Five wanted levels. Officers get out of their cars, road blocks appear from three stars, and from four stars a helicopter with a searchlight and a marksman hunts you
+- Get out of sight long enough and they give up
+
+**Story**
+
+- 10 missions, from noodle deliveries to a flight through the skyline, a race final, a delivery by boat and an island-wide chase, followed by randomly generated jobs
+- A garage that repairs and repaints your car
 - Progress and your best lap are saved in your browser (localStorage)
 
 ## Content note
 
-Violence with guns, knives and explosions, and blood. Not suitable for young children. To turn the blood off, open the pause menu and press 血：開 so that it reads 血：關. All people and places are fictional.
+Violence with guns, knives, a bat and explosions, and blood. Not suitable for young children. To turn the blood off, open the pause menu and press 血：開 so that it reads 血：關. All people and places are fictional.
 
 ## Tech
 
 - [three.js](https://threejs.org/) r160, MIT licensed. No build step: `index.html`, the `js` folder and the `assets` folder are the whole game
-- The city, the circuit, the helicopters, the scooters and all effects are generated in code
+- The city, the circuit, the helicopters, boats, buses, trucks, scooters and all effects are generated in code
 - Two-axle tyre model with a friction circle, weight transfer, traction control and aerodynamic grip
 - The racing line is computed from the shape of the track, together with how fast every metre can be taken
-- People blend motion-captured clips on the CPU and are skinned on the GPU, with one draw call per model and detail level. Falls are simulated with Verlet integration
+- People blend about 90 motion clips on the CPU and are skinned on the GPU, with one draw call per model and detail level. Falls are simulated with Verlet integration
+- Parked cars, street furniture, trees and crowds are drawn in batches with a level of detail chosen every frame
 - Wounds are stored on the body itself, so they move with the skin and clothes
 - Hand-written shaders for per-object motion blur, bloom, ambient occlusion, colour grading, the road mirror and the 3D rooms behind every window
-- Engine notes are synthesised from the firing order of 4, 8 and 12 cylinder engines. Guns, tyres, crowds, rain and radio music are made live with Web Audio too
-- About 4.5 MB to start. On a computer, another 5 MB of sharper people loads during play
+- Engine notes are synthesised from the firing order of 4, 8 and 12 cylinder engines. Guns, tyres, crowds, rain and music are made live with Web Audio too, mixed with recorded impacts
+- About 7 MB to start. On a computer, another 5 MB of sharper people loads during play
 - Effects and resolution drop automatically when the graphics card cannot keep up
 
 ## Known limitations
 
 - Buildings cannot be entered, and there is no voice acting
-- Not yet fully tested across different graphics cards and phones
+- Measured on one graphics card (RTX 4060 laptop, about 16 ms per frame at 1080p) and in emulated phone screens. Not yet tested on other graphics cards or on real phones
 
 ## About
 

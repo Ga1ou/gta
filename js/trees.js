@@ -35,4 +35,6 @@ const TR=[],treeD={hi:mob?13:36,mid:mob?52:115,far:mob?330:720};let plantTrees,t
   // Sort every tree into its level of detail; far ones behind the camera are left out
   treeStep=f=>{const c=cam.position;cam.getWorldDirection(dv);if(!f&&hypot(c.x-lx,c.y-ly,c.z-lz)<2.2&&++lt2<9)return;lx=c.x;ly=c.y;lz=c.z;lt2=0;for(const k of KS)if(G[k])for(const o of G[k])if(o)o.count=0;const a=treeD.hi**2,b=treeD.mid**2,e=treeD.far**2,put=(o,t)=>{if(!o)return;const i=o.count++;o.instanceMatrix.array.set(t.m,i*16);o.instanceColor.array.set(t.c,i*3)};for(const t of TR){const x=t.x-c.x,y=t.y-c.y,z=t.z-c.z,d=x*x+z*z+y*y*.5;if(d>e||d>2500&&x*dv.x+z*dv.z<-8)continue;const g=G[t.k];if(d<a){put(g[0],t);put(g[1],t)}else if(d<b){put(g[2],t);put(g[3],t)}else put(g[4],t)}
     for(const k of KS)if(G[k])for(const o of G[k])if(o){o.visible=o.count>0;o.instanceMatrix.needsUpdate=o.instanceColor.needsUpdate=true}};
-  plantTrees(trees)}
+  // No tree on the helicopter pads, and nothing left there to bump into
+  const PD=[[60,-H-34,9],[14.5,14.5,8]],onPad=q=>PD.some(([x,z,r])=>hypot(q.x-x,q.z-z)<r);for(const L of cg.values())for(let i=L.length-1;i>=0;i--)if(L[i].r<.4&&onPad(L[i]))L.splice(i,1);
+  plantTrees(trees.filter(q=>!onPad(q)))}

@@ -174,7 +174,7 @@ function shotCar(c,e,d,n,wheel=-1){if(!c.gz?.p||c.heli||c.mode=='wreck')return 0
 function shotDriver(c,p,d,h,n){const st=c.st1;blood(...p,d[0],d[1],d[2],1.1);wound(st,h.b??3,...p,.06);jolt(st,1,-2.5,(random()-.5)*2,0);crime((c.dhp??100)-n*(PARTK[h.part]||1)<=0?1.3:.6);c.dhp=(c.dhp??100)-n*(PARTK[h.part]||1);scare(c.x,c.z,40);
   if(c.dhp<=0&&!c.dead){c.dead=1;c.hornT=random()<.6?5+random()*9:0;c.dst=(random()-.5)*.5;c.ft=0;if(c.mode=='ai'||c.mode=='cop'){if(c.mode=='ai'){c.vx=sin(c.h)*(c.sp||8);c.vz=cos(c.h)*(c.sp||8)}c.mode='free';c.path=null}P.hitT=.14;P.kill=1}else c.panic=9}
 // Nearest free pedestrian body with the same looks, moved to a car
-function takePed(r){let b=null,bd=26;peds.forEach((p,j)=>{if(p.npc||p.down||j%8!=r)return;const d=p.X===undefined?999:hypot(p.X-P.x,p.Z-P.z);if(d>bd){bd=d;b=p}});return b}
+function takePed(r){let b=null,bd=26;peds.forEach((p,j)=>{if(p.npc||p.down||p.bc||j%8!=r)return;const d=p.X===undefined?999:hypot(p.X-P.x,p.Z-P.z);if(d>bd){bd=d;b=p}});return b}
 function putPed(p,x,z){p.i=clamp(floor((x-rc(0))/C),0,N-1);p.j=clamp(floor((z-rc(0))/C),0,N-1);const L=C-R-4,x0=rc(p.i)+C/2,z0=rc(p.j)+C/2;let bd=1e9;for(let s=0;s<L*4;s+=1.5){const e=floor(s/L),f=s%L-L/2,h=L/2+p.off,q=e==0?[x0+f,z0-h]:e==1?[x0+h,z0+f]:e==2?[x0-f,z0+h]:[x0-h,z0-f],d=hypot(q[0]-x,q[1]-z);if(d<bd){bd=d;p.s=s;p.dx=x-q[0];p.dz=z-q[1]}}Object.assign(p,{X:x,Z:z,Y:1,x,z,hp:60,cow:0,hup:0,stun:0,hurtW:0,bruise:0,down:null,idle:null,vx:0,vz:0,cv:0,run:0})}
 const hasDriver=c=>!c.heli&&!c.used&&(c.mode=='ai'||c.mode=='free'||c.mode=='cop'&&!c.off);
 // Pull the driver out: they land beside the car, get up and run, or stay down if dead

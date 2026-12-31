@@ -1,56 +1,56 @@
-# 鹽灣快遞 Salt Bay
+# Salt Bay (鹽灣快遞)
 
-在瀏覽器裡玩的 3D 開放世界開車遊戲。你是海島城市「鹽灣」的新快遞員：車可以借，路可以抄，貨一定要準時到。
+A 3D open-world driving game that runs in the browser. You are the new courier in Salt Bay, an island city: borrow any car, take any shortcut, and get the delivery there on time.
 
-整個遊戲只有一個 `index.html`，不用安裝，也不用編譯。
+The whole game is a single `index.html`. Nothing to install, nothing to build.
 
-![標題畫面](screenshots/title.jpg)
+![Title screen](screenshots/title.jpg)
 
-| 街道 | 夜晚 | 跳台 |
+| Street | Night | Ramp |
 |---|---|---|
-| ![街道](screenshots/street.jpg) | ![夜晚](screenshots/night.jpg) | ![跳台](screenshots/jump.jpg) |
+| ![Street](screenshots/street.jpg) | ![Night](screenshots/night.jpg) | ![Ramp](screenshots/jump.jpg) |
 
-## 怎麼玩
+## How to play
 
-下載 `index.html`，用瀏覽器打開，按「開始遊戲」。需要連上網路，因為 3D 引擎和字型從 CDN 載入。
+Download `index.html`, open it in a browser, and press the start button (開始遊戲). You need an internet connection, because the 3D engine and the font load from a CDN. The in-game text is in Traditional Chinese.
 
-| 按鍵 | 動作 |
+| Key | Action |
 |---|---|
-| `W A S D` 或方向鍵 | 移動、駕駛 |
-| `F` | 上下車 |
-| 空白鍵 | 手煞車甩尾、跳躍 |
-| `Shift` | 氮氣、奔跑 |
-| 滑鼠 | 轉視角 |
-| `C` | 換鏡頭 |
-| `N` | 換電台 |
-| `H` | 喇叭 |
-| `R` | 把車放回路上 |
-| `M` 或 `P` | 地圖、暫停 |
+| `W A S D` or arrow keys | Move, drive |
+| `F` | Get in or out of a car |
+| `Space` | Handbrake drift, jump |
+| `Shift` | Nitro, run |
+| Mouse | Look around |
+| `C` | Change camera |
+| `N` | Change radio station |
+| `H` | Horn |
+| `R` | Put the car back on the road |
+| `M` or `P` | Map, pause |
 
-手機和平板會出現觸控按鈕，建議橫拿。
+Touch controls appear on phones and tablets. Landscape works best.
 
-## 內容
+## Features
 
-- 81 個街區的海島城市：市中心、商店街、住宅區、港口、公園、海灘
-- 5 種車，路上的車都能借
-- 甩尾累積氮氣，海灘有 7 座跳台
-- 5 個劇情任務，跑完後有隨機產生的快遞單
-- 有紅綠燈的車流、會閃車的路人、會追人的港警
-- 日夜變化，一天約 13 分鐘
-- 進度存在瀏覽器裡（localStorage）
+- An island city of 81 blocks: downtown, shopping streets, houses, a harbour, parks and beaches
+- 5 types of car, and you can borrow any car on the road
+- Drifting refills your nitro, and there are 7 jump ramps on the beach
+- 5 story missions, followed by randomly generated delivery jobs
+- Traffic that obeys the lights, pedestrians that jump out of the way, and police that chase you
+- A day and night cycle of about 13 minutes
+- Progress is saved in your browser (localStorage)
 
-## 技術
+## Tech
 
-- [three.js](https://threejs.org/) r160，MIT 授權
-- 城市、車輛、人物和貼圖都由程式碼產生，沒有外部模型或圖片
-- 引擎聲、警笛和電台音樂用 Web Audio 即時合成
-- 電腦跑不動時會自動降低解析度
+- [three.js](https://threejs.org/) r160, MIT licensed
+- The city, cars, characters and textures are all generated in code, with no external models or images
+- Engine sounds, sirens and radio music are synthesised live with Web Audio
+- Resolution drops automatically when the computer cannot keep up
 
-## 已知限制
+## Known limitations
 
-- 建築物不能進去，角色是簡單造型，沒有配音
-- 尚未在各種顯示卡和手機上完整測試
+- Buildings cannot be entered, characters are simple shapes, and there is no voice acting
+- Not yet fully tested across different graphics cards and phones
 
-## 說明
+## About
 
-與 Claude 一起製作。城市、角色、店名和車款都是原創，與任何現有遊戲或其發行商無關。
+Made with Claude. The city, characters, shop names and cars are original. This project is not affiliated with any existing game or its publisher.

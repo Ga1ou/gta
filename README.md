@@ -83,8 +83,9 @@ On foot, use the stick on the left to walk. Drag on the screen to look around.
 
 - A 2.45 km seaside circuit with a tunnel, a cable-stayed bridge, kerbs, gravel traps, tyre walls and a full grandstand
 - Five rivals who drive with the same physics as you, take their own lines, overtake and make mistakes
+- Three difficulty levels, 1 to 3 laps, and two race cars to choose from
 - Slipstreaming, a launch boost for good timing at the start lights, and nitro that refills when you drift
-- Tyres that grip, slide and lock up, a car body that leans and dives, and a gearbox you can hear
+- Tyres that grip and slide, a car body that leans and dives, and a gearbox you can hear. Stability control keeps the car catchable on a keyboard, and the handbrake still breaks it loose
 - Motion blur, camera shake, tyre smoke, sparks, spray in the rain and skid marks that stay
 - Bodywork that dents where it was hit
 

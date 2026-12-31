@@ -60,19 +60,20 @@ class Car{constructor(k,c,liv){this.k=k;this.d=KIND[k];this.r=1;this.o=1.25;cons
      f forward and l leftward speed, r yaw rate; tyres push back with a force that peaks at a small slip angle and then fades, so the car can slide */
   drive(th,st,hb,nos,dt){const d=this.d,S0=sin(this.h),C0=cos(this.h);let f=this.vx*S0+this.vz*C0,l=this.vx*C0-this.vz*S0,r=this.spin;const sf=surf(this.x,this.z,this.y),g=this.air>0?0:1,sc=this.r<.9;this.sf=sf;
     this.gst=(gH(this.x+S0*1.4,this.z+C0*1.4,this.y)-gH(this.x-S0*1.4,this.z-C0*1.4,this.y))/2.8;if(abs(this.gst)>.6)this.gst=0;
-    const af=abs(f),rate=st==0||sign(st)!=sign(this.steer)?9:lerp(6.5,3.6,min(1,af/50));this.steer+=clamp(st-this.steer,-dt*rate,dt*rate);
+    const af=abs(f),hs=clamp((af-18)/22,0,1);if(hb)this.dft=1.1;else this.dft=max(0,(this.dft||0)-dt);const esc=hb?0:hs*(1-.7*min(1,this.dft)),rate=st==0||sign(st)!=sign(this.steer)?9:lerp(6.5,3.6,min(1,af/50));this.steer+=clamp(st-this.steer,-dt*rate,dt*rate);
     const mx=d.max*(nos?1.2:1)*(this.tow||1)*sf.v,G=9.8*d.mu*sf.g*(1-WX.wet*.2)+d.aero*f*f*(sf.g>.8?1:.4);
     // Gearbox
     const vg=GEAR.map(q=>q*d.max*1.02);if(this.sh>0)this.sh-=dt;else if(th>0&&af>vg[this.gear]*.965&&this.gear<5){this.gear++;this.sh=d.max>70?.07:.16;this.up=1}else if(this.gear>0&&af<vg[this.gear-1]*(th<0?.9:.76)){this.gear--;this.sh=.05;this.dn=th<0&&af>12?1:0}
     let ax=0,spinW=0;if(th>0)ax=f<-.5?G*.9:this.sh>0&&this.up?0:d.acc*(nos?1.55:1)*(this.tow?1.12:1)*max(0,1-(f/mx)**2)*lerp(1.2,.86,min(1,af/vg[this.gear]))*th;else if(th<0)ax=f>.6?-G*.92*-th:-8*max(0,1+f/10)*-th;else ax=-sign(f)*min(af/dt*.5,1.8+af*.035+(this.gear<2?1:0));if(f>mx)ax-=(f-mx)*1.6;if(af>8&&sf.d)ax-=sign(f)*sf.d*min(1,af/20);
     this.thr=lerp(this.thr,max(0,th),1-exp(-14*dt));const n=af>1.5?2:1,h=dt/n;let slip=0,sa=0;if(g)for(let q=0;q<n;q++){const a=1.3,b=1.35,L=2.65,tr=clamp(this.axs||0,-14,14)*.006,Mf=G*(b/L-tr),Mr=G*(a/L+tr)*1.09;
-      let lim=min(.6,2.7*G/max(1,f*f)+.15);if(sc)lim=min(.5,2.6*G*.9/max(1,f*f)+.1);const beta=af>5?atan2(l,af):0,dl=this.steer*lim+clamp(beta*(hb?.25:.62),-.42,.42)*sign(f);
+      let lim=min(.6,2.7*G/max(1,f*f)+lerp(.15,.1,hs));if(sc)lim=min(.5,2.6*G*.9/max(1,f*f)+.1);const beta=af>5?atan2(l,af):0,dl=this.steer*lim+clamp(beta*(hb?.25:.62),-.42,.42)*sign(f);
       // Traction control: less drive while the rear tyres are busy cornering, unless the driver is already sliding
       const u=this.ru||0,tc=hb||abs(beta)>.27?1:Math.sqrt(max(.14,1-u*u*.92)),drv=ax>0?min(ax,Mr*1.05*tc):0,brk=ax<0?ax:0;if(ax>Mr*1.05)spinW=(ax-Mr)/Mr;let rx=drv+brk*.3,cap=Math.sqrt(max(.12,1-min(1,(rx/Mr)**2)*.62));if(hb){cap*=.42;rx-=sign(f)*min(af/h,Mr*.5)}
       const s1=atan2(l+a*r,max(af,.5))-dl*(f<0?-1:1),s2=atan2(l-b*r,max(af,.5)),F1=-tyre(s1,Mf*Math.sqrt(max(.2,1-min(1,(brk*.58/Mf)**2)*.5))),F2=-tyre(s2,Mr*cap);this.ru=lerp(u,min(1,abs(F2)/Mr),.35);slip=max(slip,abs(s2)*af,abs(s1)*af*.8);sa=abs(s2);
       f+=(drv+brk+(hb?-sign(f)*min(af/h,Mr*.5):0)+l*r*.9-F1*sin(dl)*.35)*h;if(ax<0&&th<=0&&f*sign(f)<0)f=0;l+=(F1+F2-f*r)*h;r+=(a*F1-b*F2)/1.75*h;
       // Low speed: wheels simply follow; high slip angle without handbrake: help the driver a little
-      const w=clamp((af-1.5)/4,0,1);r=lerp(f*Math.tan(dl)/L,r,w);l*=lerp(exp(-14*h),1,w);if(!hb&&abs(beta)>.16)r+=(beta-.16*sign(beta))*(3.5+af*.09)*h*sign(f);r*=exp(-(hb?.4:.95+af*.012)*h);r=clamp(r,-3.2,3.2);f-=9.8*this.gst*h*.8}
+      const w=clamp((af-1.5)/4,0,1);r=lerp(f*Math.tan(dl)/L,r,w);l*=lerp(exp(-14*h),1,w);{const bm=lerp(.16,.06,esc);if(!hb&&abs(beta)>bm)r+=(beta-bm*sign(beta))*(3.5+af*.09)*(1+esc*1.3)*h*sign(f)}if(esc>0){// Stability control: never turn faster than the tyres can hold
+        const rM=1.1*G/max(af,1);if(abs(r)>rM)r=lerp(r,sign(r)*rM,1-exp(-10*esc*h))}r*=exp(-(hb?.4:.95+af*.012)*h);r=clamp(r,-3.2,3.2);f-=9.8*this.gst*h*.8}
     this.axs=lerp(this.axs||0,g?(f-(this.pf??f))/dt:0,1-exp(-10*dt));this.pf=f;this.slip=g?slip:0;this.sa=sa;this.wspin=spinW;this.spin=r;this.h+=r*dt;const S=sin(this.h),K=cos(this.h);this.vx=S*f+K*l;this.vz=K*f-S*l;this.lat=l;this.br=th<0&&f>1||hb;this.nosOn=nos;
     const rp=clamp(af/vg[this.gear],0,1.02);this.rpm+=(max(.12,rp,g?spinW*.6:.0,th>0&&!g?1:0,af<2?this.thr*.55:0)-this.rpm)*(1-exp(-(this.sh>0?26:13)*dt));this.move(dt)}
   move(dt){this.x+=this.vx*dt;this.z+=this.vz*dt;const g=gH(this.x,this.z,this.y);

@@ -1,8 +1,10 @@
 // ---------- People ----------
 // Poses are built here every frame (clip blending, aiming, hit reactions, ragdolls) and written to a
 // texture that the vertex shader uses for skinning. One draw call per model and detail level.
-const HM=AS.img['people.json'],HB=AS.img['people.bin'],CL=HM.clips,PAR=HM.par,NB=26,WND=8,BW=NB*3+WND,ROWS=mob?110:220;
-const CQ=(()=>{const a=new Int16Array(HB,...HM.q),o=new Float32Array(a.length);for(let i=0;i<a.length;i++)o[i]=a[i]/32767;return o})(),CP=new Float32Array(HB,...HM.pel);
+const HM=AS.img['people.json'],HB=AS.img['people.bin'],CL=HM.clips,MV=AS.img['moves.json'],MVB=AS.img['moves.bin'],PAR=HM.par,NB=26,WND=8,BW=NB*3+WND,ROWS=mob?120:300;
+// The second file of motions (swimming, talking, sitting, dancing...) is appended to the first
+for(const k in MV.clips){const c=CL[k]=MV.clips[k];for(const g of'mf')if(c[g])c[g]=[c[g][0]+HM.nf,c[g][1]]}
+const CQ=(()=>{const a=new Int16Array(HB,...HM.q),b=new Int16Array(MVB,0,MV.nf*104),o=new Float32Array(a.length+b.length);for(let i=0;i<a.length;i++)o[i]=a[i]/32767;for(let i=0;i<b.length;i++)o[a.length+i]=b[i]/32767;return o})(),CP=(()=>{const a=new Float32Array(HB,...HM.pel),o=new Float32Array(a.length+MV.nf*3);o.set(a);o.set(new Float32Array(MVB,MV.nf*208,MV.nf*3),a.length);return o})();
 const SUB=[...Array(NB)].map((_,i)=>{const o=[];for(let j=0;j<NB;j++){let k=j;while(k>=0&&k!=i)k=PAR[k];if(k==i)o.push(j)}return o});
 const UPPER=SUB[1];
 // Small quaternion helpers on flat arrays
@@ -17,8 +19,9 @@ function sample(B,clip,ph,q,p){const c=CL[clip],v=c[B.g]||c.m,g=c[B.g]?B.g:'m',n
   if(t<.001)for(let i=0;i<104;i++)q[i]=CQ[a*104+i];else for(let i=0;i<104;i+=4)qlerp(CQ,a*104+i,CQ,b*104+i,t,q,i);
   const k=B.P0[1]/HM.ref[g];for(let i=0;i<3;i++)p[i]=lerp(CP[a*3+i],CP[b*3+i],t)*k;p[1]-=ground0(B,clip)}
 const tq=new Float32Array(104),tp=new Float32Array(3),uq=new Float32Array(104),up=new Float32Array(3),tJ=new Float32Array(78),r4=new Float32Array(4),r3=new Float32Array(3);
+const NOGND=new Set(['ride','drive','getup','rise','swim','swimi','climb','jair','jst','jj']);
 // How far a clip has to move down so the feet of this body touch the floor
-function ground0(B,clip){if(clip in B.gnd)return B.gnd[clip];B.gnd[clip]=0;if(clip=='ride'||clip=='drive'||clip=='getup'||clip=='rise')return 0;const c=CL[clip],v=c[B.g]||c.m,q=new Float32Array(104),p=[0,0,0],J=new Float32Array(78),toe=min(B.P0[17*3+1],B.P0[21*3+1]),heel=min(B.P0[16*3+1],B.P0[20*3+1]);let m=9;for(let k=0;k<6;k++){sample(B,clip,k/6,q,p);J.set(p);fk(B,q,J);m=min(m,J[52]-toe,J[64]-toe,J[49]-heel,J[61]-heel)}return B.gnd[clip]=m}
+function ground0(B,clip){if(clip in B.gnd)return B.gnd[clip];B.gnd[clip]=0;if(NOGND.has(clip))return 0;const c=CL[clip],v=c[B.g]||c.m,q=new Float32Array(104),p=[0,0,0],J=new Float32Array(78),toe=min(B.P0[17*3+1],B.P0[21*3+1]),heel=min(B.P0[16*3+1],B.P0[20*3+1]);let m=9;for(let k=0;k<6;k++){sample(B,clip,k/6,q,p);J.set(p);fk(B,q,J);m=min(m,J[52]-toe,J[64]-toe,J[49]-heel,J[61]-heel)}return B.gnd[clip]=m}
 // Pose state of one person
 const newState=()=>({q:new Float32Array(104),p:new Float32Array(3),oq:new Float32Array(104),op:new Float32Array(3),J:new Float32Array(78),c:null,b:1,bt:.18,act:null,hr:new Float32Array(15),hw:new Float32Array(15),hot:0,w:[],pitch:0,look:0,mat:new T.Matrix4,sq:new Float32Array(104)});
 // Start a one-shot action (punch, hit, reload...). up: only the upper body plays it
@@ -30,7 +33,7 @@ const jolt=(st,ch,x,y,z)=>{st.hw[ch*3]+=x;st.hw[ch*3+1]+=y;st.hw[ch*3+2]+=z;st.h
 const rotSub=(q,b,x,y,z)=>{const a=Math.sqrt(x*x+y*y+z*z);if(a<1e-4)return;const s=sin(a/2)/a;r4[0]=x*s;r4[1]=y*s;r4[2]=z*s;r4[3]=cos(a/2);for(const j of SUB[b])qmul(r4,0,q,j*4,q,j*4)};
 /* o: {up:clip, uph:phase, uw:weight, legs:yaw of the lower body, pitch, look} */
 const smooth3=x=>x*x*(3-2*x);
-function pose(st,i,clip,ph,dt,o){const B=BODY[i],q=st.q;if(st.c!=clip){if(st.c)freeze(st,o?.fade??.2);st.c=clip}
+function pose(st,i,clip,ph,dt,o){const B=BODY[i],q=st.q;if(st.c!=clip){if(st.c)freeze(st,o?.fade??.2);st.c=clip}if(o?.fu&&st.u!==(o.up||null)){st.u=o.up||null;if(st.b>=1)freeze(st,.26)}
   let base=clip,bp=ph;const A=st.act;if(A){A.t+=dt/A.d;if(A.t>=1&&!A.hold){st.act=null;freeze(st,.16)}else if(!A.up){base=A.c;bp=lerp(A.from,A.to,min(1,A.t))}}
   sample(B,base,bp,tq,tp);
   if(o?.legs)for(const b of[0,14,18]){const h=o.legs/2;r4[0]=r4[2]=0;r4[1]=sin(h);r4[3]=cos(h);if(b)for(const j of SUB[b])qmul(r4,0,tq,j*4,tq,j*4);else qmul(r4,0,tq,0,tq,0)}

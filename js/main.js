@@ -140,7 +140,7 @@ function frame(now){requestAnimationFrame(frame);const rt=clamp((now-last)/1000|
   const n=min(6,Math.ceil(dt/.0175))||1;for(let i=0;i<n;i++)sim(dt/n);
   if(started)camera(lerp(rt,dt,.4));else{const a=tm*.045+2.3;cam.position.set(cos(a)*250,62+sin(tm*.12)*14,sin(a)*250);cam.up.set(0,1,0);cam.lookAt(0,34,0)}
   const px=started?P.x:0,pz=started?P.z:0;for(const c of cars)c.draw(dt,started?px:cam.position.x,started?pz:cam.position.z);
-  kerbStep();BN.step();LIFE.step(dt);const S=sin(yaw),Kk=cos(yaw);tunK=lerp(tunK,started&&onTunnel(P.x,P.z)?1:0,1-exp(-7*rt));daylight(round((px+S*35)/2)*2,round((pz+Kk*35)/2)*2,started?floor((P.car?P.car.y:P.gy)/4)*4:0);{// Floodlights turn the circuit bright at night
+  kerbStep();BN.step();LIFE.step(dt);if(started){FOLK.step(dt);FOLK.music()}const S=sin(yaw),Kk=cos(yaw);tunK=lerp(tunK,started&&onTunnel(P.x,P.z)?1:0,1-exp(-7*rt));daylight(round((px+S*35)/2)*2,round((pz+Kk*35)/2)*2,started?floor((P.car?P.car.y:P.gy)/4)*4:0);{// Floodlights turn the circuit bright at night
     const fl=started?ss(395,430,P.x)*max(night,WX.rain*.4)*(1-tunK):0;if(fl>.01){hemi.intensity+=fl*1.5;sun.intensity+=fl*1.5;hemi.color.lerp(FLC,fl*.6);sun.color.lerp(FLC,fl*.7)}}if(tunK>.01)hemi.intensity*=1-.74*tunK;ren.toneMappingExposure=lerp(1.12,1.3,tunK);const gc=['#35e08a','#ffb020','#ff3b2a'];tlP.forEach((p,i)=>{const s=green==i?0:green==-1&&(phase<11?i==0:i==1)?1:2;p.material.color.set(gc[s]);sigU.value.setComponent(i,s)});BN.night(night);
   people(dt);holesStep();
   const nt=max(night,tunK*.7);headM.emissiveIntensity=.3+nt*2.2;shM.opacity=nt*.5;const c=P.car;head.intensity=c?nt*90:0;if(c){head.position.set(c.x+sin(c.h)*2,c.y+1.1,c.z+cos(c.h)*2);head.target.position.set(c.x+sin(c.h)*20,c.y+(c.gst||0)*18,c.z+cos(c.h)*20)}

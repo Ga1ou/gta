@@ -11,13 +11,14 @@
  fragmentShader:NO+`varying vec3 w;uniform vec3 top,hor,sun,sc,cp;uniform float t,n,ov;uniform sampler2D wT,dT;
 vec3 skyC(vec3 v){float y=max(v.y,0.);vec3 c=mix(hor,top,pow(smoothstep(0.,.62,y),.62));vec2 p=v.xz/(y+.12)*1.5+t*.006;float f=fb(p),k=smoothstep(.5-ov*.45,.78-ov*.4,f)*smoothstep(.015,.2,y);c=mix(c,mix(hor*1.08+sc*.22,top*.75,smoothstep(.55,.95,f)*.6),k*.7);float s=max(dot(v,sun),0.);return c+(1.-ov)*sc*(pow(s,9.)*.2+pow(s,90.)*.35);}
 void main(){vec3 V=cp-w;float dist=length(V);V/=dist;vec2 p=w.xz;vec3 a=texture2D(wT,p/93.+t*vec2(.0052,.0031)).rgb,b=texture2D(wT,p.yx/31.+t*vec2(-.011,.0083)).rgb,c=texture2D(wT,p/11.3+t*vec2(.021,-.027)).rgb,e=texture2D(wT,p.yx/3.7+t*vec2(-.05,.043)).rgb;
-float dv=texture2D(dT,(p-vec2(${X0}.,${Z0}.))/${W}.).r;dv=dv*dv*12.;float calm=.35+.65*smoothstep(.2,3.5,dv);vec2 sl=((a.rg-.5)*1.05+(b.gr-.5)*1.+(c.rg-.5)*.8+(e.gr-.5)*.55*exp(-dist*.012))*calm*1.15;vec3 N=normalize(vec3(-sl.x,1.,-sl.y));
-float nv=max(dot(N,V),0.),F=.02+.98*pow(1.-nv,5.);vec3 r=reflect(-V,N);r.y=abs(r.y)+.01;r=normalize(r);vec3 sk=skyC(r);
+float dv=texture2D(dT,(p-vec2(${X0}.,${Z0}.))/${W}.).r;dv=dv*dv*12.;float calm=.35+.65*smoothstep(.2,3.5,dv);vec2 sl=((a.rg-.5)*.38+(b.gr-.5)*.5+(c.rg-.5)*.62+(e.gr-.5)*.6*exp(-dist*.014))*calm*mix(1.,.62,smoothstep(20.,260.,dist));vec3 N=normalize(vec3(-sl.x,1.,-sl.y));
+// Facets that would face away are hidden behind the wave in front of them
+float nv=dot(N,V);nv=max(nv,V.y*.45+.02);float F=.02+.98*pow(1.-nv,5.);vec3 r=reflect(-V,N);r.y=abs(r.y)+.01;r=normalize(r);vec3 sk=skyC(r);
 float day=mix(1.,.05,smoothstep(.1,.9,n));vec3 li=(hor*.42+top*.35+sc*.5*max(sun.y,0.))*mix(1.,.55,ov);float hh=(a.b*.45+b.b*.35+c.b*.2);
 vec3 ex=exp(-dv*vec3(.62,.115,.085));vec3 body=mix(vec3(.004,.042,.075),vec3(.05,.42,.40),ex.y*.72+ex.x*.28)*li*2.1;body+=vec3(.0,.10,.085)*li*smoothstep(.52,.86,hh)*(1.-ex.x);body*=mix(1.,.6,1.-day);
 vec3 col=mix(body,sk,clamp(F,0.,1.));float sp=max(dot(r,sun),0.);col+=(1.-ov)*sc*(pow(sp,420.)*9.+pow(sp,60.)*.35)*step(-.02,sun.y);
 // Foam: lines rolling in at the beach and a few white caps outside
-float wv=sin(dv*7.5+t*.85+(b.b+a.b)*5.),ln=smoothstep(1.15,.0,dv)*smoothstep(.45,1.,wv),ed=smoothstep(.3,.02,dv),br=smoothstep(.36,.7,c.b*.55+e.b*.55);float fo=clamp((ln*.9+ed)*mix(.55,1.25,br)*br,0.,1.)+smoothstep(.79,.93,hh+(c.b-.5)*.24)*smoothstep(2.,7.,dv)*.5*smoothstep(420.,60.,dist);vec3 fc=min(li*1.55,vec3(.95));col=mix(col,fc*mix(.12,1.,day),clamp(fo,0.,1.)*.85);
+float wv=sin(dv*7.5+t*.85+(b.b+a.b)*5.),ln=smoothstep(1.15,.0,dv)*smoothstep(.45,1.,wv),ed=smoothstep(.3,.02,dv),br=smoothstep(.36,.7,c.b*.55+e.b*.55);float fo=clamp((ln*.9+ed)*mix(.55,1.25,br)*br,0.,1.)+smoothstep(.8,.97,hh)*smoothstep(.62,.86,c.b*.6+e.b*.4)*smoothstep(2.,7.,dv)*.55*smoothstep(420.,60.,dist);vec3 fc=min(li*1.55,vec3(.95));col=mix(col,fc*mix(.12,1.,day),clamp(fo,0.,1.)*.85);
 col=mix(col,hor,smoothstep(300.,1700.,dist)*.8);float al=smoothstep(.0,.55,dv);gl_FragColor=vec4(col,clamp(max(al,fo),0.,1.));
 #include <tonemapping_fragment>
 #include <colorspace_fragment>

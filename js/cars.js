@@ -115,8 +115,8 @@ class Scooter extends Car{build(k,c){const b=this.b,dk='#1b1e20',id='s'+c,sh=(p,
     this.wh=[.66,-.6].map(z=>{const h=new T.Group,q=new T.Mesh(swG,wheelM);q.castShadow=true;h.position.set(0,.277,z);h.add(q);b.add(h);return[h,q]});this.fw=1;this.r=.5;this.o=.5;this.wr=.277;this.rid=floor(random()*8)}
   draw(dt,px,pz){super.draw(dt,px,pz);if(this.mode=='player')this.used=1;const l=clamp(-this.spin*this.v*.06,-.72,.72);this.lean=lerp(this.lean||0,this.mode=='parked'?.1:l,1-exp(-9*dt));this.b.rotation.z=this.lean;this.b.rotation.y=0}}
 // Height a body can stand on: ramps, kerbs, the race track, roofs
-const roofAt=(x,z,y)=>{let g=max(gH(x,z,y),curb(x,z));if(abs(x)<H+30&&abs(z)<H+30)for(const q of nearR(x,z,1))if(x>q.x0&&x<q.x1&&z>q.z0&&z<q.z1&&q.h+.7<=y+1.2)g=max(g,q.h+.7);return g};
-const groundY=(x,z,y=1)=>max(gH(x,z,y),curb(x,z));
+const roofAt=(x,z,y)=>{let g=groundY(x,z,y);if(abs(x)<H+30&&abs(z)<H+30)for(const q of nearR(x,z,1))if(x>q.x0&&x<q.x1&&z>q.z0&&z<q.z1&&q.h+.7<=y+1.2)g=max(g,q.h+.7);return g};
+const groundY=(x,z,y=1)=>{const c=curb(x,z),h=gH(x,z,y);return c>0?max(c,h):h};
 const rotM=new T.MeshBasicMaterial({color:'#dfe6e6',transparent:true,opacity:.16,side:2,depthWrite:false});
 // Helicopter: rounded sections joined along z, cut into painted skin and glass
 const heliParts=()=>{if(cache.heli)return cache.heli;const sec=(L,n,nu,nv,sc=1)=>{const at=t=>{let i=0;while(i<L.length-2&&t>L[i+1][0])i++;const p=L[max(0,i-1)],a=L[i],b=L[i+1],q=L[min(L.length-1,i+2)],u=(t-a[0])/(b[0]-a[0]);return a.map((_,k)=>.5*(2*a[k]+(b[k]-p[k])*u+(2*p[k]-5*a[k]+4*b[k]-q[k])*u*u+(3*a[k]-p[k]-3*b[k]+q[k])*u*u*u))},z0=L[0][0],z1=L[L.length-1][0],P=[];

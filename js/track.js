@@ -25,14 +25,18 @@ function trk(x,z){const a=round((x-TX0)/TCELL),b=round((z-TZ0)/TCELL);if(a<0||b<
 const trkY=(i,f,l)=>{const j=(i+(f<0?-1:1)+TN)%TN,t=abs(f);return lerp(TK.y[i],TK.y[j],t)-lerp(TK.bk[i],TK.bk[j],t)*clamp(l,-TW-2,TW+2)-max(0,abs(l)-TW-1.2)*.045};
 const cway=(x,z)=>x>349&&x<418&&abs(z-CZ)<6.6?ss(349,416,x)*3.68:null;
 // Ground height anywhere in the world
-function gH(x,z,y=1){if(x<349)return rampH(x,z);const c=cway(x,z);if(c!=null&&y>c-1.6)return c;if(x<SHORE+4)return rampH(x,z);const t=trk(x,z);if(t){const s=t.l>0?0:1,B=TB[s][t.i];if(abs(t.l)<B+(inR(t.i,TUN)||inR(t.i,BRG)?.6:2.5)){const h=trkY(t.i,t.f,t.l);if(!inR(t.i,TUN,1)||y<h+6)return y<h-3.5&&inR(t.i,BRG)?-3:h}}const h=tH(x,z);return h<-1?-3:h}
+// Sea level, the sandy bottom and the wooden pier in the west
+const WL=-.64,PIER={x0:-H-24,x1:-SHORE-54,z:62,w:1.75,y:.62,hx:-SHORE-48,hz:7},bed=(x,z)=>{const q=max(abs(x),abs(z))-SHORE;return q<=0?0:q<26.7?-q*.1124:-3-(q-26.7)*.11},
+ pierH=(x,z)=>{if(x>PIER.x0||x<PIER.x1)return null;const a=abs(z-PIER.z);return a<PIER.w||a<PIER.hz&&x<PIER.hx?PIER.y*clamp((PIER.x0-x)/5,0,1):null},
+ deep=(x,z)=>{let q=WL-bed(x,z);if(x>TX0+4&&x<TX0+(TNX-2)*TCELL&&z>TZ0+4&&z<TZ0+(TNZ-2)*TCELL)q=min(q,-.7-tH(x,z));return q};
+function gH(x,z,y=1){if(x<349){if(x<-H){const p=pierH(x,z);if(p!==null&&y>p-.7)return p}return rampH(x,z)||bed(x,z)}const c=cway(x,z);if(c!=null&&y>c-1.6)return c;if(x<SHORE+4)return rampH(x,z)||bed(x,z);const t=trk(x,z);if(t){const s=t.l>0?0:1,B=TB[s][t.i];if(abs(t.l)<B+(inR(t.i,TUN)||inR(t.i,BRG)?.6:2.5)){const h=trkY(t.i,t.f,t.l);if(!inR(t.i,TUN,1)||y<h+6)return y<h-3.5&&inR(t.i,BRG)?-3:h}}const h=tH(x,z);return h<-1?-3:h}
 // Grip, speed limit factor, drag and roughness of the surface
-const SF={road:{g:1,v:1,d:0,b:.0},sand:{g:.62,v:.74,d:4,b:.05},grass:{g:.56,v:.72,d:5,b:.07},gravel:{g:.5,v:.5,d:13,b:.11},kerb:{g:.96,v:1,d:0,b:.2}};
-function surf(x,z,y){if(x<SHORE){if(max(abs(x),abs(z))<=H||x>345&&abs(z-CZ)<7||x>H&&abs(z-CZ)<7)return SF.road;return SF.sand}if(cway(x,z)!=null)return SF.road;const t=trk(x,z);if(t){const a=abs(t.l),s=t.l>0?0:1;if(a<TW+.15||inR(t.i,TUN,2)||inR(t.i,BRG,3))return SF.road;if(a<TW+1.25&&abs(TK.k[t.i])>.005)return SF.kerb;if(t.i<150||t.i>TN-46)return SF.road;if(a<TB[s][t.i]+3)return GRV[s][t.i]>.5?SF.gravel:SF.grass}if(x<462&&z>-95&&z<150)return SF.road;return SF.grass}
+const SF={road:{g:1,v:1,d:0,b:.0},sand:{g:.62,v:.74,d:4,b:.05},grass:{g:.56,v:.72,d:5,b:.07},gravel:{g:.5,v:.5,d:13,b:.11},kerb:{g:.96,v:1,d:0,b:.2},water:{g:.5,v:.3,d:17,b:.06}};
+function surf(x,z,y){if(y<WL+.3&&x<SHORE+4&&deep(x,z)>.12)return SF.water;if(x<SHORE){if(max(abs(x),abs(z))<=H||x>345&&abs(z-CZ)<7||x>H&&abs(z-CZ)<7)return SF.road;return SF.sand}if(cway(x,z)!=null)return SF.road;const t=trk(x,z);if(t){const a=abs(t.l),s=t.l>0?0:1;if(a<TW+.15||inR(t.i,TUN,2)||inR(t.i,BRG,3))return SF.road;if(a<TW+1.25&&abs(TK.k[t.i])>.005)return SF.kerb;if(t.i<150||t.i>TN-46)return SF.road;if(a<TB[s][t.i]+3)return GRV[s][t.i]>.5?SF.gravel:SF.grass}if(x<462&&z>-95&&z<150)return SF.road;return SF.grass}
 // Guard rails of the circuit and the causeway. rail marks a long smooth barrier
 // ins: the car was on the inside a moment ago, so anything beyond the rail means it has to come back
 function trackHit(x,z,r,y,ins){if(x<418&&abs(z-CZ)<10&&x>366){const l=z-CZ,s=sign(l)||1;if(abs(l)<7.4&&abs(l)+r>6.1&&y>cway(x,CZ)-1)return{nx:0,nz:-s,p:abs(l)+r-6.1,rail:1}}const t=trk(x,z);if(!t)return null;const s=t.l>0?0:1,B=TB[s][t.i],a=abs(t.l),i=t.i;if(ins&&!(s==0&&inR(i,GAP)&&!RACE.on)){if(a+r<=B)return null;const g=sign(t.l);return{nx:-TK.tz[i]*g,nz:TK.tx[i]*g,p:a+r-B,rail:1}}if(a>B+2.2||y>trkY(i,t.f,t.l)+3.2)return null;if(s==0&&inR(i,GAP)&&!RACE.on)return null;const g=sign(t.l);if(a<=B+.1){if(a+r<=B)return null;return{nx:-TK.tz[i]*g,nz:TK.tx[i]*g,p:a+r-B,rail:1}}if(a-r<B+.2)return{nx:TK.tz[i]*g,nz:-TK.tx[i]*g,p:B+.2-(a-r),rail:1};return null}
-const inSea=(x,z,y)=>x<SHORE+2&&cway(x,z)==null?max(abs(x),abs(z))>SHORE+3&&y<.4:gH(x,z,y)<=-2.9&&y<-.2;
+const inSea=(x,z,y)=>x<SHORE+2&&cway(x,z)==null?max(abs(x),abs(z))>SHORE+13.6&&y<-1.1:gH(x,z,y)<=-2.9&&y<-.2;
 
 // ---------- What it looks like ----------
 const aspT=photo('asphalt_c.webp'),grsT=grassM.map;

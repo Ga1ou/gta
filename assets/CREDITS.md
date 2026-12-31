@@ -4,6 +4,8 @@
 |---|---|---|---|
 | `people.bin`, `people_hi.bin`, `people.json`, and the images whose names start with `courier`, `cop`, `gangA`, `gangB` or `p0` to `p7` | [Microsoft Rocketbox Avatar Library](https://github.com/microsoft/Microsoft-Rocketbox) | Microsoft | MIT, see `LICENSE-Rocketbox.txt` |
 | Fighting, hit, get-up, reload and gun movements inside `people.bin` | [Mesh2Motion](https://github.com/Mesh2Motion/mesh2motion-app) | Mesh2Motion | CC0 |
+| Talking, listening, laughing, sitting, waving and umbrella movements inside `moves.bin`, `moves.json` | [Microsoft Rocketbox Avatar Library](https://github.com/microsoft/Microsoft-Rocketbox) | Microsoft | MIT, see `LICENSE-Rocketbox.txt` |
+| Swimming, climbing, jumping, rolling, dancing, guitar, fishing and work-out movements inside `moves.bin`, `moves.json` | [Mesh2Motion](https://github.com/Mesh2Motion/mesh2motion-app) | Mesh2Motion | CC0 |
 | `car.bin`, `car.json` | [Car Concept](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept), (c) 2024 Darmstadt Graphics Group GmbH | Eric Chadwick | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `car2.bin`, `car2.json` | [Fictional supercar - V12 Goblin](https://sketchfab.com/3d-models/fictional-supercar-v12-goblin-0a20e49ad5774d778567cb5c3f345786) | ollitei | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `bark2_c.webp`, `smoke_c.webp` | [Babylon.js Assets](https://github.com/BabylonJS/Assets) | Babylon.js contributors | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |

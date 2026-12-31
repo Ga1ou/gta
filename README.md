@@ -8,9 +8,13 @@ The whole game is a single `index.html`, with no build step.
 
 ![Title screen](screenshots/title.jpg)
 
-| Street | Night | Ramp |
-|---|---|---|
-| ![Street](screenshots/street.jpg) | ![Night](screenshots/night.jpg) | ![Ramp](screenshots/jump.jpg) |
+| Rain | Helicopter |
+|---|---|
+| ![Rain](screenshots/rain.jpg) | ![Helicopter](screenshots/helicopter.jpg) |
+
+| Scooter | Ramp |
+|---|---|
+| ![Scooter](screenshots/scooter.jpg) | ![Ramp](screenshots/jump.jpg) |
 
 ## How to play
 
@@ -21,7 +25,7 @@ Open the [live demo](https://ga1ou.github.io/gta/) and press the start button (é
 | Key | Action |
 |---|---|
 | `W A S D` or arrow keys | Move, drive |
-| `F` | Get in or out of a car |
+| `F` | Get in or out of a vehicle |
 | `Space` | Handbrake drift, jump |
 | `Shift` | Nitro, run |
 | Mouse | Look around |
@@ -30,6 +34,8 @@ Open the [live demo](https://ga1ou.github.io/gta/) and press the start button (é
 | `H` | Horn |
 | `R` | Put the car back on the road |
 | `M` or `P` | Map, pause |
+
+In a helicopter, `Space` climbs, `Shift` descends and `W A S D` flies.
 
 ### Phone
 
@@ -52,9 +58,11 @@ On foot, use the stick on the left to walk. Drag on the screen to look around.
 ## Features
 
 - An island city of 81 blocks: downtown, shopping streets, houses, a harbour, parks and beaches
-- 5 types of car, and you can borrow any car on the road
+- 5 types of car plus scooters, and you can borrow any of them on the road
+- 2 helicopters (teal dots on the map). Land on a rooftop and step out
+- Rain and lightning, with wet roads that mirror the city lights and grip less
 - Drifting refills your nitro, and there are 7 jump ramps on the beach
-- 5 story missions, followed by randomly generated delivery jobs
+- 6 story missions, including a flight through the skyline, followed by randomly generated delivery jobs
 - Traffic that obeys the lights, pedestrians that jump out of the way, and police that chase you
 - A day and night cycle of about 13 minutes
 - Progress is saved in your browser (localStorage)
@@ -63,8 +71,9 @@ On foot, use the stick on the left to walk. Drag on the screen to look around.
 
 - [three.js](https://threejs.org/) r160, MIT licensed
 - The city, cars, characters and textures are all generated in code, with no external models or images
-- Engine sounds, sirens and radio music are synthesised live with Web Audio
-- Resolution drops automatically when the computer cannot keep up
+- Bloom, colour grading and the road mirror are hand-written shaders
+- Engine sounds, sirens, rain and radio music are synthesised live with Web Audio
+- Effects and resolution drop automatically when the computer cannot keep up
 
 ## Known limitations
 

@@ -54,9 +54,11 @@ Touch controls appear automatically. Landscape works best.
 | 甩尾 | Handbrake drift |
 | 氮氣 | Nitro |
 | 上車 / 下車 | Get in / get out |
-| 攻擊 / 換武器 | Attack (auto-aim) / switch weapon |
+| 攻擊 / 射擊 | Attack on foot / shoot from a car (auto-aim, drag to look) |
+| 瞄準 / 換武器 | Aim on or off / switch weapon |
 | 跑 / 跳 | Run / jump (on foot) |
-| 視角 / 地圖 | Camera / map |
+| 視角 / 地圖 / 電台 / 翻正 | Camera / map / radio / put the car back on the road |
+| 喇叭 | Horn |
 
 On foot, use the stick on the left to walk. Drag on the screen to look around.
 

@@ -42,7 +42,7 @@ function pose(st,i,clip,ph,dt,o){const B=BODY[i],q=st.q;if(st.c!=clip){if(st.c)f
   st.look=lerp(st.look,clamp(o?.look||0,-1.1,1.1),1-exp(-6*dt));if(abs(st.look)>.01){rotSub(s,4,0,st.look*.4,0);rotSub(s,5,0,st.look*.6,0)}
   if(st.smp!==undefined){// Stamping: knee up, then straight down
     const p=st.smp,u=p<.42?smooth3(p/.42):p<.52?1-(p-.42)/.1:0;rotSub(s,18,-1.3*u,0,0);rotSub(s,19,1.55*u,0,0);rotSub(s,2,.12+.3*(p>.42&&p<.75?1:0)*(1-u),0,0)}
-  if(o?.bat)batPose(B,s,st,o.bat,dt);else st.bk=null;
+  if(o?.bat)batPose(B,s,st,o.bat,dt);else st.bk=null;if(o?.hand)reach(B,s,st,...o.hand);
   if(st.hot>0){st.hot-=dt;const n=max(1,Math.ceil(dt/.012)),h=dt/n;for(let c=0;c<5;c++){for(let k=c*3;k<c*3+3;k++)for(let u=0;u<n;u++){st.hw[k]+=(-CHK[c]*st.hr[k]-CHD[c]*st.hw[k])*h;st.hr[k]=clamp(st.hr[k]+st.hw[k]*h,-1.1,1.1)}rotSub(s,CH[c],st.hr[c*3],st.hr[c*3+1],st.hr[c*3+2])}}
   tJ[0]=st.p[0];tJ[1]=st.p[1];tJ[2]=st.p[2];fk(B,s,tJ)}
 
@@ -71,7 +71,7 @@ const HU=HM.people.map((p,i)=>{const map=photo(p.tex+'.webp'),nm=mob?null:flatN.
   const N1=i?40:3,o=[null,mk(geoOf(HB,p.lod[1],N1),1,N1),mk(geoOf(HB,p.lod[2],i?90:3),2,i?90:3)];o.hi=B=>{const N=i?14:3;o[0]=mk(geoOf(B,p.lod[0],N),0,N)};return o});
 // Sharper bodies, faces and cloth arrive in the background on computers
 async function sharpPeople(){if(mob)return;const get=async(n,bin)=>{const q=await fetch(`assets/${n}?v=${VER}`);if(!q.ok)throw 0;return bin?q.arrayBuffer():createImageBitmap(await q.blob(),{imageOrientation:'flipY'})},swap=(t,img)=>{t.dispose();t.image=img;t.isDataTexture=false;t.flipY=false;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.anisotropy=8;t.unpackAlignment=4;t.needsUpdate=true};
-  try{const b=await get('people_hi.bin',1);HU.forEach(o=>o.hi(b));for(const h of HTX){const[c,n]=await Promise.all([get(h.p.tex+'_h.webp'),get(h.p.tex+'_n.webp')]);swap(h.map,c);await new Promise(r=>setTimeout(r,60));const t=new T.Texture(n);t.flipY=false;t.anisotropy=4;t.needsUpdate=true;h.mt.normalMap=t;await new Promise(r=>setTimeout(r,60))}}catch{}}
+  try{const b=await get('people_hi.bin',1);HU.forEach(o=>o.hi(b));for(const h of HTX){const[c,n]=await Promise.all([get(h.p.tex+'_h.webp'),get(h.p.tex+'_n.webp')]);swap(h.map,c);ren.initTexture(h.map);await new Promise(r=>setTimeout(r,90));const t=new T.Texture(n);t.flipY=false;t.anisotropy=4;t.needsUpdate=true;ren.initTexture(t);h.mt.normalMap=t;await new Promise(r=>setTimeout(r,60))}}catch{}}
 const hm=new T.Matrix4,hq=new T.Quaternion,he=new T.Euler,hv=new T.Vector3,hs=new T.Vector3(1,1,1),fwd=new T.Vector3;
 // Queue one person for drawing with the pose now in (q, tJ)
 function emit(i,mat,row,wounds,d){const o=HU[i],a=mob?13:9,b=mob?13:30;let m=d<a&&o[0]||d<b?(d<a&&o[0])||o[1]:o[2];if(m.count>=m.N){m=o[2];if(m.count>=m.N)return}m.setMatrixAt(m.count,mat);m.geometry.attributes.iA.setXYZW(m.count,row,wounds?1:0,0,0);m.count++}

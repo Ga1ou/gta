@@ -2,7 +2,9 @@
 
 A 3D open-world driving game that runs in the browser. You are the new courier in Salt Bay, an island city: borrow any car, take any shortcut, and get the delivery there on time.
 
-The whole game is a single `index.html`. Nothing to install, nothing to build.
+**[Play it now](https://ga1ou.github.io/gta/)** on a phone or a computer. Nothing to install.
+
+The whole game is a single `index.html`, with no build step.
 
 ![Title screen](screenshots/title.jpg)
 
@@ -12,7 +14,9 @@ The whole game is a single `index.html`. Nothing to install, nothing to build.
 
 ## How to play
 
-Download `index.html`, open it in a browser, and press the start button (開始遊戲). You need an internet connection, because the 3D engine and the font load from a CDN. The in-game text is in Traditional Chinese.
+Open the [live demo](https://ga1ou.github.io/gta/) and press the start button (開始遊戲). To run your own copy, download `index.html` and open it in a browser. You need an internet connection, because the 3D engine and the font load from a CDN. The in-game text is in Traditional Chinese.
+
+### Computer
 
 | Key | Action |
 |---|---|
@@ -27,7 +31,23 @@ Download `index.html`, open it in a browser, and press the start button (開始�
 | `R` | Put the car back on the road |
 | `M` or `P` | Map, pause |
 
-Touch controls appear on phones and tablets. Landscape works best.
+### Phone
+
+![Phone controls](screenshots/phone.jpg)
+
+Touch controls appear automatically. Landscape works best.
+
+| Button | Action |
+|---|---|
+| ◀ ▶ | Steer |
+| 油門 / 煞車 | Gas / brake and reverse |
+| 甩尾 | Handbrake drift |
+| 氮氣 | Nitro |
+| 上車 / 下車 | Get in / get out |
+| 跑 / 跳 | Run / jump (on foot) |
+| 視角 / 地圖 | Camera / map |
+
+On foot, use the stick on the left to walk. Drag on the screen to look around.
 
 ## Features
 

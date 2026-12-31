@@ -2,7 +2,8 @@
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <title>鹽灣快遞</title>
 <meta name="claude:search" content="A 3D open-world driving game in the browser, set in an original harbour island city called Salt Bay. Drive or walk third-person, borrow any car, run courier jobs, drift, jump ramps and shake off patrol cars through a day and night cycle. Similar in genre to open-world city crime-and-driving games. Interface in Traditional Chinese.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="鹽灣快遞">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap">
 <style>
 :root{color-scheme:dark;--ink:#fff7ea;--deep:#0d3b42;--coral:#ff6a4d;--sun:#ffd166}
@@ -40,11 +41,20 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}button:focus-visible{o
 #touch{position:fixed;inset:0;pointer-events:none}
 #stick{position:absolute;left:24px;bottom:24px;width:140px;height:140px;border-radius:50%;background:#0d3b4288;border:3px solid #fff7ea99;pointer-events:auto}
 #stick i{position:absolute;left:43px;top:43px;width:48px;height:48px;border-radius:50%;background:#fff7ea}
-#btns{position:absolute;right:18px;bottom:110px;display:grid;grid-template-columns:72px 72px;gap:10px;pointer-events:auto}
-#btns button{height:72px;border-radius:50%;background:#0d3b42aa;border:3px solid #fff7ea99;font-weight:700;font-size:14px}
-body.touch #map{width:96px;height:96px;top:104px;bottom:auto}body.touch #msg{bottom:auto;top:16px;width:44vw;font-size:14px}
-body.touch #keys{display:none}
-@media(max-width:700px){#msg{width:calc(100vw - 40px);bottom:230px}body.touch #msg{top:auto;bottom:310px;width:calc(100vw - 40px)}#speed b{font-size:44px}#nos{width:110px}}
+#steer{position:absolute;left:20px;bottom:20px;width:212px;height:104px;display:grid;grid-template-columns:1fr 1fr;gap:8px;pointer-events:auto}
+#steer i{background:#0d3b4299;border:3px solid #fff7ea99;border-radius:20px;display:grid;place-items:center}#steer i.on,#touch button.on{background:var(--coral)}
+#steer i::after{content:"";border:15px solid transparent;border-right:22px solid #fff7ea;margin-left:-20px}#steer i+i::after{border-right-color:transparent;border-left:22px solid #fff7ea;margin:0 -20px 0 0}
+#btns{position:absolute;right:18px;bottom:18px;display:grid;grid-template-columns:repeat(3,72px);gap:10px;pointer-events:auto}
+#touch button{background:#0d3b4299;border:3px solid #fff7ea99;border-radius:20px;font-weight:900;font-size:16px;height:72px;padding:0;pointer-events:auto;touch-action:none}
+#btns .gas{grid-row:1/3;grid-column:3;height:154px;font-size:20px}
+#top{position:absolute;right:18px;top:112px;display:flex;gap:8px}#top button{height:44px;width:64px;font-size:14px;border-radius:12px}
+body.touch:not(.incar) .c,body.touch.incar .f{display:none!important}
+body.touch{-webkit-touch-callout:none}body.touch #keys{display:none}
+body.touch #map{width:96px;height:96px;top:104px;bottom:auto}
+body.touch #speed{right:auto;left:50%;transform:translateX(-50%);bottom:12px;text-align:center}body.touch #speed b{font-size:44px}body.touch #nos{width:120px;margin:4px auto}body.touch #cn{display:none}
+body.touch #msg{bottom:auto;top:14px;width:38vw;font-size:14px;padding:8px 14px}body.touch #hint{bottom:112px}
+#rot{display:none}
+@media(max-width:700px) and (orientation:portrait){#msg,body.touch #msg{top:212px;bottom:auto;width:calc(100vw - 40px)}body.touch #speed{bottom:200px}body.touch #hint{bottom:290px}#btns{grid-template-columns:repeat(3,56px);gap:7px;right:12px}#btns button{font-size:14px}#steer{left:12px;width:150px;height:96px}#stick{left:12px}body.touch #rot{display:block;font-weight:700}}
 </style></head><body>
 <canvas id="view" tabindex="0" aria-label="遊戲畫面"></canvas>
 <div id="hud" hidden>
@@ -54,8 +64,8 @@ body.touch #keys{display:none}
  <div id="speed"><b id="kmh">0</b> km/h<div id="nos"><i></i></div><span id="cn"></span></div>
  <div id="hint" hidden></div><div id="msg" hidden></div><div id="big"></div>
 </div>
-<div id="touch" hidden><div id="stick"><i></i></div><div id="btns"><button data-k="KeyF">上下車</button><button data-k="ShiftLeft">加速</button><button data-k="KeyM">地圖</button><button data-k="Space">手煞車</button></div></div>
-<div id="start"><h1>鹽灣</h1><p id="intro">你是這座海島城市的新快遞員。車可以借，路可以抄，貨一定要準時到。</p>
+<div id="touch" hidden><div id="stick" class="f"><i></i></div><div id="steer" class="c"><i></i><i></i></div><div id="btns"><button class="c" data-k="KeyF">下車</button><button class="c" data-k="ShiftLeft">氮氣</button><button class="c gas" data-k="KeyW">油門</button><button class="c" data-k="Space">甩尾</button><button class="c" data-k="KeyS">煞車</button><button class="f" data-k="ShiftLeft">跑</button><button class="f" data-k="Space">跳</button><button class="f" data-k="KeyF">上車</button></div><div id="top"><button data-k="KeyC">視角</button><button data-k="KeyM">地圖</button></div></div>
+<div id="start"><h1>鹽灣</h1><p id="intro">你是這座海島城市的新快遞員。車可以借，路可以抄，貨一定要準時到。</p><p id="rot">把手機橫過來玩，視野比較大。</p>
 <div><button id="go" disabled>載入城市中</button><button id="new" hidden>從頭開始</button></div>
 <div id="keys"><span><b>W A S D</b>移動、駕駛</span><span><b>F</b>上下車</span><span><b>空白鍵</b>手煞車甩尾、跳躍</span><span><b>Shift</b>氮氣、奔跑</span><span><b>滑鼠</b>轉視角</span><span><b>C</b>換鏡頭</span><span><b>N</b>電台</span><span><b>H</b>喇叭</span><span><b>R</b>翻正車子</span><span><b>M</b>地圖暫停</span></div></div>
 <div id="pause" hidden><canvas id="bigmap" width="1000" height="1000"></canvas><button id="res">繼續遊戲</button></div>
@@ -387,7 +397,10 @@ const K={};let yaw=0,pit=.2,lookT=0,camMode=0,drag=null;const down=k=>{if(!start
 addEventListener('keydown',e=>{if(!started)return;if(/^(Arrow|Space)/.test(e.code))e.preventDefault();if(!e.repeat){K[e.code]=1;down(e.code)}});addEventListener('keyup',e=>K[e.code]=0);addEventListener('blur',()=>{for(const k in K)K[k]=0});
 const look=(dx,dy,s)=>{yaw-=dx*s;pit=clamp(pit+dy*s,-.12,1.1);lookT=1.6},vw=$('view');
 vw.addEventListener('pointerdown',e=>{vw.focus();drag=[e.clientX,e.clientY,e.pointerId];if(e.pointerType=='mouse'&&started&&!paused)try{vw.requestPointerLock()?.catch?.(()=>{})}catch{}});addEventListener('pointermove',e=>{if(document.pointerLockElement==vw)look(e.movementX,e.movementY,.0024);else if(drag&&e.pointerId==drag[2]){look(e.clientX-drag[0],e.clientY-drag[1],.006);drag[0]=e.clientX;drag[1]=e.clientY}});addEventListener('pointerup',e=>{if(drag&&e.pointerId==drag[2])drag=null});
-const stick={x:0,y:0};{const s=$('stick'),k=s.firstChild,mv=e=>{const r=s.getBoundingClientRect();let x=(e.clientX-r.left-70)/52,y=(e.clientY-r.top-70)/52;const l=hypot(x,y);if(l>1){x/=l;y/=l}stick.x=x;stick.y=y;k.style.transform=`translate(${x*42}px,${y*42}px)`};s.onpointerdown=e=>{s.setPointerCapture(e.pointerId);mv(e)};s.onpointermove=e=>{if(s.hasPointerCapture(e.pointerId))mv(e)};s.onpointerup=s.onpointercancel=()=>{stick.x=stick.y=0;k.style.transform=''};document.querySelectorAll('#btns button').forEach(b=>{b.onpointerdown=()=>{K[b.dataset.k]=1;down(b.dataset.k)};b.onpointerup=b.onpointerleave=b.onpointercancel=()=>K[b.dataset.k]=0})}
+const stick={x:0,y:0};{const s=$('stick'),k=s.firstChild,mv=e=>{const r=s.getBoundingClientRect();let x=(e.clientX-r.left-70)/52,y=(e.clientY-r.top-70)/52;const l=hypot(x,y);if(l>1){x/=l;y/=l}stick.x=x;stick.y=y;k.style.transform=`translate(${x*42}px,${y*42}px)`};s.onpointerdown=e=>{s.setPointerCapture(e.pointerId);mv(e)};s.onpointermove=e=>{if(s.hasPointerCapture(e.pointerId))mv(e)};s.onpointerup=s.onpointercancel=()=>{stick.x=stick.y=0;k.style.transform=''};document.querySelectorAll('#touch button').forEach(b=>{const k=b.dataset.k,off=()=>{K[k]=0;b.classList.remove('on')};b.onpointerdown=e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch{}K[k]=1;b.classList.add('on');down(k)};b.onpointerup=b.onpointercancel=b.onlostpointercapture=off});
+  // Steering pad: one finger can slide between left and right
+  const p=$('steer'),st=x=>{stick.x=x;stick.y=0;p.children[0].classList.toggle('on',x<0);p.children[1].classList.toggle('on',x>0)},pm=e=>{const q=p.getBoundingClientRect();st(e.clientX<q.left+q.width/2?-1:1)};p.onpointerdown=e=>{e.preventDefault();try{p.setPointerCapture(e.pointerId)}catch{}pm(e)};p.onpointermove=e=>{if(p.hasPointerCapture(e.pointerId))pm(e)};p.onpointerup=p.onpointercancel=()=>st(0);addEventListener('contextmenu',e=>e.preventDefault());
+  P.clear=()=>{st(0);stick.x=stick.y=0;k.style.transform='';for(const q in K)K[q]=0;document.querySelectorAll('#touch .on').forEach(q=>q.classList.remove('on'))}}
 const ax=()=>[clamp((K.KeyA||K.ArrowLeft?1:0)-(K.KeyD||K.ArrowRight?1:0)-stick.x,-1,1),clamp((K.KeyW||K.ArrowUp?1:0)-(K.KeyS||K.ArrowDown?1:0)-(abs(stick.y)>.2?stick.y:0),-1,1)];
 function nearCar(){let b=null,d=4;for(const c of cars){const q=hypot(c.x-P.x,c.z-P.z);if(q<d&&hypot(c.vx,c.vz)<9){d=q;b=c}}return b}
 function useCar(){if(P.car){const c=P.car;if(hypot(c.vx,c.vz)>7){big('先減速再下車');return}for(const s of[1,-1]){const x=c.x+cos(c.h)*2*s,z=c.z-sin(c.h)*2*s;if(!hit(x,z,.45)||s<0){P.x=x;P.z=z;break}}c.mode='parked';c.vx=c.vz=0;c.br=0;P.car=null;P.h=c.h;P.sp=0;P.m.visible=true;yaw=c.h;return}
@@ -425,7 +438,7 @@ const cp=new T.Vector3,ct=new T.Vector3;let cd=7,first=true;
 function camera(dt){const c=P.car;let D,Hh,ty;lookT-=dt;if(c){const v=c.v;D=[7.2,10.5,0][camMode]+abs(v)*.035;ty=c.y+1.35;if(lookT<=0){const rev=v<-3;yaw+=angd(yaw,c.h+(rev?PI:0)+(rev?0:clamp(angd(c.h,atan2(c.vx,c.vz)),-.5,.5)*(v>6?.45:0)))*(1-exp(-4.2*dt));pit=lerp(pit,camMode==1?.32:.2,1-exp(-2*dt))}
     if(camMode==2&&lookT<=0){const S=sin(c.h),Kk=cos(c.h);cam.position.set(c.x+S*.55,c.y+c.cy+1.35,c.z+Kk*.55);cam.lookAt(c.x+S*20,c.y+1-sin(c.pitch)*20,c.z+Kk*20);cam.fov=lerp(cam.fov,72+abs(v)*.35,.1);cam.updateProjectionMatrix();first=true;return}D=D||7.5}else{D=4.6;ty=P.y+P.gy+1.55}
   const S=sin(yaw),Kk=cos(yaw),ch=cos(pit),sh=sin(pit);let m=D;for(let d=1;d<=D;d+=.4)if(hit(P.x-S*ch*d,P.z-Kk*ch*d,.35,ty+sh*d+.2)){m=max(1.4,d-.5);break}cd=m<cd?m:lerp(cd,m,1-exp(-3*dt));
-  ct.set(P.x,ty,P.z);cam.position.set(P.x-S*ch*cd,max(.5,ty+sh*cd+.35),P.z-Kk*ch*cd);shake*=exp(-5*dt);const k=shake*.35;cam.position.x+=(random()-.5)*k;cam.position.y+=(random()-.5)*k;if(!c){ct.x-=Kk*.35;ct.z+=S*.35}cam.lookAt(ct.x+S*2,ct.y+.25,ct.z+Kk*2);const f=62+(c?abs(c.v)*.33+(K.ShiftLeft&&nos>0&&c.v>5?7:0):0);cam.fov=lerp(cam.fov,f,1-exp(-5*dt));cam.updateProjectionMatrix()}
+  ct.set(P.x,ty,P.z);cam.position.set(P.x-S*ch*cd,max(.5,ty+sh*cd+.35),P.z-Kk*ch*cd);shake*=exp(-5*dt);const k=shake*.35;cam.position.x+=(random()-.5)*k;cam.position.y+=(random()-.5)*k;if(!c){ct.x-=Kk*.35;ct.z+=S*.35}cam.lookAt(ct.x+S*2,ct.y+.25,ct.z+Kk*2);const f=(cam.aspect<1?74:62)+(c?abs(c.v)*.33+(K.ShiftLeft&&nos>0&&c.v>5?7:0):0);cam.fov=lerp(cam.fov,f,1-exp(-5*dt));cam.updateProjectionMatrix()}
 
 // ---------- Maps ----------
 const MS=1.35,MR=SHORE+30,mapC=canv(MR*2*MS,MR*2*MS,g=>{g.scale(MS,MS);g.translate(MR,MR);g.fillStyle='#2b7f86';g.fillRect(-MR,-MR,MR*2,MR*2);g.fillStyle='#e6c997';g.fillRect(-SHORE,-SHORE,SHORE*2,SHORE*2);g.fillStyle='#fff7ea';g.fillRect(-H,-H,H*2,H*2);for(let i=0;i<N;i++)for(let j=0;j<N;j++){const k=kind(i,j);g.fillStyle=k=='park'?'#8fb06a':k=='res'?'#c7c9a4':k=='down'?'#b59a86':k=='plaza'?'#f2c98a':'#cbb39a';g.fillRect(rc(i)+R/2,rc(j)+R/2,C-R,C-R)}g.fillStyle='#8f705c88';for(const r of rects)g.fillRect(r.x0,r.z0,r.x1-r.x0,r.z1-r.z0);g.fillStyle='#ff6a4d';for(const r of ramps){g.beginPath();g.arc(r.x,r.z,5,0,7);g.fill()}});
@@ -437,8 +450,8 @@ function toggle(){paused=!paused;$('pause').hidden=!paused;if(paused){document.e
 
 // ---------- HUD ----------
 const set=(i,t)=>{const e=$(i);if(e.textContent!=t)e.textContent=t};
-function hud(dt){shown=abs(cash-shown)<2?cash:lerp(shown,cash,1-exp(-6*dt));set('cash','$'+round(shown).toLocaleString());[...$('heat').children].forEach((e,i)=>{e.className=i<heat?'on':'';e.style.opacity=i<heat&&lose>0?.45+.55*(floor(performance.now()/250)%2):1});set('clock',`${String(floor(hour)).padStart(2,'0')}:${String(floor(hour%1*6)*10).padStart(2,'0')}`);const c=P.car;$('speed').style.visibility=c?'visible':'hidden';if(c){set('kmh',round(hypot(c.vx,c.vz)*3.6));$('nos').firstChild.style.width=nos*100+'%';set('cn',c.d.n)}
-  const s=!wait&&left>0;set('time',s?`${floor(left/60)}:${String(floor(left%60)).padStart(2,'0')}`:'');$('time').className=left<10?'low':'';if((msgT-=dt)<0)$('msg').hidden=true;if((bigT-=dt)<0)$('big').style.opacity=0;const n=!c&&nearCar();$('hint').hidden=!n;if(n)set('hint',document.body.classList.contains('touch')?`上車：${n.d.n}`:`按 F 上車：${n.d.n}`)
+function hud(dt){shown=abs(cash-shown)<2?cash:lerp(shown,cash,1-exp(-6*dt));set('cash','$'+round(shown).toLocaleString());[...$('heat').children].forEach((e,i)=>{e.className=i<heat?'on':'';e.style.opacity=i<heat&&lose>0?.45+.55*(floor(performance.now()/250)%2):1});set('clock',`${String(floor(hour)).padStart(2,'0')}:${String(floor(hour%1*6)*10).padStart(2,'0')}`);const c=P.car,ic=document.body.classList;if(touch&&ic.contains('incar')!=!!c){ic.toggle('incar',!!c);P.clear()}$('speed').style.visibility=c?'visible':'hidden';if(c){set('kmh',round(hypot(c.vx,c.vz)*3.6));$('nos').firstChild.style.width=nos*100+'%';set('cn',c.d.n)}
+  const s=!wait&&left>0;set('time',s?`${floor(left/60)}:${String(floor(left%60)).padStart(2,'0')}`:'');$('time').className=left<10?'low':'';if((msgT-=dt)<0)$('msg').hidden=true;if((bigT-=dt)<0)$('big').style.opacity=0;const n=!c&&nearCar();$('hint').hidden=!n;if(n)set('hint',document.body.classList.contains('touch')?`可以上車：${n.d.n}`:`按 F 上車：${n.d.n}`)
   if(AC){const v=c?abs(c.v):0,gr=v<9?v/9:v<20?.35+(v-9)/11*.65:v<33?.4+(v-20)/13*.6:.5+(v-33)/25*.5,th=ax()[1],t=AC.currentTime;eng.g.gain.setTargetAtTime(c?.07+(th?.07:0):0,t,.08);eng.a.frequency.setTargetAtTime(48+gr*120+(K.ShiftLeft?14:0),t,.06);eng.b.frequency.setTargetAtTime((48+gr*120)/2,t,.06);eng.f.frequency.setTargetAtTime(280+gr*900+(th?400:0),t,.08);eng.w.gain.setTargetAtTime(v/52*.16,t,.1);skG.gain.setTargetAtTime(c&&!c.air&&abs(c.lat)>3.2&&hypot(c.vx,c.vz)>7&&max(abs(c.x),abs(c.z))<H?.14:0,t,.05);radioG.gain.setTargetAtTime(c?.32:.05,t,.3);radio()}}
 
 // ---------- Main loop ----------
@@ -456,8 +469,8 @@ function frame(now){requestAnimationFrame(frame);let dt=min(.1,(now-last)/1000||
 
 // ---------- Boot ----------
 own=new Car('sport','#ff6a4d');own.x=rc(4)-7.6;own.z=rc(5)+20;own.h=own.hh=PI;own.home=1;own.hx=own.x;own.hz=own.z;P.x=own.x-4.2;P.z=own.z+9;P.h=yaw=PI;for(const c of cars)if(c!=own&&c.mode=='parked'&&hypot(c.x-own.x,c.z-own.z)<8)c.x=9e3;
-const touch=matchMedia('(pointer:coarse)').matches;if(touch){document.body.classList.add('touch');pr=min(pr,1.25);ren.setPixelRatio(pr);size()}
-function begin(fresh){const s=!fresh&&load();if(s){job=clamp(s.job|0,0,JOBS.length);cash=shown=+s.cash||0;jobN=s.jobN|0}else{job=0;cash=0;jobN=0}if(job>=JOBS.length)gen();step=0;started=true;audio();$('start').hidden=true;$('hud').hidden=false;$('touch').hidden=!touch;vw.focus();enter();save()}
+const touch=matchMedia('(pointer:coarse)').matches;if(touch){sun.shadow.mapSize.set(1024,1024);for(const j of JOBS)for(const q of j.s)for(const f of['d','m'])if(q[f])q[f]=q[f].replace('按 F 上車','按「上車」').replace('按空白鍵甩尾','按「甩尾」').replace('按 Shift ','按「氮氣」');document.body.classList.add('touch');pr=min(pr,1.25);ren.setPixelRatio(pr);size()}
+function begin(fresh){if(touch)try{document.documentElement.requestFullscreen?.().then(()=>screen.orientation?.lock?.('landscape')).catch(()=>{})}catch{}const s=!fresh&&load();if(s){job=clamp(s.job|0,0,JOBS.length);cash=shown=+s.cash||0;jobN=s.jobN|0}else{job=0;cash=0;jobN=0}if(job>=JOBS.length)gen();step=0;started=true;audio();$('start').hidden=true;$('hud').hidden=false;$('touch').hidden=!touch;vw.focus();enter();save()}
 const boot=d=>{if(d?.go)try{localStorage[SK]=JSON.stringify(d.go)}catch{}const s=load(),g=$('go');g.disabled=false;g.textContent=s&&(s.job||s.cash)?'繼續遊戲':'開始遊戲';$('new').hidden=!(s&&(s.job||s.cash));g.onclick=()=>begin(0);$('new').onclick=()=>begin(1);requestAnimationFrame(frame)};
 window.claude?.hot?.snapshot(()=>started?{go:{job,cash,jobN}}:{});window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
 window.game={P,K,cars,sim,PL,ramps,reset,get s(){return{job,step,left,cash,heat,hour,night,wait,tgt,pts,way,lose}},set hour(h){hour=h},set job(j){job=j;step=0;enter()},crime,useCar,ren};

@@ -1,0 +1,89 @@
+// ---------- People ----------
+// Poses are built here every frame (clip blending, aiming, hit reactions, ragdolls) and written to a
+// texture that the vertex shader uses for skinning. One draw call per model and detail level.
+const HM=AS.img['people.json'],HB=AS.img['people.bin'],CL=HM.clips,PAR=HM.par,NB=26,WND=8,BW=NB*3+WND,ROWS=mob?110:220;
+const CQ=(()=>{const a=new Int16Array(HB,...HM.q),o=new Float32Array(a.length);for(let i=0;i<a.length;i++)o[i]=a[i]/32767;return o})(),CP=new Float32Array(HB,...HM.pel);
+const SUB=[...Array(NB)].map((_,i)=>{const o=[];for(let j=0;j<NB;j++){let k=j;while(k>=0&&k!=i)k=PAR[k];if(k==i)o.push(j)}return o});
+const UPPER=SUB[1];
+// Small quaternion helpers on flat arrays
+const qmul=(a,i,b,j,o,k)=>{const ax=a[i],ay=a[i+1],az=a[i+2],aw=a[i+3],bx=b[j],by=b[j+1],bz=b[j+2],bw=b[j+3];o[k]=ax*bw+aw*bx+ay*bz-az*by;o[k+1]=ay*bw+aw*by+az*bx-ax*bz;o[k+2]=az*bw+aw*bz+ax*by-ay*bx;o[k+3]=aw*bw-ax*bx-ay*by-az*bz};
+const qrot=(q,i,x,y,z,o,k)=>{const a=q[i],b=q[i+1],c=q[i+2],w=q[i+3],tx=2*(b*z-c*y),ty=2*(c*x-a*z),tz=2*(a*y-b*x);o[k]=x+w*tx+b*tz-c*ty;o[k+1]=y+w*ty+c*tx-a*tz;o[k+2]=z+w*tz+a*ty-b*tx};
+const qlerp=(a,i,b,j,t,o,k)=>{const s=a[i]*b[j]+a[i+1]*b[j+1]+a[i+2]*b[j+2]+a[i+3]*b[j+3]<0?-t:t,u=1-t;let x=a[i]*u+b[j]*s,y=a[i+1]*u+b[j+1]*s,z=a[i+2]*u+b[j+2]*s,w=a[i+3]*u+b[j+3]*s;const l=1/Math.sqrt(x*x+y*y+z*z+w*w||1);o[k]=x*l;o[k+1]=y*l;o[k+2]=z*l;o[k+3]=w*l};
+const BODY=HM.people.map(p=>{const R0=new Float32Array(p.R0),P0=new Float32Array(p.P0),off=new Float32Array(NB*3),c=new Float32Array(NB*4);for(let i=0;i<NB;i++){c[i*4]=-R0[i*4];c[i*4+1]=-R0[i*4+1];c[i*4+2]=-R0[i*4+2];c[i*4+3]=R0[i*4+3]}
+  for(let i=1;i<NB;i++){const a=PAR[i];qrot(c,a*4,P0[i*3]-P0[a*3],P0[i*3+1]-P0[a*3+1],P0[i*3+2]-P0[a*3+2],off,i*3)}return{g:p.g,R0,P0,off,inv:c,hand:p.hand,h:p.h,gnd:{}}});
+function fk(B,q,P){const o=B.off;for(let i=1;i<NB;i++){const a=PAR[i],j=a*3;qrot(q,a*4,o[i*3],o[i*3+1],o[i*3+2],P,i*3);P[i*3]+=P[j];P[i*3+1]+=P[j+1];P[i*3+2]+=P[j+2]}}
+// Read one clip into q (104 floats) and p (pelvis). ph is 0..1 through the clip
+function sample(B,clip,ph,q,p){const c=CL[clip],v=c[B.g]||c.m,g=c[B.g]?B.g:'m',n=v[1];let a=v[0],b=a,t=0;if(n>1){const f=c.l?((ph%1)+1)%1*n:clamp(ph,0,1)*(n-1),i=floor(f);t=f-i;a=v[0]+(c.l?i%n:min(i,n-1));b=v[0]+(c.l?(i+1)%n:min(i+1,n-1))}
+  if(t<.001)for(let i=0;i<104;i++)q[i]=CQ[a*104+i];else for(let i=0;i<104;i+=4)qlerp(CQ,a*104+i,CQ,b*104+i,t,q,i);
+  const k=B.P0[1]/HM.ref[g];for(let i=0;i<3;i++)p[i]=lerp(CP[a*3+i],CP[b*3+i],t)*k;p[1]-=ground0(B,clip)}
+const tq=new Float32Array(104),tp=new Float32Array(3),uq=new Float32Array(104),up=new Float32Array(3),tJ=new Float32Array(78),r4=new Float32Array(4),r3=new Float32Array(3);
+// How far a clip has to move down so the feet of this body touch the floor
+function ground0(B,clip){if(clip in B.gnd)return B.gnd[clip];B.gnd[clip]=0;if(clip=='ride'||clip=='drive'||clip=='getup'||clip=='rise')return 0;const c=CL[clip],v=c[B.g]||c.m,q=new Float32Array(104),p=[0,0,0],J=new Float32Array(78),toe=min(B.P0[17*3+1],B.P0[21*3+1]),heel=min(B.P0[16*3+1],B.P0[20*3+1]);let m=9;for(let k=0;k<6;k++){sample(B,clip,k/6,q,p);J.set(p);fk(B,q,J);m=min(m,J[52]-toe,J[64]-toe,J[49]-heel,J[61]-heel)}return B.gnd[clip]=m}
+// Pose state of one person
+const newState=()=>({q:new Float32Array(104),p:new Float32Array(3),oq:new Float32Array(104),op:new Float32Array(3),J:new Float32Array(78),c:null,b:1,bt:.18,act:null,hr:new Float32Array(15),hw:new Float32Array(15),hot:0,w:[],pitch:0,look:0,mat:new T.Matrix4,sq:new Float32Array(104)});
+// Start a one-shot action (punch, hit, reload...). up: only the upper body plays it
+const act=(st,c,o={})=>{freeze(st,o.fade??.09);const a=o.from||0,b=o.to||1;st.act={c,t:0,d:CL[c].d*(b-a)/(o.sp||1),up:!!o.up,hold:!!o.hold,from:a,to:b};return st.act};
+const freeze=(st,t)=>{st.oq.set(st.q);st.op.set(st.p);st.b=0;st.bt=max(.02,t)};
+// Push a body part: springs bring it back. ch: 0 pelvis 1 chest 2 head 3 left arm 4 right arm
+const CH=[0,2,4,7,11],CHK=[120,95,120,60,60],CHD=[13,11,10,9,9];
+const jolt=(st,ch,x,y,z)=>{st.hw[ch*3]+=x;st.hw[ch*3+1]+=y;st.hw[ch*3+2]+=z;st.hot=1.6};
+const rotSub=(q,b,x,y,z)=>{const a=Math.sqrt(x*x+y*y+z*z);if(a<1e-4)return;const s=sin(a/2)/a;r4[0]=x*s;r4[1]=y*s;r4[2]=z*s;r4[3]=cos(a/2);for(const j of SUB[b])qmul(r4,0,q,j*4,q,j*4)};
+/* o: {up:clip, uph:phase, uw:weight, legs:yaw of the lower body, pitch, look} */
+function pose(st,i,clip,ph,dt,o){const B=BODY[i],q=st.q;if(st.c!=clip){if(st.c)freeze(st,o?.fade??.2);st.c=clip}
+  let base=clip,bp=ph;const A=st.act;if(A){A.t+=dt/A.d;if(A.t>=1&&!A.hold){st.act=null;freeze(st,.16)}else if(!A.up){base=A.c;bp=lerp(A.from,A.to,min(1,A.t))}}
+  sample(B,base,bp,tq,tp);
+  if(o?.legs)for(const b of[0,14,18]){const h=o.legs/2;r4[0]=r4[2]=0;r4[1]=sin(h);r4[3]=cos(h);if(b)for(const j of SUB[b])qmul(r4,0,tq,j*4,tq,j*4);else qmul(r4,0,tq,0,tq,0)}
+  const U=st.act?.up?st.act.c:o?.up;if(U){const w=st.act?.up?1:o.uw??1,p2=st.act?.up?lerp(st.act.from,st.act.to,min(1,st.act.t)):o.uph||0;sample(B,U,p2,uq,up);for(const b of UPPER)qlerp(tq,b*4,uq,b*4,w,tq,b*4)}
+  if(st.b<1){st.b=min(1,st.b+dt/st.bt);const t=st.b*st.b*(3-2*st.b);for(let k=0;k<104;k+=4)qlerp(st.oq,k,tq,k,t,q,k);for(let k=0;k<3;k++)st.p[k]=lerp(st.op[k],tp[k],t)}else{q.set(tq);st.p.set(tp)}
+  // Layers on top are written to a copy so they never feed back into the blend
+  const s=st.sq;s.set(q);const pt=o?.pitch||0;st.pitch=lerp(st.pitch,pt,1-exp(-16*dt));if(abs(st.pitch)>.003){rotSub(s,2,st.pitch*.45,0,0);rotSub(s,3,st.pitch*.45,0,0);rotSub(s,5,st.pitch*.1,0,0)}
+  st.look=lerp(st.look,clamp(o?.look||0,-1.1,1.1),1-exp(-6*dt));if(abs(st.look)>.01){rotSub(s,4,0,st.look*.4,0);rotSub(s,5,0,st.look*.6,0)}
+  if(st.hot>0){st.hot-=dt;const n=max(1,Math.ceil(dt/.012)),h=dt/n;for(let c=0;c<5;c++){for(let k=c*3;k<c*3+3;k++)for(let u=0;u<n;u++){st.hw[k]+=(-CHK[c]*st.hr[k]-CHD[c]*st.hw[k])*h;st.hr[k]=clamp(st.hr[k]+st.hw[k]*h,-1.1,1.1)}rotSub(s,CH[c],st.hr[c*3],st.hr[c*3+1],st.hr[c*3+2])}}
+  tJ[0]=st.p[0];tJ[1]=st.p[1];tJ[2]=st.p[2];fk(B,s,tJ)}
+
+const boneD=new Float32Array(BW*ROWS*4),boneT=new T.DataTexture(boneD,BW,ROWS,T.RGBAFormat,T.FloatType);boneT.needsUpdate=true;let rowN=0;
+// Skin matrices of the pose in (q, tJ) go into the next row of the texture
+function writeRow(B,q){const r=rowN<ROWS?rowN++:ROWS-1,D=boneD;let o=r*BW*4;for(let b=0;b<NB;b++){qmul(q,b*4,B.inv,b*4,r4,0);const x=r4[0],y=r4[1],z=r4[2],w=r4[3],a=1-2*(y*y+z*z),c=2*(x*y-z*w),d=2*(x*z+y*w),e=2*(x*y+z*w),f=1-2*(x*x+z*z),g=2*(y*z-x*w),h=2*(x*z-y*w),i=2*(y*z+x*w),j=1-2*(x*x+y*y),u=B.P0[b*3],v=B.P0[b*3+1],t=B.P0[b*3+2];
+  D[o++]=a;D[o++]=c;D[o++]=d;D[o++]=tJ[b*3]-(a*u+c*v+d*t);D[o++]=e;D[o++]=f;D[o++]=g;D[o++]=tJ[b*3+1]-(e*u+f*v+g*t);D[o++]=h;D[o++]=i;D[o++]=j;D[o++]=tJ[b*3+2]-(h*u+i*v+j*t)}return r}
+const HV=`attribute vec4 sI,sW,iA;uniform highp sampler2D bT;varying vec3 vB;flat varying vec2 vI;vec4 hR[3];void hSkin(){int r=int(iA.x+.5);for(int k=0;k<3;k++){vec4 s=vec4(0.);for(int j=0;j<4;j++){float w=sW[j];if(w<.004)continue;s+=w*texelFetch(bT,ivec2(int(sI[j]+.5)*3+k,r),0);}hR[k]=s;}vB=position;vI=iA.xy;}`;
+// Blood soaks through the clothes around each wound and runs down; it is wet, so it shines
+const HF2=`varying vec3 vB;flat varying vec2 vI;uniform highp sampler2D bT;uniform float gore;float hB1=0.;float n3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);vec4 a=vec4(0.,57.,113.,170.)+dot(i,vec3(1.,57.,113.));vec4 l=fract(sin(a)*43758.5453),h=fract(sin(a+1.)*43758.5453);vec4 m=mix(l,h,f.x);vec2 k=mix(m.xz,m.yw,f.y);return mix(k.x,k.y,f.z);}`;
+const HF3=`#include <color_fragment>
+if(vI.y>.5&&gore>.5){float n1=n3(vB*46.),n2=n3(vB*vec3(120.,26.,120.)),k=0.,hole=0.;for(int i=0;i<${WND};i++){vec4 w=texelFetch(bT,ivec2(${NB*3}+i,int(vI.x+.5)),0);if(w.w<=0.)continue;vec3 d=vB-w.xyz;float r=w.w,l=length(d)+(n1-.5)*r*.8;k=max(k,1.-smoothstep(r*.45,r,l));float dn=-d.y,L=r*(3.+3.*n3(w.xyz*9.));if(dn>0.&&dn<L){float wd=r*(.62-.4*dn/L);k=max(k,(1.-smoothstep(wd*.55,wd,length(d.xz)+(n2-.45)*r*.75))*(1.-smoothstep(L*.6,L,dn)));}hole=max(hole,1.-smoothstep(.006,.013,length(d)));}
+k=clamp(k,0.,1.);hB1=k;diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.2,.004,.003),diffuseColor.rgb*vec3(.4,.02,.015),.3+.35*n1),k*.94);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.03,.001,.001),hole);}`;
+const goreU={value:1};
+const hPatch=(m,std)=>{m.onBeforeCompile=q=>{q.uniforms.bT={value:boneT};q.uniforms.gore=goreU;q.vertexShader=q.vertexShader.replace('#include <common>','#include <common>\n'+HV).replace('#include <uv_vertex>','hSkin();\n#include <uv_vertex>').replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\nobjectNormal=normalize(vec3(dot(hR[0].xyz,normal),dot(hR[1].xyz,normal),dot(hR[2].xyz,normal)));').replace('#include <begin_vertex>','vec4 hp=vec4(position,1.);vec3 transformed=vec3(dot(hR[0],hp),dot(hR[1],hp),dot(hR[2],hp));');
+  if(!std)return;let f=q.fragmentShader.replace('#include <common>','#include <common>\n'+HF2).replace('#include <color_fragment>',HF3).replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,.2,hB1);');
+  // The normal map keeps x in the top half and y in the bottom half, both grey, so compression does not smear them
+  f=f.replace('#include <normal_fragment_maps>',T.ShaderChunk.normal_fragment_maps.split('texture2D( normalMap, vNormalMapUv ).xyz * 2.0 - 1.0').join('vec3(texture2D(normalMap,vec2(vNormalMapUv.x,.5+vNormalMapUv.y*.5)).g,texture2D(normalMap,vec2(vNormalMapUv.x,vNormalMapUv.y*.5)).g,1.)*2.-1.'));
+  // Light bleeds a little through skin and cloth edges
+  f=f.replace('#include <opaque_fragment>','{float nv=clamp(dot(normalize(vViewPosition),normal),0.,1.);outgoingLight+=diffuseColor.rgb*vec3(.5,.36,.3)*pow(1.-nv,3.)*.35;}\n#include <opaque_fragment>');q.fragmentShader=f};m.customProgramCacheKey=()=>'hum'+m.type+(std?1:0);return m};
+const flatN=(()=>{const t=new T.DataTexture(new Uint8Array([128,128,128,255]),1,1);t.needsUpdate=true;return t})();
+const HTX=[];
+const geoOf=(B,l,N)=>{const g=new T.BufferGeometry,P0=new Int16Array(B,...l.p),q=new Float32Array(P0.length);for(let j=0;j<q.length;j++)q[j]=P0[j]/32767*2;g.setAttribute('position',new T.BufferAttribute(q,3));g.setAttribute('normal',new T.BufferAttribute(new Int8Array(B,...l.n),3,true));const U0=new Uint16Array(B,...l.u),uv=new Float32Array(U0.length);for(let j=0;j<uv.length;j+=2){uv[j]=U0[j]/65535;uv[j+1]=1-U0[j+1]/65535}g.setAttribute('uv',new T.BufferAttribute(uv,2));g.setAttribute('sI',new T.BufferAttribute(new Float32Array(new Uint8Array(B,...l.i)),4));g.setAttribute('sW',new T.BufferAttribute(new Uint8Array(B,...l.w),4,true));g.setIndex(new T.BufferAttribute(new Uint16Array(B,...l.x),1));const a=new T.InstancedBufferAttribute(new Float32Array(N*4),4);a.setUsage(T.DynamicDrawUsage);g.setAttribute('iA',a);return g};
+const HU=HM.people.map((p,i)=>{const map=photo(p.tex+'.webp'),nm=mob?null:flatN.clone(),mt=hPatch(new T.MeshStandardMaterial({map,normalMap:nm,normalScale:new T.Vector2(1.15,1.15),roughness:.74,alphaTest:.35,side:2,envMapIntensity:.6}),1),dm=hPatch(new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,map,alphaTest:.35,side:2}));if(nm)nm.needsUpdate=true;HTX.push({p,map,mt,nm});
+  const mk=(g,k,N)=>{const m=new T.InstancedMesh(g,mt,N);m.customDepthMaterial=dm;m.castShadow=k<2||!mob;m.receiveShadow=true;m.frustumCulled=false;m.count=0;m.N=N;scene.add(m);return m};
+  const N1=i?40:3,o=[null,mk(geoOf(HB,p.lod[1],N1),1,N1),mk(geoOf(HB,p.lod[2],i?90:3),2,i?90:3)];o.hi=B=>{const N=i?14:3;o[0]=mk(geoOf(B,p.lod[0],N),0,N)};return o});
+// Sharper bodies, faces and cloth arrive in the background on computers
+async function sharpPeople(){if(mob)return;const get=async(n,bin)=>{const q=await fetch(`assets/${n}?v=${VER}`);if(!q.ok)throw 0;return bin?q.arrayBuffer():createImageBitmap(await q.blob(),{imageOrientation:'flipY'})},swap=(t,img)=>{t.dispose();t.image=img;t.isDataTexture=false;t.flipY=false;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.anisotropy=8;t.unpackAlignment=4;t.needsUpdate=true};
+  try{const b=await get('people_hi.bin',1);HU.forEach(o=>o.hi(b));for(const h of HTX){const[c,n]=await Promise.all([get(h.p.tex+'_h.webp'),get(h.p.tex+'_n.webp')]);swap(h.map,c);await new Promise(r=>setTimeout(r,60));const t=new T.Texture(n);t.flipY=false;t.anisotropy=4;t.needsUpdate=true;h.mt.normalMap=t;await new Promise(r=>setTimeout(r,60))}}catch{}}
+const hm=new T.Matrix4,hq=new T.Quaternion,he=new T.Euler,hv=new T.Vector3,hs=new T.Vector3(1,1,1),fwd=new T.Vector3;
+// Queue one person for drawing with the pose now in (q, tJ)
+function emit(i,mat,row,wounds,d){const o=HU[i],a=mob?13:9,b=mob?13:30;let m=d<a&&o[0]||d<b?(d<a&&o[0])||o[1]:o[2];if(m.count>=m.N){m=o[2];if(m.count>=m.N)return}m.setMatrixAt(m.count,mat);m.geometry.attributes.iA.setXYZW(m.count,row,wounds?1:0,0,0);m.count++}
+// Pose and draw. Keeps the world position of every joint for hit tests
+function human(i,mat,st,clip,ph,dt,d,o){const B=BODY[i];if(st.rag){ragPose(st,B);mat=st.mat}else{pose(st,i,clip,ph,dt,o);st.mat.copy(mat)}
+  const e=mat.elements,J=st.J;for(let b=0;b<78;b+=3){const x=tJ[b],y=tJ[b+1],z=tJ[b+2];J[b]=e[0]*x+e[4]*y+e[8]*z+e[12];J[b+1]=e[1]*x+e[5]*y+e[9]*z+e[13];J[b+2]=e[2]*x+e[6]*y+e[10]*z+e[14]}
+  st.i=i;st.seen=tm;const r=writeRow(B,st.sq);if(st.w.length){let k=(r*BW+NB*3)*4;for(let j=0;j<WND;j++){const w=st.w[j];boneD[k++]=w?w[0]:0;boneD[k++]=w?w[1]:0;boneD[k++]=w?w[2]:0;boneD[k++]=w?w[3]:0}}emit(i,mat,r,st.w.length,d);return r}
+// World matrix of a hand: z along the fingers, y along the thumb, so a weapon can sit in it
+const hY=new T.Vector3,hZ=new T.Vector3,hX=new T.Vector3,hQ=new T.Quaternion;
+function handAt(st,out){const B=BODY[st.i],h=B.hand,q=st.sq,b=13;qmul(q,b*4,B.inv,b*4,r4,0);qrot(r4,0,h[1],h[4],h[7],r3,0);hY.set(r3[0],r3[1],r3[2]).transformDirection(st.mat);qrot(r4,0,h[2],h[5],h[8],r3,0);hZ.set(r3[0],r3[1],r3[2]).transformDirection(st.mat);hX.crossVectors(hZ,hY).normalize();hZ.crossVectors(hY,hX).normalize();const J=st.J;return out.makeBasis(hX,hZ,hY).setPosition(J[39]+hY.x*.075+hZ.x*.012,J[40]+hY.y*.075+hZ.y*.012,J[41]+hY.z*.075+hZ.z*.012)}
+// Rest-pose position of a world point on bone b, so a wound stays on the skin or cloth it hit
+function toBind(st,b,x,y,z){const B=BODY[st.i],J=st.J,m=hm.copy(st.mat).invert().elements,q=st.sq,dx=x-J[b*3],dy=y-J[b*3+1],dz=z-J[b*3+2],lx=m[0]*dx+m[4]*dy+m[8]*dz,ly=m[1]*dx+m[5]*dy+m[9]*dz,lz=m[2]*dx+m[6]*dy+m[10]*dz;qmul(B.R0,b*4,[-q[b*4],-q[b*4+1],-q[b*4+2],q[b*4+3]],0,r4,0);qrot(r4,0,lx,ly,lz,r3,0);return[r3[0]+B.P0[b*3],r3[1]+B.P0[b*3+1],r3[2]+B.P0[b*3+2]]}
+const wound=(st,b,x,y,z,r)=>{if(st.i===undefined)return;const p=toBind(st,b,x,y,z);st.w.push([...p,r*.35,r]);if(st.w.length>WND)st.w.shift()};
+const bleed=(st,dt)=>{for(const w of st.w)w[3]+=(w[4]-w[3])*(1-exp(-dt*.9))};
+// Capsules used for hit tests: bone, from joint, to joint (or an offset up), radius, part
+const CAPS=[[5,5,-1,.115,'head'],[3,2,4,.165,'chest'],[1,0,2,.155,'belly'],[7,7,8,.06,'armL'],[8,8,9,.05,'armL'],[11,11,12,.06,'armR'],[12,12,13,.05,'armR'],[14,14,15,.088,'legL'],[15,15,16,.066,'legL'],[18,18,19,.088,'legR'],[19,19,20,.066,'legR']];
+// Closest hit of a ray on a person: {t,b,part,p} or null
+function hitBody(st,o,d,len){if(st.i===undefined||tm-st.seen>.3)return null;const J=st.J;let best=null;for(const[b,a,c,r,part]of CAPS){let ax=J[a*3],ay=J[a*3+1],az=J[a*3+2],bx,by,bz;if(c<0){const nx=ax-J[12],ny=ay-J[13],nz=az-J[14],l=.16/(hypot(nx,ny,nz)||1);bx=ax+nx*l;by=ay+ny*l;bz=az+nz*l}else{bx=J[c*3];by=J[c*3+1];bz=J[c*3+2]}
+    // closest approach of the ray and the bone segment
+    const ux=bx-ax,uy=by-ay,uz=bz-az,wx=o[0]-ax,wy=o[1]-ay,wz=o[2]-az,A=ux*ux+uy*uy+uz*uz,Bq=ux*d[0]+uy*d[1]+uz*d[2],D=ux*wx+uy*wy+uz*wz,Eq=d[0]*wx+d[1]*wy+d[2]*wz,den=A-Bq*Bq;let s=den>1e-6?clamp((D-Bq*Eq)/den,0,1):.5,t=Bq*s-Eq;if(t<0||t>len+r)continue;const px=o[0]+d[0]*t-ax-ux*s,py=o[1]+d[1]*t-ay-uy*s,pz=o[2]+d[2]*t-az-uz*s,l2=px*px+py*py+pz*pz;if(l2>r*r)continue;t-=Math.sqrt(r*r-l2);if(t>len||best&&t>best.t)continue;best={t,b,part,p:[o[0]+d[0]*t,o[1]+d[1]*t,o[2]+d[2]*t]}}return best}

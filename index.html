@@ -71,7 +71,7 @@ body.touch #msg{bottom:auto;top:14px;width:38vw;font-size:14px;padding:8px 14px}
 <div id="pause" hidden><canvas id="bigmap" width="1000" height="1000"></canvas><button id="res">繼續遊戲</button></div>
 <script>
 // Say why the game cannot start instead of showing "loading" forever
-addEventListener('error',()=>{const g=document.getElementById('go');if(!g.disabled)return;let gl;try{gl=document.createElement('canvas').getContext('webgl2')}catch{}
+addEventListener('error',e=>{const g=document.getElementById('go');if(!g.disabled||e.target!==window&&e.target.tagName!='SCRIPT')return;let gl;try{gl=document.createElement('canvas').getContext('webgl2')}catch{}
   g.textContent='無法啟動';document.getElementById('intro').textContent=!window.THREE?'3D 引擎下載失敗，請檢查網路後重新整理。':!gl?'這個瀏覽器沒有開啟 3D 繪圖（WebGL）。請改用 Chrome 或 Safari，並確認硬體加速有打開。':'遊戲載入時發生錯誤，請重新整理再試一次。'},true);
 </script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>

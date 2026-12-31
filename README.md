@@ -26,9 +26,9 @@ A 3D open-world game that runs in the browser. You are the new courier in Salt B
 |---|---|
 | ![City street](screenshots/street.jpg) | ![Helicopter](screenshots/helicopter.jpg) |
 
-| Bridge in the rain | Title screen |
+| Bridge at 201 km/h | Title screen |
 |---|---|
-| ![Bridge in the rain](screenshots/race-bridge.jpg) | ![Title screen](screenshots/title.jpg) |
+| ![Bridge at 201 km/h](screenshots/race-bridge.jpg) | ![Title screen](screenshots/title.jpg) |
 
 ## How to play
 

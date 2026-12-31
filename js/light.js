@@ -30,7 +30,7 @@ if(svK>0.){vec3 wq=cameraPosition-vViewPosition*mat3(viewMatrix),wm=normal*mat3(
 `;
  C.fog_pars_vertex=C.fog_pars_vertex.replace('varying float vFogDepth;','varying float vFogDepth;varying vec3 vFogV;');C.fog_vertex=C.fog_vertex.replace('vFogDepth = - mvPosition.z;','vFogDepth = - mvPosition.z;vFogV=mvPosition.xyz;');
  C.fog_pars_fragment=C.fog_pars_fragment.replace('varying float vFogDepth;','varying float vFogDepth;varying vec3 vFogV;uniform vec3 sdW,sunC;uniform float hz;');
- C.fog_fragment=C.fog_fragment.replace('gl_FragColor.rgb = mix( gl_FragColor.rgb, fogColor, fogFactor );','{vec3 fv=normalize(vFogV)*mat3(viewMatrix);float sa=max(dot(fv,sdW),0.),lf=length(vFogV),h1=(1.-exp(-lf*hz*exp(-max(cameraPosition.y+fv.y*lf*.5,0.)*.011)));fogFactor=max(fogFactor,h1);gl_FragColor.rgb=mix(gl_FragColor.rgb,fogColor*.92+sunC*(pow(sa,5.)*.16+pow(sa,28.)*.34),fogFactor);}');
+ C.fog_fragment=C.fog_fragment.replace('gl_FragColor.rgb = mix( gl_FragColor.rgb, fogColor, fogFactor );','{vec3 fv=normalize(vFogV)*mat3(viewMatrix);float sa=max(dot(fv,sdW),0.),lf=length(vFogV),h1=(1.-exp(-lf*hz*exp(-max(cameraPosition.y+fv.y*lf*.5,0.)*.011)));fogFactor=max(fogFactor,h1);gl_FragColor.rgb=mix(gl_FragColor.rgb,fogColor*.92+sunC*(pow(sa,5.)*.1+pow(sa,28.)*.24),fogFactor);}');
  const base=q=>{Object.assign(q.uniforms,GLU)},P0=T.Material.prototype;
  Object.defineProperty(P0,'onBeforeCompile',{configurable:true,get(){const f=this._obc,m=this;return f?(q,r)=>{base(q);f.call(m,q,r)}:base},set(f){this._obc=f}});P0.customProgramCacheKey=function(){return this._obc?this._obc.toString():''}}
 

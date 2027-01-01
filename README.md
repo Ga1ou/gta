@@ -132,13 +132,15 @@ On foot, use the stick on the left to walk. Drag on the screen to look around.
 **City**
 
 - 81 blocks: downtown, shopping streets, houses, a container harbour, parks and beaches
+- Streets you can look at up close: brick and plaster houses with porches, chimneys, tiled roofs and gardens, shop fronts with awnings, roller shutters, fire escapes and air conditioners, utility poles with wires, and vending machines that light up at night
+- Grass made of single blades on lawns, in parks and along the race track. It moves in the wind and bends under feet and wheels
 - More than 1,200 parked cars and about 65 vehicles in traffic: saloons, estates, hatchbacks, people carriers, off-roaders, pickups, taxis, supercars, box trucks, scooters and city buses with passengers on board. They have number plates, interiors and drivers, they indicate before they turn, and every one of them can be yours
 - 16 kinds of passers-by, each person with their own clothes, hair colour and height. They blink, look at you, talk, smile, and look angry or frightened when they have reason to
 - People chat in groups, sit on benches and at cafe tables, listen to buskers, dance at the beach, work out, fish from the pier and put up umbrellas when it rains. Run into them and they tell you what they think, out loud
 - Ten shops you can walk into, marked on the map: noodles that heal you, ammunition and a bulletproof vest, five outfits to try on in front of a mirror, coffee and scratch cards. What you see through the glass is the real shop
 - Point a gun at the person behind the counter and they empty the till. Then the alarm goes off, and the longer you stay, the more police wait outside
 - Scooters lean into bends, and their riders put a foot on the ground when they stop
-- Traffic that obeys the lights, and a street full of things you can knock over: benches, post boxes, parking meters, menu boards, cafe tables with cups on them, bus shelters with people waiting, and hydrants that burst
+- Traffic that obeys the lights, and a street full of things you can knock over: benches, post boxes, parking meters, menu boards, cafe tables with cups on them, garden fences, potted plants, rubbish bins, vending machines, bus shelters with people waiting, and hydrants that burst
 - Rain and lightning, with wet roads that mirror the city lights and grip less
 - A day and night cycle of about 13 minutes, and 7 jump ramps on the beach
 
@@ -167,15 +169,16 @@ Violence with guns, knives, a bat and explosions, and blood. Not suitable for yo
 ## Tech
 
 - [three.js](https://threejs.org/) r160, MIT licensed. No build step: `index.html`, the `js` folder and the `assets` folder are the whole game
-- The city, the circuit, the helicopters, the speedboats and all effects are generated in code. The scooters, buses, trucks, jet skis, street lamps, traffic lights and the street furniture are our own models: smooth surfaces written as Python functions, cut into panels, shaded in Blender
+- The city plan, the circuit, the helicopters, the speedboats and all effects are generated in code. House fronts and many street objects are put together from photo-scanned parts out of the free Poly Haven library. The scooters, buses, trucks, jet skis, street lamps, traffic lights and the street furniture are our own models: smooth surfaces written as Python functions, cut into panels, shaded in Blender
 - Two-axle tyre model with a friction circle, weight transfer, traction control and aerodynamic grip
 - The racing line is computed from the shape of the track, together with how fast every metre can be taken
 - People blend about 90 motion clips on the CPU and are skinned on the GPU, with one draw call per model and detail level. Eyelids, jaw, mouth, brows and eyes move in the vertex shader. Falls are simulated with Verlet integration
 - Parked cars, street furniture, trees and crowds are drawn in batches with a level of detail chosen every frame
 - Wounds are stored on the body itself, so they move with the skin and clothes
+- Windows are recessed into the walls in the pixel shader, with real depth, side faces and sun shadows
 - Hand-written shaders for per-object motion blur, bloom, ambient occlusion, depth of field, colour grading, the road mirror, rain on the windscreen and the 3D rooms behind every window
 - Engine notes are synthesised from the firing order of 4, 8 and 12 cylinder engines. Guns, tyres, crowds, rain and music are made live with Web Audio too, mixed with recorded impacts
-- About 12 MB to start. On a computer, another 8 MB of sharper people loads during play
+- About 13 MB to start. On a computer, another 16 MB of sharper people, house fronts and street objects loads during play
 - Effects and resolution drop automatically when the graphics card cannot keep up
 
 ## Known limitations
@@ -187,4 +190,4 @@ Violence with guns, knives, a bat and explosions, and blood. Not suitable for yo
 
 ## About
 
-Made with Claude. The city, story, team and shop names are original. The people, the car bodies, the weapons, the tree branches and the photo materials come from free libraries, listed with their authors and licences in [assets/CREDITS.md](assets/CREDITS.md). This project is not affiliated with any existing game or its publisher.
+Made with Claude. The city, story, team and shop names are original. The people, the car bodies, the weapons, the parts of the house fronts, the tree branches and the photo materials come from free libraries, listed with their authors and licences in [assets/CREDITS.md](assets/CREDITS.md). This project is not affiliated with any existing game or its publisher.

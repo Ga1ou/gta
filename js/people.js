@@ -46,7 +46,7 @@ function pose(st,i,clip,ph,dt,o){const B=BODY[i],q=st.q;if(st.c!=clip){if(st.c)f
   st.look=lerp(st.look,clamp(o?.look||0,-1.1,1.1),1-exp(-6*dt));if(abs(st.look)>.01){rotSub(s,4,0,st.look*.4,0);rotSub(s,5,0,st.look*.6,0)}
   if(st.smp!==undefined){// Stamping: knee up, then straight down
     const p=st.smp,u=p<.42?smooth3(p/.42):p<.52?1-(p-.42)/.1:0;rotSub(s,18,-1.3*u,0,0);rotSub(s,19,1.55*u,0,0);rotSub(s,2,.12+.3*(p>.42&&p<.75?1:0)*(1-u),0,0)}
-  if(o?.bat)batPose(B,s,st,o.bat,dt);else st.bk=null;if(o?.hand)reach(B,s,st,...o.hand);if(o?.hands){for(const h of o.hands){reach(B,s,st,...h);for(const j of SUB[h[0]?13:9])qmul(CAB.turnQ,0,q,j*4,s,j*4)}}
+  if(o?.rd)ridePose(B,s,st,o.rd);if(o?.bat)batPose(B,s,st,o.bat,dt);else st.bk=null;if(o?.hand)reach(B,s,st,...o.hand);if(o?.hands){for(const h of o.hands){reach(B,s,st,...h);for(const j of SUB[h[0]?13:9])qmul(CAB.turnQ,0,q,j*4,s,j*4)}}
   if(st.hot>0){st.hot-=dt;const n=max(1,Math.ceil(dt/.012)),h=dt/n;for(let c=0;c<5;c++){for(let k=c*3;k<c*3+3;k++)for(let u=0;u<n;u++){st.hw[k]+=(-CHK[c]*st.hr[k]-CHD[c]*st.hw[k])*h;st.hr[k]=clamp(st.hr[k]+st.hw[k]*h,-1.1,1.1)}rotSub(s,CH[c],st.hr[c*3],st.hr[c*3+1],st.hr[c*3+2])}}
   if(o?.wp)gunPose(B,s,st,o,dt);tJ[0]=st.p[0];tJ[1]=st.p[1];tJ[2]=st.p[2];fk(B,s,tJ)}
 

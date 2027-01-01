@@ -133,6 +133,8 @@ On foot, use the stick on the left to walk. Drag on the screen to look around.
 
 - 81 blocks: downtown, shopping streets, houses, a container harbour, parks and beaches
 - Streets you can look at up close: brick and plaster houses with porches, chimneys, tiled roofs and gardens, shop fronts with awnings, roller shutters, fire escapes and air conditioners, utility poles with wires, and vending machines that light up at night
+- Pavements from photographed stone, different in every block, with kerbstones, yellow tactile tiles at the crossings, gutters, drains, dirt and chewing gum. In the rain they turn dark and shine
+- Sunlight that bounces: bright walls and bright ground light up the shaded side of the street
 - Towers with glass balconies, rounded corners, fins, pillars and plant on the roofs
 - A beach road with pastel hotels, neon that comes on at dusk, cafe terraces under the arcades, and the sun going down over the sea
 - Four beaches with waves that roll in, break and run up the sand: umbrellas, loungers, towels, lifeguard huts, straw bars, volleyball nets, catamarans, a boardwalk, a lighthouse and a big wheel that lights up at night. Most of it can be knocked over

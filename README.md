@@ -146,6 +146,7 @@ On foot, use the stick on the left to walk. Drag on the screen to look around.
 - Ten shops you can walk into, marked on the map: noodles that heal you, ammunition and a bulletproof vest, five outfits to try on in front of a mirror, coffee and scratch cards. What you see through the glass is the real shop
 - Point a gun at the person behind the counter and they empty the till. Then the alarm goes off, and the longer you stay, the more police wait outside
 - Scooters lean into bends, and their riders put a foot on the ground when they stop
+- People wait at the lights, press on over the zebra stripes when it is their turn, and drivers stop for them. About 300 walk around near you
 - Traffic that obeys the lights, and a street full of things you can knock over: benches, post boxes, parking meters, menu boards, cafe tables with cups on them, garden fences, potted plants, rubbish bins, vending machines, bus shelters with people waiting, and hydrants that burst
 - Rain and lightning, with wet roads that mirror the city lights and grip less
 - A day and night cycle of about 13 minutes, and 7 jump ramps on the beach

@@ -161,6 +161,8 @@ const Y='#e8b33c',W='#eee6d8';
 for(let i=0;i<=N;i++)for(let j=0;j<N;j++){const m=rc(j)+C/2,L=C-R-10;for(const o of[-.22,.22]){mark.flat(rc(i)+o,m,.14,L,.025,Y);mark.flat(m,rc(i)+o,L,.14,.025,Y)}
   for(const o of[-6.6,6.6])for(let q=-3;q<4;q++){mark.flat(rc(i)+o,m+q*6,.13,2.6,.025,W);mark.flat(m+q*6,rc(i)+o,2.6,.13,.025,W)}}
 for(let i=0;i<=N;i++)for(let j=0;j<=N;j++)for(const s of[-1,1])for(let q=-4;q<=4;q++){if(j+(s>0?0:-1)>=0&&j+(s>0?0:-1)<N)mark.flat(rc(i)+q*1.8,rc(j)+s*(R/2+2.2),.9,3,.025,W);if(i+(s>0?0:-1)>=0&&i+(s>0?0:-1)<N)mark.flat(rc(i)+s*(R/2+2.2),rc(j)+q*1.8,3,.9,.025,W)}
+// Stop lines
+for(let i=0;i<=N;i++)for(let j=0;j<=N;j++)for(const[dx,dz]of[[1,0],[-1,0],[0,1],[0,-1]])if(i-dx>=0&&i-dx<=N&&j-dz>=0&&j-dz<=N)mark.flat(rc(i)-dx*13.6-dz*3.4,rc(j)-dz*13.6+dx*3.4,dx?.42:5.9,dx?5.9:.42,.025,W);
 hoAfter();pvPits();
 lawn.mesh(grassM,0);fb.forEach((b,i)=>b.mesh(mats[i]));rfB.forEach((b,i)=>b.mesh(detail(new T.MeshStandardMaterial({map:photo(`roof${i}_c.webp`),normalMap:photo(`roof${i}_n.webp`,0),normalScale:new T.Vector2(1.3,1.3),vertexColors:true,roughness:i?.62:.82}),'.42','3.1','.0')));sb.mesh(signMat);
 const neonM=new T.MeshBasicMaterial({vertexColors:true});neon.mesh(neonM,0);

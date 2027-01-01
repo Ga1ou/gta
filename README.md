@@ -138,7 +138,7 @@ On foot, use the stick on the left to walk. Drag on the screen to look around.
 - Ten shops you can walk into, marked on the map: noodles that heal you, ammunition and a bulletproof vest, five outfits to try on in front of a mirror, coffee and scratch cards. What you see through the glass is the real shop
 - Point a gun at the person behind the counter and they empty the till. Then the alarm goes off, and the longer you stay, the more police wait outside
 - Scooters lean into bends, and their riders put a foot on the ground when they stop
-- Traffic that obeys the lights, street furniture you can knock over, and hydrants that burst
+- Traffic that obeys the lights, and a street full of things you can knock over: benches, post boxes, parking meters, menu boards, cafe tables with cups on them, bus shelters with people waiting, and hydrants that burst
 - Rain and lightning, with wet roads that mirror the city lights and grip less
 - A day and night cycle of about 13 minutes, and 7 jump ramps on the beach
 
@@ -167,7 +167,7 @@ Violence with guns, knives, a bat and explosions, and blood. Not suitable for yo
 ## Tech
 
 - [three.js](https://threejs.org/) r160, MIT licensed. No build step: `index.html`, the `js` folder and the `assets` folder are the whole game
-- The city, the circuit, the helicopters, boats, buses, trucks and all effects are generated in code. The scooter is our own model, shaded in Blender
+- The city, the circuit, the helicopters, boats, buses, trucks and all effects are generated in code. The scooter, the street lamps, the traffic lights and the street furniture are our own models, shaded in Blender
 - Two-axle tyre model with a friction circle, weight transfer, traction control and aerodynamic grip
 - The racing line is computed from the shape of the track, together with how fast every metre can be taken
 - People blend about 90 motion clips on the CPU and are skinned on the GPU, with one draw call per model and detail level. Eyelids, jaw, mouth, brows and eyes move in the vertex shader. Falls are simulated with Verlet integration

@@ -116,7 +116,7 @@ const tBe=[],cityM=(i)=>i<152||i>TN-48,tb=new Batch,tb3=new Batch,tb2=new Batch,
   const gt=new T.Mesh(new T.BoxGeometry(.35,.95,24),paintR);gt.position.set(470-TB[0][0]-.1,y+.42,(TK.z[GAP[0]]+TK.z[GAP[1]])/2);gt.castShadow=true;scene.add(gt);TK.gate=gt;gt.visible=false}
 // Lamps around the circuit
 const tLamp=[];for(let i=6;i<TN;i+=15){if(inR(i,TUN,2))continue;const s=TK.k[i]>0?-1:1,l=s*(TB[s>0?0:1][i]+1.4),x=TK.x[i]+TK.tz[i]*l,z=TK.z[i]-TK.tx[i]*l;tLamp.push({x,z,y:trkY(i,0,l)-.3,h:atan2(TK.x[i]-x,TK.z[i]-z)})}
-{const li=inst(lampG,plain,tLamp.length);tLamp.forEach((l,i)=>setI(li,i,l.x,l.y,l.z,0,l.h,0,1.35))}
+{const li=inst(lampG,prM,tLamp.length);tLamp.forEach((l,i)=>setI(li,i,l.x,l.y,l.z,0,l.h,0,1.35))}
 const tBeac=points(tBe,'#ff3b2a',9),tGlow=points(tLamp.map(l=>[l.x+sin(l.h)*2.6,l.y+8.2,l.z+cos(l.h)*2.6]),'#ffd9a0',4.6);
 {// Trees on the cape
   const L=[];for(let q=0;q<9000&&L.length<(mob?190:620);q++){const x=TX0+20+random()*660,z=TZ0+10+random()*770,a=round((x-TX0)/TCELL),b=round((z-TZ0)/TCELL),k=b*TNX+a;if(!(k>=0&&k<TNX*TNZ))continue;const h=tH(x,z),d=TG.d[k],i=TG.i[k];if(h<2.6||d<(inR(i,TUN,6)?13:17)||TG.roof[k]||x<464&&z>-98&&z<152||x<500&&z>-34&&z<104)continue;const sl=hypot(tH(x+3,z)-tH(x-3,z),tH(x,z+3)-tH(x,z-3))/6;if(sl>.7)continue;if(vfb(x*.02,z*.02)<(d<34?.34:.47))continue;L.push({x,z,y:h-.25,s:1.1+random()*1.15,c:['#4f7038','#5f7d3a','#456a3c','#6b7d3e'][floor(random()*4)]})}plantTrees(L)}

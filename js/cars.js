@@ -63,7 +63,7 @@ const shiny=(m,a,b,l,liv)=>{m.onBeforeCompile=q=>{Object.assign(q.uniforms,cuU);
 #ifdef USE_CLEARCOAT
 rcS+=clearcoatSpecularIndirect*material.clearcoat;
 #endif
-outgoingLight=max(outgoingLight-rcS*rcA*.92,vec3(0.))+min(rc4.rgb,vec3(5.))*(${a}+${b}*pow(1.-nv,4.))*dk*(1.-wear*.85);\n#include <opaque_fragment>`);
+outgoingLight=max(outgoingLight-rcS*rcA*.92,vec3(0.))+min(rc4.rgb,vec3(5.))*(${a}+${b}*pow(1.-nv,4.))*dk*(1.-wear*.85);outgoingLight=min(outgoingLight,vec3(${liv?'9.':'4.5'}));\n#include <opaque_fragment>`);
   if(liv){q.uniforms.liT={value:liT};q.vertexShader=q.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 aL,aO;attribute vec3 aON;attribute float aW;varying float vW;varying vec4 vL;varying vec3 vO,vON;').replace('#include <begin_vertex>','#include <begin_vertex>\nvL=aL;vW=aW;vO=aO.w>1.5?aO.xyz:position;vON=aO.w>1.5?aON:normal;');
     // Scratches and bare metal where the body took a hit, and creases that catch the light
     f=f.replace('#include <roughnessmap_fragment>',`#ifdef DOUBLE_SIDED

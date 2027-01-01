@@ -11,8 +11,8 @@ const TTL=(()=>{const W=-H,o0=[rc(4)-11.8,rc(5)+29],tf=document.getElementById('
   [19.45,9,o0,[o0[0]+1.6,1.5,o0[1]+13],[o0[0]+1.9,1.9,o0[1]+6],[o0[0]+16,7.5,o0[1]-80],[o0[0]+16,9,o0[1]-80],38],
   [18.5,10,[W-67,120],[W-150,10,160],[W-120,7.5,139],[W+3,15,20],[W+3,17,8],46]];
  let i=-1,t=0;const A=new T.Vector3,B=new T.Vector3,sky1=n=>{for(let k=0;k<n;k++)CLD.step()};
- const cut=k=>{const s=S[k];i=k;t=0;hour=s[0];P.x=s[2][0];P.z=s[2][1];P.y=0;P.gy=max(0,roofAt(P.x,P.z,1));P.sw=0;cam.position.set(...s[3]);scatter(P.x,P.z,4);envH=-9;sky1(CLD.on>=1?82:mob?110:210);tf.style.opacity=0};
+ const cut=k=>{const s=S[k];i=k;t=0;hour=s[0];P.x=s[2][0];P.z=s[2][1];P.y=0;P.gy=max(0,roofAt(P.x,P.z,1));P.sw=0;cam.position.set(...s[3]);scatter(P.x,P.z,4);envH=-9;daylight(P.x,P.z);sky1(CLD.on>=1?82:mob?110:210);tf.style.opacity=0};
  return{step(rt){if(i<0||t>S[i][1])cut((i+1)%S.length);t+=rt;const s=S[i],u=t/s[1];if(s[1]-t<.85)tf.style.opacity=1;hour=s[0];WX.t=max(WX.t,300);
    A.fromArray(s[3]).lerp(B.fromArray(s[4]),u);cam.position.copy(A);A.fromArray(s[5]).lerp(B.fromArray(s[6]),u);yaw=atan2(A.x-cam.position.x,A.z-cam.position.z);cam.up.set(0,1,0);cam.lookAt(A);if(cam.fov!=s[7]){cam.fov=s[7];cam.updateProjectionMatrix()}},
   // Back to the street where the day begins
-  end(){tf.remove();P.x=o0[0];P.z=o0[1];P.y=0;P.gy=max(0,roofAt(P.x,P.z,1));P.sw=0;P.h=P.md=yaw=PI;hour=10.6;first=true;envH=-9;cam.position.set(P.x,2,P.z+6);scatter(P.x,P.z,9);if(i>=0)sky1(82)}}})();
+  end(){tf.remove();P.x=o0[0];P.z=o0[1];P.y=0;P.gy=max(0,roofAt(P.x,P.z,1));P.sw=0;P.h=P.md=yaw=PI;hour=10.6;first=true;envH=-9;cam.position.set(P.x,2,P.z+6);scatter(P.x,P.z,9);daylight(P.x,P.z);if(i>=0)sky1(82)}}})();

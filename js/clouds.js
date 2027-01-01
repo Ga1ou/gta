@@ -3,7 +3,7 @@
 // That is far too much work for every picture, so the whole sky is painted into a panorama, one narrow strip per picture.
 // Two panoramas are kept; the sky glides from the older to the newer one while the wind carries both. The same clouds throw shadows on the city.
 const CLD=(()=>{const gpu=(()=>{const g=ren.getContext(),e=g.getExtension('WEBGL_debug_renderer_info');return e?String(g.getParameter(e.UNMASKED_RENDERER_WEBGL)):''})(),soft=/swiftshader|llvmpipe|software|basic render/i.test(gpu),
-  Q=soft?{n:window.CLN||32,w:768,h:256,st:14,it:44,ls:3,s:12}:mob?{n:48,w:1024,h:400,st:18,it:60,ls:4,s:32}:{n:112,w:2560,h:896,st:26,it:120,ls:5,s:40},B={on:0,Q,t:0},W0=[.034,.014],
+  Q=soft?{n:window.CLN||32,w:768,h:256,st:14,it:44,ls:3,s:12}:mob?{n:48,w:1024,h:400,st:22,it:80,ls:4,s:32}:{n:112,w:2560,h:896,st:44,it:190,ls:5,s:40},B={on:0,Q,t:0},W0=[.034,.014],
   V0='varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}';
  // A block of noise that fits together at its borders: billows in red, finer and finer cells in green, blue and alpha
  const nM=new T.ShaderMaterial({uniforms:{z:{value:0}},depthTest:false,vertexShader:V0,fragmentShader:`varying vec2 u;uniform float z;
@@ -26,13 +26,12 @@ void main(){float az=(u.x-.5)*6.28318,el=pow(u.y,1.6667)*1.5708;vec3 d=vec3(sin(
 // Long strides through clear air; once something is there, a step back and short ones
 for(int i=0;i<${Q.it};i++){if(t>t1)break;vec3 p=d*t;if(fi==0){if(dn(p,false)>0.){t-=dt*(.8+.2*j);fi=8;}else t+=dt;continue;}float q=dn(p,true);t+=fd;if(q<.003){fi--;continue;}fi=8;{float h=(length(p+vec3(0.,RE,0.))-RE-H0)/(H1-H0),od=0.,ls=.05;vec3 s=p;for(int k=0;k<${Q.ls};k++){s+=sd*ls;od+=dn(s,k<2)*ls;ls*=1.8;}
 // Light that was scattered many times gets deeper into the cloud and has no direction left
-float a=exp(-od*24.),a2=exp(-od*6.5)*.42,a3=exp(-od*1.7)*.14;vec3 sun=sc*(a*ph*6.4+a2*(ph*.5+.05)*5.6+a3*.66)*(1.-.5*exp(-q*8.))*2.1,am=mix(hr*.55+sc*max(sd.y,0.)*.08,tp*.6+hr*.5,h)*(.36+.54*h)*(1.-dk*.45);float sg=q*34.,e=exp(-sg*fd);vec3 S=sun*(1.-dk*.8)+am;L+=T1*S*(1.-e);far+=t*T1*(1.-e);fw+=T1*(1.-e);T1*=e;if(T1<.012){T1=0.;break;}}}
+float a=exp(-od*24.),a2=exp(-od*6.)*.5,a3=exp(-od*1.5)*.2;vec3 sun=sc*(a*ph*6.4+a2*(ph*.5+.05)*5.6+a3*.66)*(1.-.5*exp(-q*8.))*2.1,am=mix(hr*.55+sc*max(sd.y,0.)*.08,tp*.6+hr*.5,h)*(.5+.55*h)*(1.-dk*.5);float sg=q*34.,e=exp(-sg*fd);vec3 S=sun*(1.-dk*.8)+am;L+=T1*S*(1.-e);far+=t*T1*(1.-e);fw+=T1*(1.-e);T1*=e;if(T1<.012){T1=0.;break;}}}
 // Distant clouds sink into the haze
 float f=fw>0.?far/fw:0.,hz=1.-exp(-f*f*.0016);L=mix(L,hr*(1.-T1),hz);gl_FragColor=vec4(L,T1);}`});
  const sM=new T.ShaderMaterial({uniforms:U,depthTest:false,vertexShader:V0,fragmentShader:D+`void main(){vec2 g=(u-.5)*1.6+vec2(.365,0.);vec3 d=normalize(vec3(sd.x,max(sd.y,.16),sd.z));float o=0.;for(int i=0;i<14;i++){float h=H0+(H1-H0)*(float(i)+.5)/14.,t=h/d.y;o+=dn(vec3(g.x,0.,g.y)+d*t,false);}o*=(H1-H0)/14./max(d.y,.3);gl_FragColor=vec4(exp(-o*9.),0.,0.,1.);}`});
  const P3=[0,1,2].map(()=>new T.WebGLRenderTarget(Q.w,Q.h,{type:T.HalfFloatType,depthBuffer:false,wrapS:T.RepeatWrapping,minFilter:T.LinearFilter,magFilter:T.LinearFilter})),tm3=[0,0,0];for(const p of P3)p.scissorTest=true;
  const q0=new T.Mesh(new T.PlaneGeometry(2,2),nM),S0=new T.Scene,o0=new T.OrthographicCamera(-1,1,1,-1,0,1);q0.frustumCulled=false;S0.add(q0);const go=(m,rt,l)=>{q0.material=m;const a=ren.autoClear;ren.autoClear=false;ren.setRenderTarget(rt,l);ren.render(S0,o0);ren.autoClear=a};
- skyU.cA.value=P3[0].texture;skyU.cB.value=P3[1].texture;
  // First the noise, slice by slice; then strips for ever: o is the older picture, n the newer one, c the one being painted
  let z=0,o=0,n=1,c=2,i=0,full=0;B.step=()=>{const now=B.t+=1/60;if(z<Q.n){for(let k=0;k<(soft?4:mob?2:5)&&z<Q.n;k++,z++){nM.uniforms.z.value=(z+.5)/Q.n;go(nM,n3,z)}ren.setRenderTarget(null);return}
   if(i==0){tm3[c]=now;U.sd.value.copy(sdir);U.sc.value.copy(skyU.sc.value);U.tp.value.copy(skyU.top.value);U.hr.value.copy(skyU.hor.value);U.w.value.set(W0[0]*now,W0[1]*now);U.dk.value=WX.rain;U.nt.value=night;const s=.5+.35*sin(hour*.9+1.1)+.15*sin(hour*2.3);U.C.value=B.C??lerp(lerp(.6,.8,s),1.08,smooth0(WX.rain*1.3))}

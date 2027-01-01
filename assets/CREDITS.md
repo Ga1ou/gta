@@ -10,7 +10,7 @@
 | `car2.bin`, `car2.json` | [Fictional supercar - V12 Goblin](https://sketchfab.com/3d-models/fictional-supercar-v12-goblin-0a20e49ad5774d778567cb5c3f345786) | ollitei | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `autos.bin`, `autos.json`, `autos_r.webp`, `autos_g.webp`, `autos_b.webp`, `lens.webp` | [Generic passenger car pack](https://sketchfab.com/3d-models/generic-passenger-car-pack-20f9af9b8a404d5cb022ac6fe87f21f5) | Comrade1280 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `guns.bin`, `guns.json`, `guns_s.bin`, `guns_s.json`, and the images whose names start with `guns_` | [Guns and explosives pack](https://3dmodelscc0.itch.io/free-cc0-guns-explosives-pack) and [melee weapons pack](https://3dmodelscc0.itch.io/free-cc0-melee-weapons-pack), as the GLB files converted by [BoQsc](https://github.com/BoQsc/cc0-guns-explosives-pack-glb) | 3dmodelscc0 | CC0 |
-| `scoot.bin`, `scoot.json`, `scoot_s.bin`, `scoot_s.json`, `props.bin`, `props.json`, `props_hi.bin`, `props_hi.json` | Made for this game | Shaun Sun | Same as the game |
+| `scoot.bin`, `scoot.json`, `scoot_s.bin`, `scoot_s.json`, `props.bin`, `props.json`, `props_hi.bin`, `props_hi.json`, `heavy.bin`, `heavy.json`, `heavy_hi.bin`, `heavy_hi.json` | Made for this game | Shaun Sun | Same as the game |
 | `bark2_c.webp`, `smoke_c.webp` | [Babylon.js Assets](https://github.com/BabylonJS/Assets) | Babylon.js contributors | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `brick_*` | [large_red_bricks](https://polyhaven.com/a/large_red_bricks) | Rob Tuytel | CC0 |
 | `whitebrick_*` | [whitewashed_brick](https://polyhaven.com/a/whitewashed_brick) | Charlotte Baglioni | CC0 |

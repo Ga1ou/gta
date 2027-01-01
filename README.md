@@ -167,7 +167,7 @@ Violence with guns, knives, a bat and explosions, and blood. Not suitable for yo
 ## Tech
 
 - [three.js](https://threejs.org/) r160, MIT licensed. No build step: `index.html`, the `js` folder and the `assets` folder are the whole game
-- The city, the circuit, the helicopters, boats, buses, trucks and all effects are generated in code. The scooter, the street lamps, the traffic lights and the street furniture are our own models, shaded in Blender
+- The city, the circuit, the helicopters, the speedboats and all effects are generated in code. The scooters, buses, trucks, jet skis, street lamps, traffic lights and the street furniture are our own models: smooth surfaces written as Python functions, cut into panels, shaded in Blender
 - Two-axle tyre model with a friction circle, weight transfer, traction control and aerodynamic grip
 - The racing line is computed from the shape of the track, together with how fast every metre can be taken
 - People blend about 90 motion clips on the CPU and are skinned on the GPU, with one draw call per model and detail level. Eyelids, jaw, mouth, brows and eyes move in the vertex shader. Falls are simulated with Verlet integration

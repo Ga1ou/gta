@@ -6,6 +6,18 @@ A 3D open-world game that runs in the browser. You are the new courier in Salt B
 
 ![Speedboat at sunset](screenshots/boat.jpg)
 
+| Behind the wheel in the rain | A scene between two jobs |
+|---|---|
+| ![Behind the wheel in the rain](screenshots/cockpit.jpg) | ![A scene between two jobs](screenshots/scene.jpg) |
+
+| People in the street | Everyday traffic |
+|---|---|
+| ![People in the street](screenshots/people.jpg) | ![Everyday traffic](screenshots/traffic.jpg) |
+
+| First person | Hand grenade |
+|---|---|
+| ![First person](screenshots/first-person.jpg) | ![Hand grenade](screenshots/grenade.jpg) |
+
 | Race start | Racing through a corner |
 |---|---|
 | ![Race start](screenshots/race-start.jpg) | ![Racing through a corner](screenshots/race-corner.jpg) |
@@ -58,15 +70,17 @@ To run your own copy, download the repository and serve the folder with any web 
 | Mouse | Look around |
 | Left click or `J` | Punch, slash, swing, shoot |
 | Right click or `E` | Aim, or block with fists, a knife or the bat. A block at the last moment parries |
-| `1` to `6`, `Q` or the mouse wheel | Fists, knife, pistol, SMG, shotgun, baseball bat |
+| `1` to `8`, `Q` or the mouse wheel | Fists, knife, pistol, rifle, shotgun, bat, sniper rifle, hand grenades |
+| `G` | Throw a hand grenade, whatever you are holding. Hold right click with the grenades in hand to see where one will land |
 | Hold `Tab` | Weapon wheel, with time slowed down |
 | `T` | Reload |
-| `C` | Change camera |
+| `C` | Change camera. In a car: close, far, driver's seat, bonnet. On foot: behind you or through your own eyes |
 | `B` | Look behind while driving |
 | `N` | Change radio station |
 | `H` | Horn |
 | `R` | Put the car back on the road |
-| `M` or `P` | Map, pause, leave a race |
+| `M` or `P` | Map, pause, leave a race, switch blood and voices on or off |
+| `Space`, `Enter` or a click during a scene | Skip it |
 
 In a helicopter, `Space` climbs, `Shift` descends and `W A S D` flies. In a boat, `W` and `S` are the throttle and `A` and `D` steer.
 
@@ -100,12 +114,15 @@ On foot, use the stick on the left to walk. Drag on the screen to look around.
 - Three difficulty levels, 1 to 3 laps, and two race cars to choose from
 - Slipstreaming, a launch boost for good timing at the start lights, and nitro that refills when you drift
 - Tyres that grip and slide, a car body that leans and dives, and a gearbox you can hear. Stability control keeps the car catchable on a keyboard, and the handbrake still breaks it loose
+- A driver's seat view in every car: hands that turn the wheel, dials that move, a map on the screen, mirrors that show what is behind you, and wipers that clear the rain
 - Motion blur, camera shake, tyre smoke, sparks, spray in the rain and skid marks that stay
 - Cars that crumple where they were hit. Doors, bonnets and bumpers hang loose and fly off, glass shatters, wheels bend, and a badly damaged engine smokes and burns
 
 **Fighting**
 
-- Fists, a knife, a baseball bat, a pistol, an SMG and a shotgun, with combos, blocking, parries, side steps and combat rolls
+- Fists, a knife, a nail bat, a pistol, a rifle, a pump shotgun, a sniper rifle and hand grenades, with combos, blocking, parries, side steps and combat rolls
+- Guns are held properly with both hands, by you and by everybody else. Slides, bolts and pumps move, and magazines come out when you reload
+- First person on foot: aim along the sights, feel the kick, look down at your own feet. The sniper rifle has a scope you zoom with the mouse wheel
 - Finishing blows on somebody who is dazed, and stamping on somebody who is down
 - People react to where they are hit, fall with physical ragdolls, get back up if they can, limp, crawl or put their hands up
 - Enemies bring knives, bats and guns. What they drop, you can pick up
@@ -115,8 +132,9 @@ On foot, use the stick on the left to walk. Drag on the screen to look around.
 **City**
 
 - 81 blocks: downtown, shopping streets, houses, a container harbour, parks and beaches
-- More than 1,200 parked cars and about 65 vehicles in traffic: coupes, sedans, vans, taxis, supercars, pickups, box trucks, scooters and city buses with passengers on board. Every one of them can be yours
-- People chat in groups, sit on benches and at cafe tables, listen to buskers, dance at the beach, work out, fish from the pier and put up umbrellas when it rains. Run into them and they tell you what they think
+- More than 1,200 parked cars and about 65 vehicles in traffic: saloons, estates, hatchbacks, people carriers, off-roaders, pickups, taxis, supercars, box trucks, scooters and city buses with passengers on board. They have number plates, interiors and drivers, they indicate before they turn, and every one of them can be yours
+- 16 kinds of passers-by, each person with their own clothes, hair colour and height. They blink, look at you, talk, smile, and look angry or frightened when they have reason to
+- People chat in groups, sit on benches and at cafe tables, listen to buskers, dance at the beach, work out, fish from the pier and put up umbrellas when it rains. Run into them and they tell you what they think, out loud
 - Ten shops you can walk into, marked on the map: noodles that heal you, ammunition and a bulletproof vest, five outfits to try on in front of a mirror, coffee and scratch cards. What you see through the glass is the real shop
 - Point a gun at the person behind the counter and they empty the till. Then the alarm goes off, and the longer you stay, the more police wait outside
 - Traffic that obeys the lights, street furniture you can knock over, and hydrants that burst
@@ -136,6 +154,7 @@ On foot, use the stick on the left to walk. Drag on the screen to look around.
 
 **Story**
 
+- Short films between the jobs, with close-ups, subtitles and spoken lines. The voices come from the speech engine of your browser
 - 10 missions, from noodle deliveries to a flight through the skyline, a race final, a delivery by boat and an island-wide chase, followed by randomly generated jobs
 - A garage that repairs and repaints your car
 - Progress and your best lap are saved in your browser (localStorage)
@@ -150,19 +169,21 @@ Violence with guns, knives, a bat and explosions, and blood. Not suitable for yo
 - The city, the circuit, the helicopters, boats, buses, trucks, scooters and all effects are generated in code
 - Two-axle tyre model with a friction circle, weight transfer, traction control and aerodynamic grip
 - The racing line is computed from the shape of the track, together with how fast every metre can be taken
-- People blend about 90 motion clips on the CPU and are skinned on the GPU, with one draw call per model and detail level. Falls are simulated with Verlet integration
+- People blend about 90 motion clips on the CPU and are skinned on the GPU, with one draw call per model and detail level. Eyelids, jaw, mouth, brows and eyes move in the vertex shader. Falls are simulated with Verlet integration
 - Parked cars, street furniture, trees and crowds are drawn in batches with a level of detail chosen every frame
 - Wounds are stored on the body itself, so they move with the skin and clothes
-- Hand-written shaders for per-object motion blur, bloom, ambient occlusion, colour grading, the road mirror and the 3D rooms behind every window
+- Hand-written shaders for per-object motion blur, bloom, ambient occlusion, depth of field, colour grading, the road mirror, rain on the windscreen and the 3D rooms behind every window
 - Engine notes are synthesised from the firing order of 4, 8 and 12 cylinder engines. Guns, tyres, crowds, rain and music are made live with Web Audio too, mixed with recorded impacts
-- About 7 MB to start. On a computer, another 5 MB of sharper people loads during play
+- About 12 MB to start. On a computer, another 8 MB of sharper people loads during play
 - Effects and resolution drop automatically when the graphics card cannot keep up
 
 ## Known limitations
 
-- Buildings cannot be entered, and there is no voice acting
+- Apart from the ten shops, buildings cannot be entered
+- Voices sound different on every computer and phone, because the browser speaks the lines. Without a Chinese voice on the system there are only subtitles
+- On phones, people have simpler faces that do not move, and car mirrors stay blank
 - Measured on one graphics card (RTX 4060 laptop, about 16 ms per frame at 1080p) and in emulated phone screens. Not yet tested on other graphics cards or on real phones
 
 ## About
 
-Made with Claude. The city, story, team and shop names are original. The people, the car bodies, the tree branches and the photo materials come from free libraries, listed with their authors and licences in [assets/CREDITS.md](assets/CREDITS.md). This project is not affiliated with any existing game or its publisher.
+Made with Claude. The city, story, team and shop names are original. The people, the car bodies, the weapons, the tree branches and the photo materials come from free libraries, listed with their authors and licences in [assets/CREDITS.md](assets/CREDITS.md). This project is not affiliated with any existing game or its publisher.

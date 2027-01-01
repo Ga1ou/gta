@@ -10,7 +10,7 @@ const VOICE=(()=>{const S=window.speechSynthesis,V={on:true,t:0,n:0};let list=[]
   V.est=est;V.quiet=()=>{try{S?.cancel()}catch{}V.t=0};V.unlock=()=>{if(S&&V.on)try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;S.speak(u)}catch{}};V.pause=p=>{try{p?S?.pause():S?.resume()}catch{}};
   V.busy=()=>V.t>tm;
   // ----- People in the street shout -----
-  const B={bump:['喂！看路啦！','走路不看路喔！','撞到人不會道歉嗎？','你是怎樣？'],scare:['救命啊！','他有槍！快跑！','不要開槍！','快報警！','我什麼都沒看到！'],rob:['我的車！','有人搶車啊！','喂！那是我的車！'],hit:['好痛！','你幹嘛！','住手！'],gang:['你找死啊！','給我打！','敢來我們的地盤？'],cop:['不准動！','手舉起來！','停車！警察！'],hi:['嗨，你好。','今天天氣不錯。','吃飽沒？'],surr:['我投降，別打了！','錢都給你！']},last={};
+  const B={bump:['喂！看路啦！','走路不看路喔！','撞到人不會道歉嗎？','你是怎樣？'],scare:['救命啊！','他有槍！快跑！','不要開槍！','快報警！','我什麼都沒看到！'],rob:['我的車！','有人搶車啊！','喂！那是我的車！'],hit:['好痛！','你幹嘛！','住手！'],gang:['你找死啊！','給我打！','敢來我們的地盤？'],cop:['不准動！','手舉起來！','停車！警察！'],hi:['嗨，你好。','今天天氣不錯。','吃飽沒？'],surr:['我投降，別打了！','錢都給你！'],throw:['接住！','送你一顆！','趴下！']},last={};
   let cool=0;V.bark=(k,st,x,z,i,far=14)=>{if(!V.on||!list.length||tm<cool||V.busy()||CUT.on||paused)return;const d=hypot(x-P.x,z-P.z);if(d>far)return;const a=B[k];let n=floor(random()*a.length);if(a.length>1&&n==last[k])n=(n+1)%a.length;last[k]=n;const f=BODY[i]?.g=='f',s=st.fc?.m??random();st.say=tm+V.say([f?'f':'m',f?.95+s*.45:.65+s*.45,1.08+s*.2,s<.5?0:1],a[n],0,clamp(1.1-d/far,.15,.9));cool=tm+(k=='cop'||k=='gang'?6:4)+random()*3};return V})();
 
 // ---------- Scenes ----------

@@ -16,5 +16,6 @@ const size=()=>{const w=innerWidth,h=innerHeight;ren.setSize(w,h,false);cam.aspe
 // ---------- Canvas textures ----------
 const canv=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);return c};
 const tex=(c,srgb=1)=>{const t=new T.CanvasTexture(c);if(srgb)t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=16;return t};
+let ZF=1; // below 1 when looking through a scope: far things then get the detail of near ones
 const photo=(n,srgb=1)=>{const t=new T.Texture(AS.img[n]);t.flipY=false;if(srgb)t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=mob?4:16;t.needsUpdate=true;return t},PH={};for(const n of QT){PH[n]={value:photo(n+'_c.webp')};PH[n+'N']={value:photo(n+'_n.webp',0)}}
 const glowT=tex(canv(64,64,g=>{const r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'#fff');r.addColorStop(.35,'#ffffff66');r.addColorStop(1,'#fff0');g.fillStyle=r;g.fillRect(0,0,64,64)}));

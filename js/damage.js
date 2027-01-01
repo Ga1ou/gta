@@ -130,7 +130,7 @@ function looseStep(dt){for(let n=loose.length-1;n>=0;n--){const l=loose[n],{p,q,
         const y=p.y+lqW.y-g;if(y>.004)continue;deep=max(deep,-y);hits++;const rx=lqW.x,ry=lqW.y,rz=lqW.z,ux=l.vx+w.y*rz-w.z*ry,uy=l.vy+w.z*rx-w.x*rz,uz=l.vz+w.x*ry-w.y*rx;if(uy>=0)continue;vm=max(vm,-uy);const j=-(1+(uy<-1.2?.28:0))*uy/(1+I*(rx*rx+rz*rz)),ut=hypot(ux,uz)||1e-6,rt=l.round?abs((ux*lqE[0]+uz*lqE[2]))/ut:1,mu=l.round?.06+.5*rt:.42,jt=min(mu*j,ut/(1+I*(ry*ry+rx*rx*.5+rz*rz*.5))),jx=-ux/ut*jt,jz=-uz/ut*jt;l.vx+=jx;l.vy+=j;l.vz+=jz;w.x+=I*(ry*jz-rz*j);w.y+=I*(rz*jx-rx*jz);w.z+=I*(rx*j-ry*jx)}
       if(hits){p.y+=deep*.85;const f=exp(-(l.round?.5:2.2)*h*hits/3);w.multiplyScalar(f);if(!l.round){l.vx*=exp(-1.1*h);l.vz*=exp(-1.1*h)}if(vm>1.6&&!(l.cT>l.t)){l.cT=l.t+.12;clank(p.x,p.z,min(1,vm/7))}const v=hypot(l.vx,l.vz);if(!l.round&&v>4&&random()<h*40&&he[0]>.2)hot.add(p.x+(random()-.5)*he[0],g+.04,p.z+(random()-.5)*he[2],l.vx*.5+(random()-.5)*3,1+random()*2,l.vz*.5+(random()-.5)*3,.3,.012,{c:cF,g:10,st:.03})}
       if(w.lengthSq()>400)w.setLength(20)}
-    const v=hypot(l.vx,l.vy,l.vz)+w.length()*.3;l.still=v<.28?l.still+dt:0;if(p.y<-4){gone(l);loose.splice(n,1)}}}
+    const v=hypot(l.vx,l.vy,l.vz)+w.length()*.3;l.still=v<.28?l.still+dt:0;if(!(p.y>-4)||!isFinite(p.x+p.z)){gone(l);loose.splice(n,1)}}}
 // Sheet metal landing on the road
 const clank=(x,z,k=1)=>{if(!AC)return;const v=near(x,z,70)*k;if(v<.03)return;const t=AC.currentTime,j=R1(.8,1.25);rec(k>.8?'plate':'metalM',.5*v,j,fxB,t);nz(.2*v,.06,1900*j,2,'bandpass',fxB,t);for(const f of[320,610,980,1720,2650])note('triangle',f*j*R1(.96,1.05),.055*v,R1(.07,.3),fxB,t+random()*.012,.001);thump(140*j,70,.25*v,.07,t)};
 

@@ -2,12 +2,13 @@
 
 | Files | Source | Author | Licence |
 |---|---|---|---|
-| `people.bin`, `people_hi.bin`, `people.json`, and the images whose names start with `courier`, `cop`, `gangA`, `gangB` or `p0` to `p7` | [Microsoft Rocketbox Avatar Library](https://github.com/microsoft/Microsoft-Rocketbox) | Microsoft | MIT, see `LICENSE-Rocketbox.txt` |
+| `people.bin`, `people_hi.bin`, `people.json`, and the images whose names start with `courier`, `cop`, `gangA`, `gangB` or `p0` to `p15`; `masks.webp` | [Microsoft Rocketbox Avatar Library](https://github.com/microsoft/Microsoft-Rocketbox) | Microsoft | MIT, see `LICENSE-Rocketbox.txt` |
 | Fighting, hit, get-up, reload and gun movements inside `people.bin` | [Mesh2Motion](https://github.com/Mesh2Motion/mesh2motion-app) | Mesh2Motion | CC0 |
 | Talking, listening, laughing, sitting, waving and umbrella movements inside `moves.bin`, `moves.json` | [Microsoft Rocketbox Avatar Library](https://github.com/microsoft/Microsoft-Rocketbox) | Microsoft | MIT, see `LICENSE-Rocketbox.txt` |
 | Swimming, climbing, jumping, rolling, dancing, guitar, fishing and work-out movements inside `moves.bin`, `moves.json` | [Mesh2Motion](https://github.com/Mesh2Motion/mesh2motion-app) | Mesh2Motion | CC0 |
 | `car.bin`, `car.json` | [Car Concept](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept), (c) 2024 Darmstadt Graphics Group GmbH | Eric Chadwick | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `car2.bin`, `car2.json` | [Fictional supercar - V12 Goblin](https://sketchfab.com/3d-models/fictional-supercar-v12-goblin-0a20e49ad5774d778567cb5c3f345786) | ollitei | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `autos.bin`, `autos.json`, `autos_r.webp`, `autos_g.webp`, `autos_b.webp`, `lens.webp` | [Generic passenger car pack](https://sketchfab.com/3d-models/generic-passenger-car-pack-20f9af9b8a404d5cb022ac6fe87f21f5) | Comrade1280 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `bark2_c.webp`, `smoke_c.webp` | [Babylon.js Assets](https://github.com/BabylonJS/Assets) | Babylon.js contributors | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `brick_*` | [large_red_bricks](https://polyhaven.com/a/large_red_bricks) | Rob Tuytel | CC0 |
 | `whitebrick_*` | [whitewashed_brick](https://polyhaven.com/a/whitewashed_brick) | Charlotte Baglioni | CC0 |
@@ -21,8 +22,9 @@
 
 ## Changes made
 
-- People: reduced triangle counts at three levels of detail, textures packed into one image each, motions from both libraries moved onto one skeleton and sampled into short loops. Aiming, riding, driving and hands-up poses were added.
-- Car Concept: reduced triangle counts, textures and logos removed, recoloured, and reshaped in the game into a coupe, a sedan, a delivery car and a race car.
+- People: reduced triangle counts at three levels of detail, textures packed into one image each, motions from both libraries moved onto one skeleton and sampled into short loops. Aiming, riding, driving and hands-up poses were added. The movement of eyelids, jaw, mouth, brows and eyes was computed from the facial bones of the originals. Clothes and hair get other colours in the game.
+- Car Concept: reduced triangle counts, textures and logos removed, recoloured, and turned into a sports car and a race car.
+- Passenger car pack: nine of the cars scaled, cut into doors, bumpers, bonnets and other panels that can bend and fall off, textures reworked into one shared image, interiors, mirrors, steering wheels and number plates added, and two simpler versions made for cars further away.
 - V12 Goblin: reduced triangle counts, texture baked into vertex colours, wheels replaced with those of Car Concept, recoloured, and given a race version with liveries, a wing, a splitter and a diffuser made in code.
 - Photo materials, bark and smoke: resized and converted to WebP. The asphalt was made seamless.
 - Interiors: twelve panoramas turned into small cube maps, with exposure and white balance evened out.

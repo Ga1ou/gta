@@ -15,14 +15,14 @@ float e0=${Q(0)};if(e0>0.)s=${S(0)};if(e0<1.)s=mix(${S(1)},s,e0);
 #else
 s=${S(0)};
 #endif
-directLight.color*=s;}
+directLight.color*=s;sunVis=s;}
 #endif
 RE_Direct(directLight,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNormal,material,reflectedLight);}
 #endif
 `+A.slice(b);
  // Sky visibility: streets between tall buildings get less light from above and a little from the walls
  C.lights_pars_begin+=`
-uniform sampler2D svT;uniform float svK,svS,lmK,inK;uniform vec3 lmC,inC,bnC,inL[6];
+uniform sampler2D svT;uniform float svK,svS,lmK,inK;float sunVis=1.;uniform vec3 lmC,inC,bnC,inL[6];
 // Inside a shop: six lamps under the ceiling
 float roomL(vec3 p,vec3 n){float e=0.;for(int i=0;i<6;i++){vec3 d=inL[i]-p;float r2=dot(d,d),r=sqrt(r2);e+=max(dot(n,d)/r*.82+.18,0.)*smoothstep(-.12,.35,d.y/r)/(r2+1.7);}return e;}
 // The street lamps stand in the same places around every block, so each spot finds its eight nearest by arithmetic
@@ -36,7 +36,7 @@ float skyV(vec3 p,vec3 n){vec4 v=texture2D(svT,svU(p.xz+n.xz*2.6));float h=p.y+n
 float bncV(vec3 p,vec3 n){vec2 q=svU(p.xz+n.xz*1.9);float k=clamp((p.y-1.7)/12.3,0.,1.);vec4 s=mix(texture2D(svT,q+vec2(.5,0.)),texture2D(svT,q+vec2(0.,.5)),k),v=texture2D(svT,q+.5);vec3 a=n*n;return (a.x*(n.x>0.?s.x:s.y)+a.z*(n.z>0.?s.z:s.w)+a.y*(n.y>0.?mix(v.x,v.y,k):mix(v.z,v.w,k)))*.5;}`;
  C.aomap_fragment+=`
 #if defined( RE_IndirectDiffuse )
-if(svK>0.){vec3 wq=cameraPosition-vViewPosition*mat3(viewMatrix),wm=normal*mat3(viewMatrix);float sv=mix(1.,skyV(wq,wm),svK);reflectedLight.indirectDiffuse*=mix(vec3(.24,.235,.23),vec3(1.),sv);reflectedLight.indirectSpecular*=mix(.3,1.,sv);if(bnC.r>.001)reflectedLight.indirectDiffuse+=bnC*bncV(wq,wm)*BRDF_Lambert(material.diffuseColor);}
+if(svK>0.){vec3 wq=cameraPosition-vViewPosition*mat3(viewMatrix),wm=normal*mat3(viewMatrix);float sv=mix(1.,skyV(wq,wm),svK);reflectedLight.indirectDiffuse*=mix(vec3(.29,.285,.28),vec3(1.),sv);reflectedLight.indirectSpecular*=mix(.3,1.,sv);if(bnC.r>.001)reflectedLight.indirectDiffuse+=bnC*bncV(wq,wm)*BRDF_Lambert(material.diffuseColor);}
 if(inK>0.){vec3 wq=cameraPosition-vViewPosition*mat3(viewMatrix),wm=normal*mat3(viewMatrix);reflectedLight.directDiffuse+=inC*inK*roomL(wq,wm)*BRDF_Lambert(material.diffuseColor);}
 if(lmK>0.){vec3 wq=cameraPosition-vViewPosition*mat3(viewMatrix),wm=normal*mat3(viewMatrix);if(wq.y<9.)reflectedLight.directDiffuse+=lmC*lmK*lampsAt(wq,wm)*BRDF_Lambert(material.diffuseColor);if(wq.y<7.)reflectedLight.directDiffuse+=shopsAt(wq,wm)*lmK*.016*BRDF_Lambert(material.diffuseColor);}
 #endif

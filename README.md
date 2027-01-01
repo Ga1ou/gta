@@ -22,6 +22,10 @@ A 3D open-world game that runs in the browser. You are the new courier in Salt B
 |---|---|
 | ![Crash damage](screenshots/race-damage.jpg) | ![Dockside fight](screenshots/fight.jpg) |
 
+| Inside the noodle shop | Robbing a store |
+|---|---|
+| ![Inside the noodle shop](screenshots/noodles.jpg) | ![Robbing a store](screenshots/robbery.jpg) |
+
 | City street | Helicopter |
 |---|---|
 | ![City street](screenshots/street.jpg) | ![Helicopter](screenshots/helicopter.jpg) |
@@ -47,7 +51,7 @@ To run your own copy, download the repository and serve the folder with any web 
 | Key | Action |
 |---|---|
 | `W A S D` or arrow keys | Move, drive, swim |
-| `F` | Get in or out of a car, boat or helicopter. At speed you jump out |
+| `F` | Get in or out of a car, boat or helicopter, and in or out of a shop. At speed you jump out |
 | `Space` in a car | Handbrake drift |
 | `Space` on foot | Jump. In a fist fight: step aside. While aiming a gun: roll. In the water: climb onto the pier |
 | `Shift` | Nitro, run, swim faster |
@@ -78,7 +82,7 @@ Touch controls appear automatically. Landscape works best.
 | 油門 / 煞車 | Gas / brake and reverse |
 | 甩尾 | Handbrake drift |
 | 氮氣 | Nitro |
-| 上車 / 下車 | Get in / get out, boats and helicopters too |
+| 上車 / 下車 | Get in / get out, boats and helicopters too. At a shop door it reads 進店 (enter), inside 離開 (leave) |
 | 攻擊 / 射擊 | Attack on foot / shoot from a car (auto-aim, drag to look) |
 | 瞄準 / 換武器 | Aim on or off / switch weapon |
 | 跑 / 跳 | Run / jump (on foot), climb onto the pier |
@@ -113,6 +117,8 @@ On foot, use the stick on the left to walk. Drag on the screen to look around.
 - 81 blocks: downtown, shopping streets, houses, a container harbour, parks and beaches
 - More than 1,200 parked cars and about 65 vehicles in traffic: coupes, sedans, vans, taxis, supercars, pickups, box trucks, scooters and city buses with passengers on board. Every one of them can be yours
 - People chat in groups, sit on benches and at cafe tables, listen to buskers, dance at the beach, work out, fish from the pier and put up umbrellas when it rains. Run into them and they tell you what they think
+- Ten shops you can walk into, marked on the map: noodles that heal you, ammunition and a bulletproof vest, five outfits to try on in front of a mirror, coffee and scratch cards. What you see through the glass is the real shop
+- Point a gun at the person behind the counter and they empty the till. Then the alarm goes off, and the longer you stay, the more police wait outside
 - Traffic that obeys the lights, street furniture you can knock over, and hydrants that burst
 - Rain and lightning, with wet roads that mirror the city lights and grip less
 - A day and night cycle of about 13 minutes, and 7 jump ramps on the beach

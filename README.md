@@ -138,7 +138,7 @@ On foot, use the stick on the left to walk. Drag on the screen to look around.
 - Sunlight that bounces: bright walls and bright ground light up the shaded side of the street
 - Towers with glass balconies, rounded corners, fins, pillars and plant on the roofs
 - A beach road with pastel hotels, neon that comes on at dusk, cafe terraces under the arcades, and the sun going down over the sea
-- Four beaches with waves that roll in, break and run up the sand: umbrellas, loungers, towels, lifeguard huts, straw bars, volleyball nets, catamarans, a boardwalk, a lighthouse and a big wheel that lights up at night. Most of it can be knocked over. People swim, stand in the waves and play volleyball
+- Four beaches with waves that roll in, break and run up the sand: umbrellas, loungers, towels, lifeguard huts, straw bars, volleyball nets, catamarans, a boardwalk, a lighthouse and a big wheel that lights up at night. Most of it can be knocked over. On a computer the busy stretches are full of people: lying and sitting on towels, talking in groups, strolling, swimming, playing volleyball
 - Feather palms and tall fan palms with a skirt of dead leaves. Their leaves were modelled blade by blade
 - Grass made of single blades on lawns, in parks and along the race track. It moves in the wind and bends under feet and wheels
 - More than 1,200 parked cars and about 80 vehicles in traffic: saloons, estates, hatchbacks, people carriers, off-roaders, pickups, taxis, supercars, box trucks, scooters and city buses with passengers on board. They have number plates, interiors and drivers, they indicate before they turn, and every one of them can be yours

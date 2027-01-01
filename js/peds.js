@@ -1,5 +1,5 @@
 // ---------- Pedestrians ----------
-const NB2=mob?20:150,NP=mob?68:326,PN=NP+24,peds=[],XING=[],PDW={down:1,plaza:1,mid:.8,res:.34,park:.6,dock:.1};{let s0=4711;const rx=()=>(s0=s0*16807%2147483647)/2147483647;
+const NB2=mob?20:240,NP=mob?68:416,PN=NP+24,peds=[],XING=[],PDW={down:1,plaza:1,mid:.8,res:.34,park:.6,dock:.1};{let s0=4711;const rx=()=>(s0=s0*16807%2147483647)/2147483647;
 for(let i=0;i<PN;i++){const rnd2=i<(mob?70:104)?rnd:rx,rr=(a,b)=>a+rnd2()*(b-a),p={i:floor(rnd2()*N),j:floor(rnd2()*N),s:rnd2()*200,d:rnd2()<.5?1:-1,sp:rr(1.1,1.75),off:rr(-.8,.8),ph:rnd2()*9,dx:0,dz:0,flee:0,cow:0,hup:0,stun:0,block:0,k:rr(.94,1.06),hp:60,down:null,st:newState(),A:0,pv:0,idle:null,it:rnd2()*30};peds.push(p);if(i>=NP){p.npc=1;p.on=0;p.x=9e3;p.z=0}}}
 for(let i=0;i<NB2;i++){const p=peds[NP-1-i];p.bc={s:null,g:i%5>2?1:0};p.X=undefined}
 const inCity=(x,z)=>max(abs(x),abs(z))<SHORE+60;

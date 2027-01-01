@@ -1,7 +1,7 @@
 // ---------- People ----------
 // Poses are built here every frame (clip blending, aiming, hit reactions, ragdolls) and written to a
 // texture that the vertex shader uses for skinning. One draw call per model and detail level.
-const HM=AS.img['people.json'],HB=AS.img['people.bin'],CL=HM.clips,MV=AS.img['moves.json'],MVB=AS.img['moves.bin'],PAR=HM.par,NB=26,WND=8,BW=NB*3+WND,ROWS=mob?124:420;
+const HM=AS.img['people.json'],HB=AS.img['people.bin'],CL=HM.clips,MV=AS.img['moves.json'],MVB=AS.img['moves.bin'],PAR=HM.par,NB=26,WND=8,BW=NB*3+WND,ROWS=mob?124:500;
 // The second file of motions (swimming, talking, sitting, dancing...) is appended to the first
 if(mob)HM.people.length=12;const NCIV=HM.people.length-4; // passers-by; before them come the courier, the police and two gangs
 for(const k in MV.clips){const c=CL[k]=MV.clips[k];for(const g of'mf')if(c[g])c[g]=[c[g][0]+HM.nf,c[g][1]]}

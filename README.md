@@ -141,13 +141,13 @@ On foot, use the stick on the left to walk. Drag on the screen to look around.
 - Four beaches with waves that roll in, break and run up the sand: umbrellas, loungers, towels, lifeguard huts, straw bars, volleyball nets, catamarans, a boardwalk, a lighthouse and a big wheel that lights up at night. Most of it can be knocked over. People swim, stand in the waves and play volleyball
 - Feather palms and tall fan palms with a skirt of dead leaves. Their leaves were modelled blade by blade
 - Grass made of single blades on lawns, in parks and along the race track. It moves in the wind and bends under feet and wheels
-- More than 1,200 parked cars and about 65 vehicles in traffic: saloons, estates, hatchbacks, people carriers, off-roaders, pickups, taxis, supercars, box trucks, scooters and city buses with passengers on board. They have number plates, interiors and drivers, they indicate before they turn, and every one of them can be yours
+- More than 1,200 parked cars and about 80 vehicles in traffic: saloons, estates, hatchbacks, people carriers, off-roaders, pickups, taxis, supercars, box trucks, scooters and city buses with passengers on board. They have number plates, interiors and drivers, they indicate before they turn, and every one of them can be yours
 - 16 kinds of passers-by, each person with their own clothes, hair colour and height. They blink, look at you, talk, smile, and look angry or frightened when they have reason to. Skin lets light through, hair shines along its strands, and cloth shows its threads close up
 - People chat in groups, sit on benches and at cafe tables, listen to buskers, dance at the beach, work out, fish from the pier and put up umbrellas when it rains. Run into them and they tell you what they think, out loud
 - Ten shops you can walk into, marked on the map: noodles that heal you, ammunition and a bulletproof vest, five outfits to try on in front of a mirror, coffee and scratch cards. What you see through the glass is the real shop
 - Point a gun at the person behind the counter and they empty the till. Then the alarm goes off, and the longer you stay, the more police wait outside
 - Scooters lean into bends, and their riders put a foot on the ground when they stop
-- People wait at the lights, press on over the zebra stripes when it is their turn, and drivers stop for them. About 300 walk around near you
+- People wait at the lights, press on over the zebra stripes when it is their turn, and drivers stop for them. About 300 are around near you, each with a walk of their own: nine gaits, from a stroll to a hurry. They text, make calls, film, stretch and look around
 - Traffic that obeys the lights, and a street full of things you can knock over: benches, post boxes, parking meters, menu boards, cafe tables with cups on them, garden fences, potted plants, rubbish bins, vending machines, bus shelters with people waiting, and hydrants that burst
 - Volumetric clouds that drift with the wind, turn orange in the evening, are mirrored in the sea and throw moving shadows on the city. Mountains with lit houses on the other side of the bay
 - Rain and lightning, with wet roads that mirror the city lights and grip less
@@ -190,7 +190,7 @@ Violence with guns, knives, a bat and explosions, and blood. Not suitable for yo
 - The city plan, the circuit, the helicopters, the speedboats and all effects are generated in code. House fronts and many street objects are put together from photo-scanned parts out of the free Poly Haven library. The scooters, buses, trucks, jet skis, street lamps, traffic lights, the street furniture, the big wheel, the lighthouse and everything on the beach are our own models: smooth surfaces written as Python functions, cut into panels, shaded in Blender
 - Two-axle tyre model with a friction circle, weight transfer, traction control and aerodynamic grip
 - The racing line is computed from the shape of the track, together with how fast every metre can be taken
-- People blend about 90 motion clips on the CPU and are skinned on the GPU, with one draw call per model and detail level. Eyelids, jaw, mouth, brows and eyes move in the vertex shader. Falls are simulated with Verlet integration
+- People blend about 105 motion clips on the CPU and are skinned on the GPU, with one draw call per model and detail level. Eyelids, jaw, mouth, brows and eyes move in the vertex shader. Falls are simulated with Verlet integration
 - Parked cars, street furniture, trees and crowds are drawn in batches with a level of detail chosen every frame
 - Wounds are stored on the body itself, so they move with the skin and clothes
 - Windows are recessed into the walls in the pixel shader, with real depth, side faces and sun shadows
@@ -204,7 +204,7 @@ Violence with guns, knives, a bat and explosions, and blood. Not suitable for yo
 - Apart from the ten shops, buildings cannot be entered
 - Spoken lines are in Mandarin only
 - On phones, people have simpler faces that do not move, and car mirrors stay blank
-- Measured on one graphics card (RTX 4060 laptop, about 16 ms per frame at 1080p) and in emulated phone screens. Not yet tested on other graphics cards or on real phones
+- Measured on one graphics card (RTX 4060 laptop, about 8 ms of graphics work per frame at 1080p) and in emulated phone screens. Not yet tested on other graphics cards or on real phones
 
 ## About
 

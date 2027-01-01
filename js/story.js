@@ -1,6 +1,6 @@
 // ---------- Voices ----------
 // Lines are spoken by the speech engine of the browser. Every character has a voice, a pitch and a speed of their own
-const VOICE=(()=>{const S=window.speechSynthesis,V={on:true,t:0,n:0};let list=[],keep=null;
+const VOICE=(()=>{const S=null,V={on:true,t:0,n:0};let list=[],keep=null;
   const load=()=>{const a=S?S.getVoices().filter(v=>/^(zh|cmn)/i.test(v.lang)&&!/HK|yue|canton/i.test(v.lang+v.name)):[],tw=a.filter(v=>/TW|Hant/i.test(v.lang));list=(tw.length?tw:a).sort((x,y)=>/natural|online/i.test(y.name)-/natural|online/i.test(x.name));V.n=list.length};
   if(S){load();try{S.addEventListener('voiceschanged',load)}catch{S.onvoiceschanged=load}}
   const man=v=>/zhiwei|yunjhe|yunxi|yunyang|yunjian|kangkang|li-?mu|\bmale|男/i.test(v.name),CH={阿晚:['f',.96,1.1,0],老柯:['m',.66,1.02,0],小滿:['f',1.32,1.16,1],我:['m',.94,1.08,1],老大:['m',.55,1.05,0],工人:['m',.82,1.12,1],車手:['m',1.1,1.12,1]};

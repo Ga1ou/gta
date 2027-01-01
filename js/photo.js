@@ -2,12 +2,14 @@
 // Windows, doors, cornices, shutters, air conditioners, flower pots … from Poly Haven (CC0). The city places them while it is built,
 // each in a cell of 12 m, and only the cells around the camera are drawn: detailed close by, simple further away.
 // The files arrive after the start. Phones keep the plain walls and only get our own porches.
+// While BM.off is set nothing that is placed in the city gets built (see deco.js)
+const BM={off:0};
 const PX={K:{},C:new Map,on:0,L:[],far:0,n:0},pxU={t:{value:0}};
 // How far each kind is drawn in detail and at all
 const PXD={win1:[24,84],win2:[24,84],win4:[26,84],dor1:[24,90],dor2:[24,90],dor3:[24,90],crn:[34,150],crc:[34,150],grl:[20,62],awn:[34,90],ac:[17,74],acr:[17,74],sh1:[22,80],sh1g:[22,80],sh2g:[22,80],sh3g:[22,80],shd:[22,80],shdg:[22,80],gut:[22,60],pip:[24,70],fep:[30,110],fer:[30,110],fes:[30,110],fel:[30,110],hose:[13,40],lit:[18,60],gr1:[9,34],pol1:[26,230],pol2:[26,230],pol3:[26,230],car:[24,110],gaz1:[10,46],gaz2:[10,46],gaz3:[10,46],urs1:[10,46],per1:[11,50],per2:[11,50],roo1:[11,56],roo2:[11,56],gar:[26,90],vnet:[20,120],twl:[14,90],cas:[12,48],porcha:[34,190],porchb:[34,190],chim:[40,220],tank:[40,170],balc:[34,190]};
 const pxOwn={vnet:1,twl:1,cas:1,porcha:1,porchb:1,chim:1,tank:1,balc:1};
 // k kind, x y z place, h turn around the upright axis, scale, colour for painted parts
-const pxAt=(k,x,y,z,h,sx=1,sy=sx,sz=sx,c)=>{if(mob&&!pxOwn[k])return;const i=floor(x/12),j=floor(z/12),q=i*4096+j;let e=PX.C.get(q);if(!e)PX.C.set(q,e={x:i*12+6,z:j*12+6,k:{}});const a=e.k[k]||(e.k[k]={m:[],c:[],n:0}),K0=cos(h),S0=sin(h);a.m.push(K0*sx,0,-S0*sx,0,0,sy,0,0,S0*sz,0,K0*sz,0,x,y,z,1);a.c.push(c?c.r:1,c?c.g:1,c?c.b:1);a.n++};
+const pxAt=(k,x,y,z,h,sx=1,sy=sx,sz=sx,c)=>{if(mob&&!pxOwn[k]||BM.off)return;const i=floor(x/12),j=floor(z/12),q=i*4096+j;let e=PX.C.get(q);if(!e)PX.C.set(q,e={x:i*12+6,z:j*12+6,k:{}});const a=e.k[k]||(e.k[k]={m:[],c:[],n:0}),K0=cos(h),S0=sin(h);a.m.push(K0*sx,0,-S0*sx,0,0,sy,0,0,S0*sz,0,K0*sz,0,x,y,z,1);a.c.push(c?c.r:1,c?c.g:1,c?c.b:1);a.n++};
 // Painted parts carry a mask in the alpha channel: there the colour of the instance counts, scratches keep the picture
 const pxMat=(c,n,q)=>{const m=new T.MeshStandardMaterial({map:c,normalMap:n,metalness:q.me||0,roughness:1,envMapIntensity:.85,alphaTest:q.cut&&q.a?.42:0,side:q.cut?2:0});m.onBeforeCompile=s=>{s.uniforms.pT=pxU.t;if(q.em){s.uniforms.nt=gU.nt;s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform float nt;').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\nif(vMapUv.x<.66&&vMapUv.y<.36)totalEmissiveRadiance+=diffuseColor.rgb*(.16+1.15*nt);')}
   if(q.cut)s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nuniform float pT;').replace('#include <begin_vertex>','#include <begin_vertex>\n#ifdef USE_INSTANCING\n{float w=position.y*position.y,p=instanceMatrix[3].x*.7+instanceMatrix[3].z*.9;transformed.x+=(sin(pT*1.7+p)+.5*sin(pT*3.9+p*2.+position.x*6.))*w*.018;transformed.z+=cos(pT*1.3+p*1.4)*w*.014;}\n#endif');

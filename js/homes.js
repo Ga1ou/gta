@@ -22,7 +22,7 @@ function hoCrown(x,z,w,d,y,N1,c){const has=(a,b)=>N1.some(q=>q[0]==a&&q[1]==b);f
   const C0=c.clone().multiplyScalar(.62);hoB(pb,F,0,y+.02,0,L+.04,.2,.045,C0);hoB(pb,F,0,y+.22,0,L+.1,.3,.11,C0);hoB(pb,F,0,y+.52,0,L+.36,.2,.27,C0)}}
 // Tiled hoSlope over one side; the ends can lean in (hip) or stand straight (gable)
 const hoTile=1.8,hoSlope=(rk,F,hl,hr1,run,y0,y1,t)=>{const l=hypot(run,y1-y0),n=[0,run/l,(y1-y0)/l],o=hoR();rfB[rk].quad([[-hl,y0+t,run],[hl,y0+t,run],[hr1,y1+t,0],[-hr1,y1+t,0]].map(([u,y,v])=>{const[X,Z]=F.at(u,v);return[X,y,Z]}),F.n(...n),hoWhite,[0,0,1,1]);const U1=rfB[rk].u,k=U1.length-12,P4=[[-hl,0],[hl,0],[hr1,l],[-hl,0],[hr1,l],[-hr1,l]];P4.forEach(([a,b],i)=>{U1[k+i*2]=a/hoTile+o;U1[k+i*2+1]=b/hoTile})};
-function house(x,z,ox,oz,qa,qb){const w=rr(9,11.5),d=rr(9,12),h=rr(4.5,7.5);pick(wallW);addRect(x,z,w,d,h+3);for(let i=0;i<6;i++)rnd();const keep=seed,R1=rects[rects.length-1];
+function house(x,z,ox,oz,qa,qb){const w=rr(9,11.5),d=rr(9,12),h=rr(4.5,7.5);pick(wallW);addRect(x,z,w,d,h+3);for(let i=0;i<6;i++)rnd();const keep=seed,R1=BM.off?{}:rects[rects.length-1];
   const fl=h<5.1?1:2,hw=fl>1?max(h,5.9):3.4,fh=hw/fl,yt=.15+hw,W=oz?w:d,D=oz?d:w,t=hoR(),form=fl>1&&t<.3?'flat':t<.58?'side':t<.8?'front':'hip',[c,ty]=form=='flat'&&hoR()<.6?hoP(hoWalls.filter(q=>!q[1])):hoP(hoWalls),rk=ty==0?(hoR()<.35?0:1):hoR()<.62?0:1,pt=hoP(ty==0?[hoPaint[1],hoPaint[2],hoPaint[0],hoPaint[4]]:[hoPaint[0],hoPaint[2],hoPaint[3],hoPaint[4],hoPaint[6],hoPaint[7]]),tr=form=='flat'?'#8d867a':hoTrim;
   fb[0].box(x,.15,z,w,hw,d,c,1,0,15);const F0=hoFace(x,z,ox,oz,D/2),Fs=hoSides.map(([a,b])=>hoFace(x,z,a,b,(a?w:d)/2));
   // plinth and a band between the floors
@@ -89,7 +89,7 @@ function awning(F,L,a,b,hs2=1){const C1=new T.Color(a),C2=new T.Color(b),n=max(4
 // After the blocks are built: utility poles with their wires, flower beds and picnic tables in the parks
 function hoAfter(){const keep=seed;const K9=new Map,WR=[],up=[['pol1',.3],['pol2',.75],['pol3',1]],PS=1.46,tp=[[-.5,5.66],[0,5.66],[.5,5.66],[-.27,4.56],[.27,4.56]];
   // one row per street, on the side where houses or shops stand
-  const row=(ax,i)=>{const s=(i+ax)%2?1:-1,c0=rc(i)+s*(R/2+.75);for(let j=0;j<N;j++)for(const q of[-18,18]){const a=s>0?i:i-1,k=a<0||a>=N?'':ax?kind(j,a):kind(a,j);if(k!='res'&&k!='mid'&&k!='park')continue;let x,z;for(const e of[0,1.5,-1.5,2.6,-2.6]){const m=rc(j)+C/2+q+e;x=ax?m:c0;z=ax?c0:m;if(!trees.some(q=>hypot(q.x-x,q.z-z)<1.25)&&!lamps.some(q=>hypot(q.x-x,q.z-z)<1.3))break}K9.set(ax+','+i+','+(j*2+(q>0?1:0)),{x,z,ax,k})}};for(let i=0;i<=N;i++){if(i%2==0)row(0,i);else row(1,i)}
+  const row=(ax,i)=>{const s=(i+ax)%2?1:-1,c0=rc(i)+s*(R/2+.75);for(let j=0;j<N;j++)for(const q of[-18,18]){const a=s>0?i:i-1,k=a<0||a>=N||(ax?DECO(j,a):DECO(a,j))?'':ax?kind(j,a):kind(a,j);if(k!='res'&&k!='mid'&&k!='park')continue;let x,z;for(const e of[0,1.5,-1.5,2.6,-2.6]){const m=rc(j)+C/2+q+e;x=ax?m:c0;z=ax?c0:m;if(!trees.some(q=>hypot(q.x-x,q.z-z)<1.25)&&!lamps.some(q=>hypot(q.x-x,q.z-z)<1.3))break}K9.set(ax+','+i+','+(j*2+(q>0?1:0)),{x,z,ax,k})}};for(let i=0;i<=N;i++){if(i%2==0)row(0,i);else row(1,i)}
   for(const[k,p]of K9){const t=hoR(),h=(p.ax?PI/2:0)+(hoR()<.5?PI:0);p.h=p.ax?PI/2:0;pxAt(up.find(q=>t<q[1])[0],p.x,.12,p.z,h,PS);addCirc(p.x,p.z,.16)}
   const pt=(p,[u,y])=>[p.x+u*PS*cos(p.h),.12+y*PS,p.z-u*PS*sin(p.h)];
   for(const[k,p]of K9){const[ax,i,j]=k.split(',').map(Number),q=K9.get(ax+','+i+','+(j+1));if(q)for(const t of tp)WR.push([pt(p,t),pt(q,t),t[1]>5?.55:.8]);

@@ -182,7 +182,7 @@ const shC={value:new T.Vector4(0,0,0,0)},jnC={value:new T.Vector4(0,0,0,0)};
  const cry=(p,t)=>{if(p&&!p.down)say(p==SHOP.cl?K4[SHOP.k].who:'客人',t)};
  const panic=()=>{for(const p of SHOP.pp)if(p.shop==2&&!p.down&&!(p.cow>0)){p.cow=1e3;p.clip='idle'}};
  SHOP.npc=(p,dt)=>{if(p.down&&downStep(p,dt))return;p.stun-=dt;const D=hypot(P.x-p.x,P.z-p.z),ta=p==SHOP.cl&&D<6||p.hup>0?atan2(P.x-p.x,P.z-p.z):p.h0;p.dx*=exp(-5*dt);p.dz*=exp(-5*dt);p.x+=p.dx*dt;p.z+=p.dz*dt;if(p.shop==1){const a=p.hx-p.x,b=p.hz-p.z;p.x+=a*dt*1.2;p.z+=b*dt*1.2}if(!p.clip.startsWith('st')){const q=hit(p.x,p.z,.3);if(q){p.x+=q.nx*q.p;p.z+=q.nz*q.p}const a=p.x-P.x,b=p.z-P.z,d=hypot(a,b)||.1;if(d<.66){p.x+=a/d*(.66-d);p.z+=b/d*(.66-d)}}p.X=p.x;p.Z=p.z;p.a=p.A+=angd(p.A,ta)*(1-exp(-6*dt));p.pv=0;if(p.ct&&tm>p.ct){p.ct=0;p.clip='idle'}drip(p,dt,0)};
- SHOP.sim=dt=>{hour=(hour+dt/32)%24;SHOP.t+=dt;const[sx,sy]=P.dead||SHOP.fd?[0,0]:ax();if(SHOP.safe)K.Fire=K.Aim=0;if(!(P.dn&&dnStep(dt)))walk(dt,sx,sy);attack(dt);if(!SHOP.on)return;const R=rooms2[SHOP.k],q=K4[SHOP.k],c=SHOP.cl;for(const p of peds)if(p.on&&p.shop)SHOP.npc(p,dt);brawlStep(dt);R.up?.(dt);fxStep(dt);
+ SHOP.sim=dt=>{hour=(hour+dt/80)%24;SHOP.t+=dt;const[sx,sy]=P.dead||SHOP.fd?[0,0]:ax();if(SHOP.safe)K.Fire=K.Aim=0;if(!(P.dn&&dnStep(dt)))walk(dt,sx,sy);attack(dt);if(!SHOP.on)return;const R=rooms2[SHOP.k],q=K4[SHOP.k],c=SHOP.cl;for(const p of peds)if(p.on&&p.shop)SHOP.npc(p,dt);brawlStep(dt);R.up?.(dt);fxStep(dt);
   if(P.x>-1500){exitShop(1);return}
   const lx=P.x-X0,lz=P.z-R.z,D=c?hypot(c.x-P.x,c.z-P.z):99;
   // Greeting, menu

@@ -151,7 +151,8 @@ On foot, use the stick on the left to walk. Drag on the screen to look around.
 - Traffic that obeys the lights, and a street full of things you can knock over: benches, post boxes, parking meters, menu boards, cafe tables with cups on them, garden fences, potted plants, rubbish bins, vending machines, bus shelters with people waiting, and hydrants that burst
 - Volumetric clouds that drift with the wind, turn orange in the evening, are mirrored in the sea and throw moving shadows on the city. Mountains with lit houses on the other side of the bay
 - Rain and lightning, with wet roads that mirror the city lights and grip less
-- A day and night cycle of about 13 minutes, and 7 jump ramps on the beach
+- A day and night cycle of about 27 minutes, with warm light and cool shade when the sun is low, and 7 jump ramps on the beach
+- A title screen filmed live in the city: six places at six times of day
 
 **On the water and in the air**
 

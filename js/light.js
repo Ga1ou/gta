@@ -1,7 +1,7 @@
 // ---------- Light shared by every material ----------
 // Three shadow maps (near, middle, far), how much sky each spot in the streets can see, and haze that glows towards the sun.
 // The engine's own shader blocks are changed before the first material is made, so everything in the world follows the same rules.
-const GLU={svT:{value:null},svK:{value:0},svS:{value:1},bnC:{value:new T.Color(0,0,0)},sdW:{value:new T.Vector3(0,1,0)},sunC:{value:new T.Color(0,0,0)},hz:{value:.0010},lmK:{value:0},lmC:{value:new T.Color("#ffc888")},inK:{value:0},inC:{value:new T.Color("#fff")},inL:{value:[...Array(6)].map(()=>new T.Vector3)}};
+const GLU={svT:{value:null},svK:{value:0},svS:{value:1},bnC:{value:new T.Color(0,0,0)},clK:{value:0},sdW:{value:new T.Vector3(0,1,0)},sunC:{value:new T.Color(0,0,0)},hz:{value:.0010},lmK:{value:0},lmC:{value:new T.Color("#ffc888")},inK:{value:0},inC:{value:new T.Color("#fff")},inL:{value:[...Array(6)].map(()=>new T.Vector3)}};
 {const C=T.ShaderChunk,A=C.lights_fragment_begin,a=A.indexOf('#if ( NUM_DIR_LIGHTS > 0 ) && defined( RE_Direct )'),b=A.indexOf('#if ( NUM_RECT_AREA_LIGHTS > 0 )'),S=i=>`getShadow(directionalShadowMap[${i}],directionalLightShadows[${i}].shadowMapSize,directionalLightShadows[${i}].shadowBias,directionalLightShadows[${i}].shadowRadius,vDirectionalShadowCoord[${i}])`,Q=i=>`(1.-smoothstep(.84,.97,max(abs(vDirectionalShadowCoord[${i}].x*2.-1.),abs(vDirectionalShadowCoord[${i}].y*2.-1.))))`;
  // One sun, several shadow maps: the sharpest one that covers the spot is used, with a soft hand-over
  C.lights_fragment_begin=A.slice(0,a)+`#if ( NUM_DIR_LIGHTS > 0 ) && defined( RE_Direct )
@@ -17,12 +17,13 @@ s=${S(0)};
 #endif
 directLight.color*=s;sunVis=s;}
 #endif
+if(clK>.01){cldV=cldS(cameraPosition-vViewPosition*mat3(viewMatrix),(vec4(directLight.direction,0.)*viewMatrix).xyz);directLight.color*=cldV;sunVis*=cldV;}
 RE_Direct(directLight,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNormal,material,reflectedLight);}
 #endif
 `+A.slice(b);
  // Sky visibility: streets between tall buildings get less light from above and a little from the walls
  C.lights_pars_begin+=`
-uniform sampler2D svT;uniform float svK,svS,lmK,inK;float sunVis=1.;uniform vec3 lmC,inC,bnC,inL[6];
+uniform sampler2D svT;uniform float svK,svS,lmK,inK,clK;float sunVis=1.,cldV=1.;uniform vec3 lmC,inC,bnC,inL[6];
 // Inside a shop: six lamps under the ceiling
 float roomL(vec3 p,vec3 n){float e=0.;for(int i=0;i<6;i++){vec3 d=inL[i]-p;float r2=dot(d,d),r=sqrt(r2);e+=max(dot(n,d)/r*.82+.18,0.)*smoothstep(-.12,.35,d.y/r)/(r2+1.7);}return e;}
 // The street lamps stand in the same places around every block, so each spot finds its eight nearest by arithmetic
@@ -30,13 +31,15 @@ float lampsAt(vec3 p,vec3 n){vec2 c=p.xz-72.*floor(p.xz/72.+.5),s=vec2(c.x<0.?-1
 // Shop windows throw light on the pavement in front of them (inner blocks only, not the square or the parks)
 float shH(float k,float x){return fract(sin(k*12.9898+x*4.1)*43758.5453);}
 vec3 shopsAt(vec3 p,vec3 n){vec2 b=floor(p.xz/72.+.5);float h=length(b);if(h<.1||h>3.69||p.y>7.||b==vec2(-2.,2.)||b==vec2(2.,-2.)||b==vec2(-3.,-2.))return vec3(0.);vec2 c=p.xz-72.*b,t=abs(c)-21.9;bool x=t.x>t.y;float a=max(x?t.x:t.y,.15),o=x?t.y:t.x,l=x?c.y:c.x;if(a>11.)return vec3(0.);vec2 d=x?vec2(c.x<0.?1.:-1.,0.):vec2(0.,c.y<0.?1.:-1.);float q=l/5.2+b.x*3.+b.y*7.,k=floor(q),v=mix(shH(k,b.x),shH(k+1.,b.x),smoothstep(.1,.9,q-k));return mix(vec3(1.,.84,.6),vec3(.86,.95,1.),smoothstep(.5,.8,v))*(.55+.7*v)*exp(-a*.36)*smoothstep(3.,-1.5,o)*smoothstep(6.5,2.6,p.y)*(max(dot(n,normalize(vec3(d.x,.3,d.y))),0.)*.8+max(n.y,0.)*.42);}
-vec2 svU(vec2 p){return clamp(p/svS+.5,.0015,.9985)*.5;}
-float skyV(vec3 p,vec3 n){vec4 v=texture2D(svT,svU(p.xz+n.xz*2.6));float h=p.y+n.y*n.y*sign(n.y)*7.;return h<9.?mix(v.r,v.g,clamp((h-1.)/8.,0.,1.)):h<28.?mix(v.g,v.b,(h-9.)/19.):mix(v.b,v.a,clamp((h-28.)/42.,0.,1.));}
+vec2 svU(vec2 p){return clamp(p/svS+.5,.0015,.9985);}vec4 svA(vec2 q,float x,float y){return texture2D(svT,(q+vec2(x,y))/vec2(3.,2.));}
+// Shadows of the clouds, in the fifth tile
+float cldS(vec3 p,vec3 d){vec2 q=clamp((p.xz-d.xz/max(d.y,.16)*p.y-vec2(365.,0.))/1600.+.5,.002,.998);return mix(1.,.13+.87*smoothstep(.04,.85,svA(q,2.,0.).r),clK);}
+float skyV(vec3 p,vec3 n){vec4 v=svA(svU(p.xz+n.xz*2.6),0.,0.);float h=p.y+n.y*n.y*sign(n.y)*7.;return h<9.?mix(v.r,v.g,clamp((h-1.)/8.,0.,1.)):h<28.?mix(v.g,v.b,(h-9.)/19.):mix(v.b,v.a,clamp((h-28.)/42.,0.,1.));}
 // Sunlight that comes back from bright walls and bright ground, seen from the side the surface looks at
-float bncV(vec3 p,vec3 n){vec2 q=svU(p.xz+n.xz*1.9);float k=clamp((p.y-1.7)/12.3,0.,1.);vec4 s=mix(texture2D(svT,q+vec2(.5,0.)),texture2D(svT,q+vec2(0.,.5)),k),v=texture2D(svT,q+.5);vec3 a=n*n;return (a.x*(n.x>0.?s.x:s.y)+a.z*(n.z>0.?s.z:s.w)+a.y*(n.y>0.?mix(v.x,v.y,k):mix(v.z,v.w,k)))*.5;}`;
+float bncV(vec3 p,vec3 n){vec2 q=svU(p.xz+n.xz*1.9);float k=clamp((p.y-1.7)/12.3,0.,1.);vec4 s=mix(svA(q,1.,0.),svA(q,0.,1.),k),v=svA(q,1.,1.);vec3 a=n*n;return (a.x*(n.x>0.?s.x:s.y)+a.z*(n.z>0.?s.z:s.w)+a.y*(n.y>0.?mix(v.x,v.y,k):mix(v.z,v.w,k)))*.5;}`;
  C.aomap_fragment+=`
 #if defined( RE_IndirectDiffuse )
-if(svK>0.){vec3 wq=cameraPosition-vViewPosition*mat3(viewMatrix),wm=normal*mat3(viewMatrix);float sv=mix(1.,skyV(wq,wm),svK);reflectedLight.indirectDiffuse*=mix(vec3(.29,.285,.28),vec3(1.),sv);reflectedLight.indirectSpecular*=mix(.3,1.,sv);if(bnC.r>.001)reflectedLight.indirectDiffuse+=bnC*bncV(wq,wm)*BRDF_Lambert(material.diffuseColor);}
+if(svK>0.){vec3 wq=cameraPosition-vViewPosition*mat3(viewMatrix),wm=normal*mat3(viewMatrix);float sv=mix(1.,skyV(wq,wm),svK);reflectedLight.indirectDiffuse*=mix(vec3(.29,.285,.28),vec3(1.),sv);reflectedLight.indirectSpecular*=mix(.3,1.,sv);if(bnC.r>.001)reflectedLight.indirectDiffuse+=bnC*mix(.3,1.,cldV)*bncV(wq,wm)*BRDF_Lambert(material.diffuseColor);}
 if(inK>0.){vec3 wq=cameraPosition-vViewPosition*mat3(viewMatrix),wm=normal*mat3(viewMatrix);reflectedLight.directDiffuse+=inC*inK*roomL(wq,wm)*BRDF_Lambert(material.diffuseColor);}
 if(lmK>0.){vec3 wq=cameraPosition-vViewPosition*mat3(viewMatrix),wm=normal*mat3(viewMatrix);if(wq.y<9.)reflectedLight.directDiffuse+=lmC*lmK*lampsAt(wq,wm)*BRDF_Lambert(material.diffuseColor);if(wq.y<7.)reflectedLight.directDiffuse+=shopsAt(wq,wm)*lmK*.016*BRDF_Lambert(material.diffuseColor);}
 #endif
@@ -59,7 +62,7 @@ function bakeSky(){const N1=mob?256:512,W=SHORE*2,H1=new Float32Array(N1*N1),px=
 // from the four sides at 1.7 m and at 14 m, from above and from below. Follows the sun in strips, a few rows for every picture.
 const BNC=(()=>{const B={k:0,n:0};let at=null,rs=null,S0=null,o0=null,q0=null,ms=null,mb=null,N1=0,W=1,job=-1;const sd=new T.Vector3(0,-9,0),V0='varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}';
  const draw=(m,x,y,y0,h)=>{at.viewport.set(x*N1,y*N1,N1,N1);at.scissor.set(x*N1,y*N1+y0,N1,h);q0.material=m;ren.setRenderTarget(at);const a=ren.autoClear;ren.autoClear=false;ren.render(S0,o0);ren.autoClear=a};
- B.init=(h,sky,n,w,s,o,q)=>{N1=n;W=w;S0=s;o0=o;q0=q;at=new T.WebGLRenderTarget(n*2,n*2,{depthBuffer:false});at.scissorTest=true;rs=new T.WebGLRenderTarget(n,n,{type:T.HalfFloatType,depthBuffer:false,minFilter:T.NearestFilter,magFilter:T.NearestFilter});
+ B.init=(h,sky,n,w,s,o,q)=>{N1=n;W=w;S0=s;o0=o;q0=q;at=new T.WebGLRenderTarget(n*3,n*2,{depthBuffer:false});at.scissorTest=true;rs=new T.WebGLRenderTarget(n,n,{type:T.HalfFloatType,depthBuffer:false,minFilter:T.NearestFilter,magFilter:T.NearestFilter});
   const cp=new T.ShaderMaterial({uniforms:{t:{value:sky.texture}},depthTest:false,vertexShader:V0,fragmentShader:'uniform sampler2D t;varying vec2 u;void main(){gl_FragColor=texture2D(t,u);}'});
   // From which height upwards a spot sees the sun
   ms=new T.ShaderMaterial({uniforms:{h:{value:h},sd:{value:new T.Vector3}},depthTest:false,vertexShader:V0,fragmentShader:`uniform sampler2D h;uniform vec3 sd;varying vec2 u;void main(){float l=max(length(sd.xz),.02),m=0.,r=1.6;vec2 d=sd.xz/l/${w.toFixed(1)};l=sd.y/l;for(int i=0;i<36;i++){m=max(m,texture2D(h,u+d*r).r-r*l);r=r*1.085+.9;}gl_FragColor=vec4(m,texture2D(h,u).r,0.,1.);}`});
@@ -72,7 +75,7 @@ for(int a=0;a<16;a++){float n=(float(a)+.5)*.392699;vec2 d=vec2(cos(n),sin(n)),o
  float pb=atan(y/r1),f=step(q.r,q.g+.4)*sd.y*grd((p-.5)*${w.toFixed(1)});g+=f*(G(pa)-G(pb));gd+=f*.5*(sin(pa)*sin(pa)-sin(pb)*sin(pb));pa=pb;r=r1;o=q;}
  sid+=vec4(max(d.x,0.),max(-d.x,0.),max(d.y,0.),max(-d.y,0.))*(g+w);ud+=vec2(wu,gd);}sid*=.25;ud*=.25;}
 void main(){vec4 a;vec2 b,c;if(k<.5){march(1.7,a,b);gl_FragColor=a;}else if(k<1.5){march(14.,a,b);gl_FragColor=a;}else{march(1.7,a,b);march(14.,a,c);gl_FragColor=vec4(b.x,c.x,b.y,c.y);}}`});
-  draw(cp,0,0,0,n);ren.setRenderTarget(null);cp.dispose();sky.dispose();GLU.svT.value=at.texture;B.step(1)};
+  draw(cp,0,0,0,n);ren.setRenderTarget(null);cp.dispose();B.tile=(m,x,y)=>draw(m,x,y,0,N1);sky.dispose();GLU.svT.value=at.texture;B.step(1)};
  const T0=[[1,0],[0,1],[1,1]],strip=(i,n)=>{const[x,y]=T0[floor(i/n)];mb.uniforms.k.value=floor(i/n);draw(mb,x,y,i%n*N1/n,N1/n)};
  // all: everything at once (start, or the clock jumped)
  B.step=all=>{if(!at)return;const day=hour>6&&hour<19&&!SHOP.on;B.k=day?1:0;GLU.bnC.value.copy(sun.color).multiplyScalar(day?sun.intensity*1.25:0);if(!day&&!all)return;const mv=sd.distanceTo(sdir);if(job<0&&(all||mv>.008)||mv>.12){sd.copy(sdir);ms.uniforms.sd.value.copy(sd);mb.uniforms.sd.value.copy(sd);q0.material=ms;ren.setRenderTarget(rs);ren.render(S0,o0);job=0;if(all||mv>.12)for(;job<24;job++)strip(job,8)}if(job>=0&&job<24){strip(job++,8)}if(job>=24)job=-1;ren.setRenderTarget(null)};

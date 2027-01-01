@@ -12,8 +12,10 @@ float c=f<.5?exp(-f*f*24.):exp(-(1.-f)*(1.-f)*100.),en=smoothstep(52.,17.,sh)*sm
  const Q=mob?256:512,X0=-760,Z0=-900,W=2200,dd=new Uint8Array(Q*Q*4);for(let j=0;j<Q;j++)for(let i=0;i<Q;i++){const x=X0+(i+.5)/Q*W,z=Z0+(j+.5)/Q*W,sh=max(abs(x),abs(z))-SHORE;let q=sh<26.7?sh*.1124-.64:2.36+(sh-26.7)*.11;if(x>TX0+4&&x<TX0+(TNX-2)*TCELL&&z>TZ0+4&&z<TZ0+(TNZ-2)*TCELL)q=min(q,-.7-tH(x,z));const v=clamp(q/12,0,1);const o=(j*Q+i)*4;dd[o]=dd[o+1]=dd[o+2]=Math.sqrt(v)*255;dd[o+3]=255}
  const dT=new T.DataTexture(dd,Q,Q);dT.magFilter=dT.minFilter=T.LinearFilter;dT.wrapS=dT.wrapT=T.ClampToEdgeWrapping;dT.needsUpdate=true;
  water.material.dispose();water.material=new T.ShaderMaterial({transparent:true,uniforms:{...skyU,cp:{value:new T.Vector3},wT:{value:wT},dT:{value:dT},nR:SEA.R},vertexShader:`varying vec3 w;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}`,
- fragmentShader:NO+SWG+RLG+`varying vec3 w;uniform vec3 top,hor,sun,sc,cp;uniform float t,n,ov,nR;uniform sampler2D wT,dT;
-vec3 skyC(vec3 v){float y=max(v.y,0.);vec3 c=mix(hor,top,pow(smoothstep(0.,.62,y),.62));vec2 p=v.xz/(y+.12)*1.5+t*.006;float f=fb(p),k=smoothstep(.5-ov*.45,.78-ov*.4,f)*smoothstep(.015,.2,y);c=mix(c,mix(hor*1.08+sc*.22,top*.75,smoothstep(.55,.95,f)*.6),k*.7);float s=max(dot(v,sun),0.);return c+(1.-ov)*sc*(pow(s,9.)*.2+pow(s,90.)*.35);}
+ fragmentShader:NO+SWG+RLG+`varying vec3 w;uniform vec3 top,hor,sun,sc,cp;uniform float t,n,ov,nR,cK,cO;uniform vec4 cW;uniform sampler2D wT,dT,cA,cB;
+vec2 skU(vec3 v,vec2 w){vec2 q=v.xz/max(v.y,.02)*1.7-w;v=normalize(vec3(q.x,1.7,q.y));return vec2(atan(v.x,v.z)/6.28318+.5,pow(asin(clamp(v.y,0.,1.))/1.5708,.6));}
+vec3 skyC(vec3 v){if(cO>.5){float y=max(v.y,.012),s=max(dot(v,sun),0.);vec3 c=mix(hor,top,pow(smoothstep(0.,.62,y),.62))+(1.-ov)*sc*(pow(s,9.)*.2+pow(s,90.)*.35);v.y=y;vec4 k=mix(textureLod(cA,skU(v,cW.xy),0.),textureLod(cB,skU(v,cW.zw),0.),cK);return c*k.a+k.rgb;}
+float y=max(v.y,0.);vec3 c=mix(hor,top,pow(smoothstep(0.,.62,y),.62));vec2 p=v.xz/(y+.12)*1.5+t*.006;float f=fb(p),k=smoothstep(.5-ov*.45,.78-ov*.4,f)*smoothstep(.015,.2,y);c=mix(c,mix(hor*1.08+sc*.22,top*.75,smoothstep(.55,.95,f)*.6),k*.7);float s=max(dot(v,sun),0.);return c+(1.-ov)*sc*(pow(s,9.)*.2+pow(s,90.)*.35);}
 void main(){vec3 V=cp-w;float dist=length(V);V/=dist;vec2 p=w.xz;vec3 a=texture2D(wT,p/93.+t*vec2(.0052,.0031)).rgb,b=texture2D(wT,p.yx/31.+t*vec2(-.011,.0083)).rgb,c=texture2D(wT,p/11.3+t*vec2(.021,-.027)).rgb,e=texture2D(wT,p.yx/3.7+t*vec2(-.05,.043)).rgb;
 float dv=texture2D(dT,(p-vec2(${X0}.,${Z0}.))/${W}.).r,sq=max(abs(p.x),abs(p.y))-${SHORE.toFixed(1)},qd=sq<26.7?sq*.1124-.64:2.36+(sq-26.7)*.11;dv=dv*dv*12.;dv=p.x<392.?min(qd,12.):min(dv,max(qd,0.));
 float rh0=0.,fm=0.;vec2 rg=vec2(0.);
@@ -38,7 +40,7 @@ float wv=sin(dv*7.5+t*.85+(b.b+a.b)*5.),ln=smoothstep(1.15,.0,dv)*smoothstep(.45
 vec2 fp=p+vec2(a.b,b.b)*1.5;float b1=texture2D(wT,fp/2.3+t*vec2(.01,.02)).b,b2=texture2D(wT,fp.yx/.9).b,lc=smoothstep(.62,.34,b1*.6+b2*.4);ln=0.;ed=smoothstep(.10,.012,dv);br=clamp(mix(lc,1.,smoothstep(.35,.95,fm+ed*.4)),0.,1.);ln=smoothstep(.02,.55,fm*(.55+.9*lc));br=max(br,.25);
 #endif
 float fo=clamp((ln*.9+ed)*mix(.55,1.25,br)*br,0.,1.)+smoothstep(.8,.97,hh)*smoothstep(.62,.86,c.b*.6+e.b*.4)*smoothstep(2.,7.,dv)*.55*smoothstep(420.,60.,dist);vec3 fc=min(li*1.55,vec3(.95));col=mix(col,fc*mix(.12,1.,day),clamp(fo,0.,1.)*.85);
-col=mix(col,hor,smoothstep(300.,1700.,dist)*.8);float al=smoothstep(.0,.55,dv);gl_FragColor=vec4(col,clamp(max(al,fo),0.,1.));
+col=mix(col,hor,(1.-exp(-max(dist-90.,0.)*mix(.00095,.00022,smoothstep(20.,120.,cp.y))))*.94);float al=smoothstep(.0,.55,dv);gl_FragColor=vec4(col,clamp(max(al,fo),0.,1.));
 #include <tonemapping_fragment>
 #include <colorspace_fragment>
 }`});water.renderOrder=-.5;

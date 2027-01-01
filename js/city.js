@@ -64,7 +64,7 @@ let signTex;const signC=canv(2048,512,()=>{});
 const drawSigns=()=>{const g=signC.getContext('2d');signNames.forEach((s,i)=>{g.fillStyle=i<8?signCol[i]:sgB[i-8];g.fillRect(i*128,0,128,512);g.strokeStyle=i<8?'#fff8':sgF[i-8];g.lineWidth=6;g.strokeRect(i*128+9,9,110,494);g.fillStyle=i<8?'#fffaf0':sgF[i-8];g.font='900 92px "Noto Sans TC","Noto Sans CJK TC","PingFang TC",sans-serif';g.textAlign='center';g.textBaseline='middle';[...s].forEach((c,k,A)=>g.fillText(c,i*128+64,A.length<4?256+(k-(A.length-1)/2)*(A.length<3?190:150):76+k*120))});if(signTex)signTex.needsUpdate=true};
 drawSigns();signTex=tex(signC);document.fonts?.load('900 92px "Noto Sans TC"',signNames.join('')).then(drawSigns).catch(()=>{});
 
-const skyU={top:{value:new T.Color},hor:{value:new T.Color},sun:{value:new T.Vector3},sc:{value:new T.Color},t:{value:0},n:{value:0},ov:{value:0}};
+const skyU={top:{value:new T.Color},hor:{value:new T.Color},sun:{value:new T.Vector3},sc:{value:new T.Color},t:{value:0},n:{value:0},ov:{value:0},cA:{value:null},cB:{value:null},cK:{value:0},cO:{value:0},cW:{value:new T.Vector4}};
 // ---------- Static geometry batcher ----------
 class Batch{constructor(){this.p=[];this.n=[];this.c=[];this.u=[]}
   quad(v,n,col,uv=[0,0,1,1]){if(BM.off)return;const[a,b,c,d]=v,[u0,v0,u1,v1]=uv;for(const[k,U,V]of[[a,u0,v0],[b,u1,v0],[c,u1,v1],[a,u0,v0],[c,u1,v1],[d,u0,v1]]){this.p.push(...k);this.n.push(...n);this.c.push(col.r,col.g,col.b);this.u.push(U,V)}}
@@ -228,8 +228,14 @@ const tlP=tl.map(a=>{const p=points(a,'#0f0',1.7);p.material.opacity=1;return p}
 // ---------- Sky, water, mountains, lights ----------
 const NO=`float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}float fb(vec2 p){float a=0.,s=.5;for(int i=0;i<5;i++){a+=s*ns(p);p=p*2.03+7.1;s*=.5;}return a;}`;
 const sky=new T.Mesh(new T.SphereGeometry(2000,32,20),new T.ShaderMaterial({uniforms:skyU,side:1,depthWrite:false,fog:false,vertexShader:`varying vec3 d;void main(){d=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-fragmentShader:NO+`varying vec3 d;uniform vec3 top,hor,sun,sc;uniform float t,n,ov;void main(){vec3 v=normalize(d);float y=max(v.y,0.);vec3 c=mix(hor,top,pow(smoothstep(0.,.62,y),.62));float s=max(dot(v,sun),0.);c+=(1.-ov)*sc*(pow(s,9.)*.28+pow(s,90.)*.5+smoothstep(.9991,.9995,s)*3.);
-if(y>.015){vec2 p=v.xz/(y+.12)*1.5+t*.006;float f=fb(p);float k=smoothstep(.5-ov*.45,.78-ov*.4,f)*smoothstep(.015,.2,y);vec3 cc=mix(hor*1.08+sc*.22,top*.75,smoothstep(.55,.95,f)*.6);c=mix(c,cc,k*.78);vec2 q=floor(v.xz/(y+.3)*170.);c+=smoothstep(.45,1.,n)*step(.9965,hs(q))*(1.-k)*hs(q+3.)*smoothstep(.05,.3,y);}
+fragmentShader:NO+`varying vec3 d;uniform vec3 top,hor,sun,sc;uniform float t,n,ov,cK,cO;uniform vec4 cW;uniform sampler2D cA,cB;
+// A place in the painted sky, after the wind has moved the layer for a while
+vec2 skU(vec3 v,vec2 w){vec2 q=v.xz/max(v.y,.02)*1.7-w;v=normalize(vec3(q.x,1.7,q.y));return vec2(atan(v.x,v.z)/6.28318+.5,pow(asin(clamp(v.y,0.,1.))/1.5708,.6));}
+void main(){vec3 v=normalize(d);float y=max(v.y,0.);vec3 c=mix(hor,top,pow(smoothstep(0.,.62,y),.62));float s=max(dot(v,sun),0.);float st=smoothstep(.45,1.,n)*smoothstep(.05,.3,y);vec2 sq=floor(v.xz/(y+.3)*170.);vec3 sg=(1.-ov)*sc*(pow(s,9.)*.28+pow(s,90.)*.5),sd1=(1.-ov)*sc*smoothstep(.9991,.9995,s)*3.;
+if(cO>.001&&v.y>0.){// Painted clouds; a little noise breaks up the edges of the panorama
+vec3 vn=v;vec2 e=v.xz/(y+.15)*26.;vn.xz+=(vec2(ns(e),ns(e+19.))-.5+.5*(vec2(ns(e*2.3+7.),ns(e*2.3+31.))-.5))*.0045;vec4 k=mix(textureLod(cA,skU(vn,cW.xy),0.),textureLod(cB,skU(vn,cW.zw),0.),cK);k=mix(vec4(0.,0.,0.,1.),k,cO*smoothstep(0.,.03,v.y));
+c+=st*step(.9965,hs(sq))*hs(sq+3.);c+=sg*.55+sd1;c=c*k.a+k.rgb+sg*.45;}
+else{c+=sg+sd1;if(y>.015){vec2 p=v.xz/(y+.12)*1.5+t*.006;float f=fb(p);float k=smoothstep(.5-ov*.45,.78-ov*.4,f)*smoothstep(.015,.2,y)*(1.-cO);vec3 cc=mix(hor*1.08+sc*.22,top*.75,smoothstep(.55,.95,f)*.6);c=mix(c,cc,k*.78);c+=st*step(.9965,hs(sq))*(1.-k)*hs(sq+3.);}}
 gl_FragColor=vec4(c,1.);
 #include <tonemapping_fragment>
 #include <colorspace_fragment>
@@ -256,7 +262,7 @@ function daylight(px,pz,py=0){let i=0;while(keys[i+1][0]<=hour)i++;const a=keys[
     // The far map only changes when the player has moved on or the sun has
     if(!l.c0||hypot(px-l.c0[0],pz-l.c0[1])>55||abs(hour-l.c0[2])>.035){l.c0=[px,pz,hour];aimSun(l,px,py,pz);l.shadow.autoUpdate=false;l.shadow.needsUpdate=true}});
   hemi.intensity=lerp(a[5],b[5],t)*1.5;scene.fog.color.copy(skyU.hor.value);hills.forEach((h,k)=>h.material.color.copy(skyU.hor.value).lerp(skyU.top.value,.35+k*.25).multiplyScalar(.85-k*.12));
-  const w=WX.rain,gl=max(night,w*.55);if(w>0){const g=col('#77858c').multiplyScalar(lerp(1,.16,night));skyU.top.value.lerp(g,w*.88);skyU.hor.value.lerp(g,w*.92);skyU.sc.value.lerp(g,w*.8);sun.color.lerp(col('#dfe4e8'),w*.8);scene.fog.color.copy(skyU.hor.value)}hemi.color.copy(skyU.top.value).lerp(skyU.hor.value,.42).lerp(col('#fff'),.64);skyU.ov.value=w;sun.intensity*=1-w*.8;scene.fog.near=lerp(140,30,w);scene.fog.far=lerp(1000,430,w);hemi.intensity+=WX.flash*5;neonM.color.setScalar(.35+gl*2.6);vendM.emissiveIntensity=.25+gl*1.3;
+  const w=WX.rain,gl=max(night,w*.55);if(w>0){const g=col('#77858c').multiplyScalar(lerp(1,.16,night));skyU.top.value.lerp(g,w*.88);skyU.hor.value.lerp(g,w*.92);skyU.sc.value.lerp(g,w*.8);sun.color.lerp(col('#dfe4e8'),w*.8);scene.fog.color.copy(skyU.hor.value)}hemi.color.copy(skyU.top.value).lerp(skyU.hor.value,.42).lerp(col('#fff'),.64);skyU.ov.value=w;sun.intensity*=1-w*.8;{const up=smooth0((cam.position.y-25)/120);scene.fog.near=lerp(lerp(140,420,up),30,w);scene.fog.far=lerp(lerp(1000,3600,up),430,w)}GLU.hz.value=lerp(.0010,.00052,smooth0((cam.position.y-25)/120));hemi.intensity+=WX.flash*5;neonM.color.setScalar(.35+gl*2.6);vendM.emissiveIntensity=.25+gl*1.3;
   GLU.sunC.value.copy(sun.color).multiplyScalar(sun.intensity*(day?.55:.12)*(1-w*.8));gU.nt.value=gl*gl;shopM.emissiveIntensity=gl*gl*1.3;signMat.emissiveIntensity=.08+gl*1.5;GLU.lmK.value=mob?0:smooth0((night-.25)/.6)*290;pool.material.opacity=night*(mob?lerp(.36,.16,WX.wet):lerp(.13,.07,WX.wet));lampGlow.material.opacity=night*.9;prU.nt.value=smooth0((night-.25)/.5);prU.tk.value=performance.now()/1000%3600;beam.children.forEach(m=>m.material.opacity=night*.11);beac.material.opacity=night*(.5+.5*sin(performance.now()/500))}
 {const s2=new T.Scene;daylight(0,0);s2.add(sky);const pm=new T.PMREMGenerator(ren);scene.environment=pm.fromScene(s2,0,1,3000).texture;scene.add(sky)}
 [...mats,plain,signMat].forEach(m=>m.envMapIntensity=.35);mats[1].envMapIntensity=1;

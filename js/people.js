@@ -85,7 +85,7 @@ if(hSk+hHr>.02){vec3 L=directionalLights[0].direction;float s2=sunVis;
 #if defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS > 0
 if(receiveShadow&&vViewPosition.z<14.)s2=max(sunVis,getShadow(directionalShadowMap[0],directionalLightShadows[0].shadowMapSize,directionalLightShadows[0].shadowBias-.0008,directionalLightShadows[0].shadowRadius,vDirectionalShadowCoord[0]));
 #endif
-float nl=dot(normal,L),w=clamp((nl+.45)/1.45,0.,1.);vec3 sc=directionalLights[0].color*s2;w*=w;reflectedLight.directDiffuse+=hSk*BRDF_Lambert(diffuseColor.rgb)*sc*max(w-max(nl,0.)*sunVis,0.)*vec3(.95,.4,.24);
+float nl=dot(normal,L),w=clamp((nl+.45)/1.45,0.,1.);vec3 sc=directionalLights[0].color*max(s2*cldV,sunVis);w*=w;reflectedLight.directDiffuse+=hSk*BRDF_Lambert(diffuseColor.rgb)*sc*max(w-max(nl,0.)*sunVis,0.)*vec3(.95,.4,.24);
 if(hHr>.02){vec3 V=normalize(vViewPosition),Hh=normalize(L+V),U1=(viewMatrix*vec4(0.,1.,0.,0.)).xyz,T1=U1-normal*dot(U1,normal);T1=normalize(T1+1e-4);float gr=dot(diffuseColor.rgb,vec3(.33)),j=(hash1(floor(vMapUv*vec2(700.,90.)))-.5)*.07;vec3 Ta=normalize(T1+normal*(.06+j)),Tb=normalize(T1+normal*(-.2+j));float a=dot(Ta,Hh),b=dot(Tb,Hh),li=smoothstep(-.25,.45,nl);
 reflectedLight.directDiffuse=mix(reflectedLight.directDiffuse,BRDF_Lambert(diffuseColor.rgb)*sc*max(w,0.)*1.05,hHr*.8);reflectedLight.directSpecular=mix(reflectedLight.directSpecular,sc*RECIPROCAL_PI*li*(pow(max(1.-a*a,0.),90.)*.032+pow(max(1.-b*b,0.),24.)*(diffuseColor.rgb*.75+.002))*(.35+.9*smoothstep(.02,.3,gr)*(1.-.75*smoothstep(.25,.6,gr))),hHr*.9);
 reflectedLight.directDiffuse+=hHr*BRDF_Lambert(diffuseColor.rgb+.01)*sc*pow(max(dot(-V,L),0.),4.)*pow(1.-abs(dot(normal,V)),2.)*3.;}}

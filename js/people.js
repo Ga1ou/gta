@@ -101,7 +101,7 @@ const FACES=(()=>{const M={};for(const[m,l]of[[1,'cheer cheer2 clap win lg dn1 d
   const step=(st,clip,o,dt)=>{const f=st.fc||(st.fc=fresh()),a=st.act?.c,md=o?.mood??st.mood??(st.rag?st.dead?7:4:M[a]??M[clip]??0),e=st.mat.elements;let sm=(f.m-.4)*.4,br=(f.m*7%1-.5)*.3,jw=0,bl=0;
     if(md==1){sm=.95;br=.25;jw=.12+.14*abs(sin(tm*7+f.s))}else if(md==2){sm=-.55;br=-1;jw=.07}else if(md==3){sm=-.5;br=1;jw=.5;bl=-.2}else if(md==4){sm=-.9;br=-.7;jw=.45;bl=.8}else if(md==5){sm=-.25;br=-.65}else if(md==7){bl=.5;jw=.22;br=0;sm=-.1}
     // Speech: syllables with pauses between sentences
-    const say=st.say>tm?1:md==6?sin(tm*.43+f.s*3)>-.1?.8:0:0;if(say){const t=tm+f.s;jw=max(jw,say*(.05+.55*abs(sin(t*8.7))*abs(sin(t*3.3+1))*(sin(t*1.9)>-.75?1:0)));sm+=.25*sin(t*2.3);br+=.35*sin(t*1.3)}
+    const say=st.say>tm?1:md==6?sin(tm*.43+f.s*3)>-.1?.8:0:0,mth=say==1?VOICE.mouth(st):-1;if(mth>=0){jw=max(jw,mth*.72);sm+=.25*sin(tm*2.3+f.s);br+=.3*sin(tm*1.3+f.s)}else if(say){const t=tm+f.s;jw=max(jw,say*(.05+.55*abs(sin(t*8.7))*abs(sin(t*3.3+1))*(sin(t*1.9)>-.75?1:0)));sm+=.25*sin(t*2.3);br+=.35*sin(t*1.3)}
     if(md!=7){if(tm>f.nb){f.bt=tm;f.nb=tm+(random()<.15?.3:1.6+random()*4)}const x=(tm-f.bt)/.17;if(x<1)bl=max(bl,sin(PI*x)**.5)}
     // Eyes: a glance around, or at whoever stands in front of them
     if(tm>f.ng){f.ng=tm+.5+random()*2.4;f.at=random()<.62;f.tg=(random()-.5)*1.1}let gz=md==7?0:f.tg;if(f.at&&md!=7){const r=angd(atan2(e[8],e[10])+(st.look||0),atan2(cam.position.x-e[12],cam.position.z-e[14]));if(abs(r)<.75)gz=clamp(r/.42,-1,1)}

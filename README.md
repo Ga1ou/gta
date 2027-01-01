@@ -134,6 +134,7 @@ On foot, use the stick on the left to walk. Drag on the screen to look around.
 - 81 blocks: downtown, shopping streets, houses, a container harbour, parks and beaches
 - Streets you can look at up close: brick and plaster houses with porches, chimneys, tiled roofs and gardens, shop fronts with awnings, roller shutters, fire escapes and air conditioners, utility poles with wires, and vending machines that light up at night
 - Towers with glass balconies, rounded corners, fins, pillars and plant on the roofs
+- A beach road with pastel hotels, neon that comes on at dusk, cafe terraces under the arcades, and the sun going down over the sea
 - Four beaches with waves that roll in, break and run up the sand: umbrellas, loungers, towels, lifeguard huts, straw bars, volleyball nets, catamarans, a boardwalk, a lighthouse and a big wheel that lights up at night. Most of it can be knocked over
 - Grass made of single blades on lawns, in parks and along the race track. It moves in the wind and bends under feet and wheels
 - More than 1,200 parked cars and about 65 vehicles in traffic: saloons, estates, hatchbacks, people carriers, off-roaders, pickups, taxis, supercars, box trucks, scooters and city buses with passengers on board. They have number plates, interiors and drivers, they indicate before they turn, and every one of them can be yours
@@ -152,6 +153,14 @@ On foot, use the stick on the left to walk. Drag on the screen to look around.
 - Drive a car into the sea and it goes down, while you swim back
 - 2 helicopters (teal dots on the map, like the boats). Land on a rooftop and step out
 
+**Sound**
+
+- Recorded sound everywhere: 270 recordings of engines, tyres, guns, impacts, glass, sirens, waves, birds, crowds and rain
+- Nine different engines, recorded from real cars, trucks, scooters and boats at several speeds and blended as the revs rise
+- Steps that change with the ground, echoes between tall buildings and in the tunnel, and muffled sound behind walls or inside a car
+- Three radio stations with music by independent artists and a host who talks between the songs
+- Passers-by, drivers and officers who say something when you bump into them, block them or frighten them, and a police radio that follows the chase
+
 **Police**
 
 - Five wanted levels. Officers get out of their cars, road blocks appear from three stars, and from four stars a helicopter with a searchlight and a marksman hunts you
@@ -159,7 +168,7 @@ On foot, use the stick on the left to walk. Drag on the screen to look around.
 
 **Story**
 
-- Short films between the jobs, with close-ups, subtitles and spoken lines. The voices come from the speech engine of your browser
+- Short films between the jobs, with close-ups, subtitles and spoken lines. Every character has a voice of their own, and the lips follow it
 - 10 missions, from noodle deliveries to a flight through the skyline, a race final, a delivery by boat and an island-wide chase, followed by randomly generated jobs
 - A garage that repairs and repaints your car
 - Progress and your best lap are saved in your browser (localStorage)
@@ -179,14 +188,14 @@ Violence with guns, knives, a bat and explosions, and blood. Not suitable for yo
 - Wounds are stored on the body itself, so they move with the skin and clothes
 - Windows are recessed into the walls in the pixel shader, with real depth, side faces and sun shadows
 - Hand-written shaders for per-object motion blur, bloom, ambient occlusion, depth of field, colour grading, the road mirror, rain on the windscreen and the 3D rooms behind every window
-- Engine notes are synthesised from the firing order of 4, 8 and 12 cylinder engines. Guns, tyres, crowds, rain and music are made live with Web Audio too, mixed with recorded impacts
-- About 14 MB to start. On a computer, another 17 MB of sharper people, house fronts and street objects loads during play
+- Sound is mixed live with Web Audio: position, distance, Doppler shift, walls and echo for every source. The spoken lines were recorded beforehand with an open speech model, [Kokoro](https://github.com/hexgrad/kokoro)
+- About 14 MB to start. Sounds and voices (10 MB) load while you read the title screen. On a computer, another 17 MB of sharper people, house fronts and street objects loads during play. Songs are streamed
 - Effects and resolution drop automatically when the graphics card cannot keep up
 
 ## Known limitations
 
 - Apart from the ten shops, buildings cannot be entered
-- Voices sound different on every computer and phone, because the browser speaks the lines. Without a Chinese voice on the system there are only subtitles
+- Spoken lines are in Mandarin only
 - On phones, people have simpler faces that do not move, and car mirrors stay blank
 - Measured on one graphics card (RTX 4060 laptop, about 16 ms per frame at 1080p) and in emulated phone screens. Not yet tested on other graphics cards or on real phones
 

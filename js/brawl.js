@@ -3,7 +3,7 @@
 const FIN={0:{c:'round',from:.12,hit:.3,to:.72,sp:1.02,dmg:95,k:8.2,j:17,at:'chest',down:1,fin:1,rch:1.25},1:{c:'stab',from:.04,hit:.2,to:.55,sp:.8,dmg:130,k:2.4,j:13,at:'chest',cut:2,down:1,fin:1},5:{c:'cross',bat:'side',from:.13,hit:.375,to:.62,sp:.62,dmg:120,k:9.4,j:13,at:'head',down:1,fin:1}};
 P.ctr=0;P.gT=0;let parryN=0;
 // Blocked at the last moment: the attacker loses his balance and is open for a finishing blow
-function parry(p){p.stun=1.7;p.atk=null;p.cd=2.2;act(p.st,'dazed',{fade:.08});jolt(p.st,1,-5,(random()-.5)*4,0);const a=atan2(p.x-P.x,p.z-P.z);p.dx+=sin(a)*3;p.dz+=cos(a)*3;P.ctr=1.7;slowT=max(slowT,.42);slowK=.3;camKickV+=.5;rec('punchM',.8,.8);if(AC)nz(.3,.05,2600,3,'bandpass',fxB);if(parryN++<4)big('擋得漂亮','趁現在重擊')}
+function parry(p){p.stun=1.7;p.atk=null;p.cd=2.2;act(p.st,'dazed',{fade:.08});jolt(p.st,1,-5,(random()-.5)*4,0);const a=atan2(p.x-P.x,p.z-P.z);p.dx+=sin(a)*3;p.dz+=cos(a)*3;P.ctr=1.7;slowT=max(slowT,.42);slowK=.3;camKickV+=.5;rec('punchM',.8,.8);if(AC)sfx('bul',{v:.4,r:1.2});if(parryN++<4)big('擋得漂亮','趁現在重擊')}
 // Which move ends the fight against somebody who is stunned or nearly done
 const finisher=q=>{const f=FIN[P.w];return f&&q&&!q.down&&(q.npc&&q.stun>.45&&P.ctr>0||q.npc&&q.hp<24&&random()<.55)?f:null};
 // Somebody on the ground in front of the player
@@ -38,4 +38,4 @@ function rollAway(){if(P.rlT>-.25||P.y>.05||P.dead||P.dn||P.ent)return;const[sx,
 const foes=r=>peds.some(p=>p.npc&&p.on&&p.hot&&!p.down&&!p.sur&&hypot(p.x-P.x,p.z-P.z)<r);
 function brawlStep(dt){P.ctr=max(0,P.ctr-dt);P.dgT-=dt;P.rlT-=dt;if(P.rlT>0){const v=5.6*min(1,P.rlT/.22);P.x+=sin(P.rlA)*v*dt;P.z+=cos(P.rlA)*v*dt;P.cd=max(P.cd,.12);P.h=P.md=P.rlA;P.sp=0}if(P.dgT>0){const v=7.2*min(1,P.dgT/.2);P.x+=sin(P.dgA)*v*dt;P.z+=cos(P.dgA)*v*dt}if(P.st.smp!==undefined&&(P.st.smp+=dt/.56)>=1)P.st.smp=undefined;
   for(const s of rags){const R=s.rag;if(!R||R.sleep||R.t>4)continue;const x=R.x,h=R.h||.016,vx=(x[48]-R.o[48])/h,vz=(x[50]-R.o[50])/h,v=hypot(vx,vz);if(v<2.2||x[49]>1.6)continue;const a=floor(x[48]/12),b=floor(x[50]/12);for(let i=a-1;i<=a+1;i++)for(let j=b-1;j<=b+1;j++)for(const p of propGrid.get(i*4096+j)||[])if(p.on&&PROPS[p.k].mass<3&&hypot(p.x-x[48],p.z-x[50])<PROPS[p.k].r+.34)knock(p,{vx:vx*.7,vz:vz*.7},v)}
-  for(const c of cars)if(c.alarm>0){c.alarm-=dt;const on=c.alarm>0&&floor(c.alarm*4)%2;if(c.au)auLamps(c,0,0);else{if(c.mh)c.mh.material=on?alarmM:headM;if(c.mt)c.mt.material=on?brakeM:tailM}if(on&&!c.al2&&hypot(c.x-P.x,c.z-P.z)<60){lastHorn=0;horn(c)}c.al2=on}}
+  for(const c of cars)if(c.alarm>0){c.alarm-=dt;const on=c.alarm>0&&floor(c.alarm*4)%2;if(c.au)auLamps(c,0,0);else{if(c.mh)c.mh.material=on?alarmM:headM;if(c.mt)c.mt.material=on?brakeM:tailM}if(on&&!c.al2&&hypot(c.x-P.x,c.z-P.z)<60)almS(c);c.al2=on}}

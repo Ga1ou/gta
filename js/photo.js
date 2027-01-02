@@ -4,7 +4,7 @@
 // The files arrive after the start. Phones keep the plain walls and only get our own porches.
 // While BM.off is set nothing that is placed in the city gets built (see deco.js)
 const BM={off:0};
-const PX={K:{},C:new Map,on:0,L:[],far:0,n:0},pxU={t:{value:0}};
+const PX={K:{},G:{},C:new Map,on:0,L:[],far:0,n:0},pxU={t:{value:0}};
 // How far each kind is drawn in detail and at all
 const PXD={win1:[24,84],win2:[24,84],win4:[26,84],dor1:[24,90],dor2:[24,90],dor3:[24,90],crn:[34,150],crc:[34,150],grl:[20,62],awn:[34,90],ac:[17,74],acr:[17,74],sh1:[22,80],sh1g:[22,80],sh2g:[22,80],sh3g:[22,80],shd:[22,80],shdg:[22,80],gut:[22,60],pip:[24,70],fep:[30,110],fer:[30,110],fes:[30,110],fel:[30,110],hose:[13,40],lit:[18,60],gr1:[9,34],pol1:[26,230],pol2:[26,230],pol3:[26,230],car:[24,110],gaz1:[10,46],gaz2:[10,46],gaz3:[10,46],urs1:[10,46],per1:[11,50],per2:[11,50],roo1:[11,56],roo2:[11,56],gar:[26,90],vnet:[20,120],twl:[14,90],cas:[12,48],porcha:[34,190],porchb:[34,190],chim:[40,220],tank:[40,170],balc:[34,190]};
 const pxOwn={vnet:1,twl:1,cas:1,porcha:1,porchb:1,chim:1,tank:1,balc:1};
@@ -36,4 +36,4 @@ async function photoReal(){if(mob||PX.on)return;PX.on=1;const rest=t=>new Promis
   for(const t in J.t){const q=J.t[t],im=r=>createImageBitmap(new Blob([new Uint8Array(D,J.g+r[0],r[1])],{type:'image/webp'}),{premultiplyAlpha:'none',colorSpaceConversion:'none'}),[a,b]=await Promise.all([im(q.c),im(q.n)]),mk=(i,s)=>{const x=new T.Texture(i);x.flipY=false;x.anisotropy=8;if(s)x.colorSpace=T.SRGBColorSpace;x.needsUpdate=true;ren.initTexture(x);return x};M[t]=pxMat(mk(a,1),mk(b),q);await rest(12)}
   // Shop doors that can be used stay open
   for(const e of PX.C.values())for(const k of['sh1','sh1g','sh2g','sh3g','shd','shdg']){const a=e.k[k];if(!a)continue;for(let i=a.n-1;i>=0;i--){const x=a.m[i*16+12],z=a.m[i*16+14];if(SHOP.D.some(d=>hypot(d.x-x,d.z-z)<4.2)){a.m.splice(i*16,16);a.c.splice(i*3,3);a.n--}}}
-  const NW=[];for(const k in J.m){const e=J.m[k],hi=pxGeo(D,e,'hi'),lo=pxGeo(D,e,'lo'),m=M[e.t];pxKind(k,hi,lo,m,J.t[e.t].tint);if(PROPS[k])NW.push(...propPhoto(k,hi,lo,m)||[]);await rest(6)}tune();await tuPrepare([...new Map([...PX.L,...NW].map(m=>[m.material.id+tuKind(m),m])).values()]);PX.on=2;gU.dr.value.x=1;photoStep(1);propStep(1)}catch(e){console.warn('photo models',e);PX.on=0}}
+  const NW=[];for(const k in J.m){const e=J.m[k],hi=pxGeo(D,e,'hi'),lo=pxGeo(D,e,'lo'),m=M[e.t];PX.G[k]={g:hi,m};pxKind(k,hi,lo,m,J.t[e.t].tint);if(PROPS[k])NW.push(...propPhoto(k,hi,lo,m)||[]);await rest(6)}tune();await tuPrepare([...new Map([...PX.L,...NW].map(m=>[m.material.id+tuKind(m),m])).values()]);PX.on=2;gU.dr.value.x=1;photoStep(1);propStep(1)}catch(e){console.warn('photo models',e);PX.on=0}}

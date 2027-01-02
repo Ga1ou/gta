@@ -1,7 +1,7 @@
 // ---------- Light shared by every material ----------
 // Three shadow maps (near, middle, far), how much sky each spot in the streets can see, and haze that glows towards the sun.
 // The engine's own shader blocks are changed before the first material is made, so everything in the world follows the same rules.
-const GLU={svT:{value:null},svK:{value:0},svS:{value:1},bnC:{value:new T.Color(0,0,0)},clK:{value:0},sdW:{value:new T.Vector3(0,1,0)},sunC:{value:new T.Color(0,0,0)},hz:{value:.0010},lmK:{value:0},lmC:{value:new T.Color("#ffc888")},inK:{value:0},inC:{value:new T.Color("#fff")},inL:{value:[...Array(6)].map(()=>new T.Vector3)}};
+const GLU={svT:{value:null},svK:{value:0},svS:{value:1},bnC:{value:new T.Color(0,0,0)},clK:{value:0},sdW:{value:new T.Vector3(0,1,0)},sunC:{value:new T.Color(0,0,0)},hz:{value:.0010},lmK:{value:0},lmC:{value:new T.Color("#ffc888")},inK:{value:0},inC:{value:new T.Color("#fff")},inL:{value:[...Array(6)].map(()=>new T.Vector3)},inG:{value:new T.Vector4(0,0,1,0)},inN:{value:new T.Vector4(1,1,1,1)}};
 {const C=T.ShaderChunk,A=C.lights_fragment_begin,a=A.indexOf('#if ( NUM_DIR_LIGHTS > 0 ) && defined( RE_Direct )'),b=A.indexOf('#if ( NUM_RECT_AREA_LIGHTS > 0 )'),S=i=>`getShadow(directionalShadowMap[${i}],directionalLightShadows[${i}].shadowMapSize,directionalLightShadows[${i}].shadowBias,directionalLightShadows[${i}].shadowRadius,vDirectionalShadowCoord[${i}])`,Q=i=>`(1.-smoothstep(.84,.97,max(abs(vDirectionalShadowCoord[${i}].x*2.-1.),abs(vDirectionalShadowCoord[${i}].y*2.-1.))))`;
  // One sun, several shadow maps: the sharpest one that covers the spot is used, with a soft hand-over
  C.lights_fragment_begin=A.slice(0,a)+`#if ( NUM_DIR_LIGHTS > 0 ) && defined( RE_Direct )
@@ -23,9 +23,13 @@ RE_Direct(directLight,geometryPosition,geometryNormal,geometryViewDir,geometryCl
 `+A.slice(b);
  // Sky visibility: streets between tall buildings get less light from above and a little from the walls
  C.lights_pars_begin+=`
-uniform sampler2D svT;uniform float svK,svS,lmK,inK,clK;float sunVis=1.,cldV=1.;uniform vec3 lmC,inC,bnC,inL[6];
+uniform sampler2D svT;uniform float svK,svS,lmK,inK,clK;float sunVis=1.,cldV=1.;uniform vec3 lmC,inC,bnC,inL[6];uniform vec4 inG,inN;
 // Inside a shop: six lamps under the ceiling
 float roomL(vec3 p,vec3 n){float e=0.;for(int i=0;i<6;i++){vec3 d=inL[i]-p;float r2=dot(d,d),r=sqrt(r2);e+=max(dot(n,d)/r*.82+.18,0.)*smoothstep(-.12,.35,d.y/r)/(r2+1.7);}return e;}
+// What a shop's own light grid says: light that comes back (rgb) and how much of the lamps is seen (a), by direction. The grid takes the place of svT
+vec4 lgT(float t,vec2 q){float y=floor((t+.5)/12.);return texture2D(svT,(vec2(t-12.*y,y)*inN.xz+q)/(vec2(12.,ceil(inN.y*.5))*inN.xz));}
+vec4 lgD(float d,vec3 g){float j=clamp(g.y-.5,0.,inN.y-1.001),k=floor(j);vec2 q=clamp(g.xz,vec2(.5),inN.xz-.5);return mix(lgT(d*inN.y+k,q),lgT(d*inN.y+k+1.,q),j-k);}
+vec4 lgV(vec3 p,vec3 n){vec3 g=(p+n*inG.z*.8-vec3(inG.x-5.5,0.,inG.y-5.))/inG.z,a=n*n;vec4 v=a.x*lgD(n.x>0.?0.:1.,g)+a.y*lgD(n.y>0.?2.:3.,g)+a.z*lgD(n.z>0.?4.:5.,g);return vec4(v.rgb*v.rgb*inN.w,v.a);}
 // The street lamps stand in the same places around every block, so each spot finds its eight nearest by arithmetic
 float lampsAt(vec3 p,vec3 n){vec2 c=p.xz-72.*floor(p.xz/72.+.5),s=vec2(c.x<0.?-1.:1.,c.y<0.?-1.:1.);float e=0.;for(int i=0;i<8;i++){float q=(i&1)==0?13.:-13.,f=(i&2)==0?28.2:43.8;vec2 l=i<4?vec2(f*s.x,q):vec2(q,f*s.y);vec3 d=vec3(l.x-c.x,6.2-p.y,l.y-c.y);vec2 w=abs(p.xz+d.xz);if(max(w.x,w.y)>320.)continue;float r2=dot(d,d);if(r2>420.)continue;float r=sqrt(r2),k=1.-r2*r2/176400.;e+=k*k*max(dot(n,d)/r*.86+.14,0.)*smoothstep(-.02,.5,d.y/r)/(r2+12.);}return e;}
 // Shop windows throw light on the pavement in front of them (inner blocks only, not the square or the parks)
@@ -40,7 +44,7 @@ float bncV(vec3 p,vec3 n){vec2 q=svU(p.xz+n.xz*1.9);float k=clamp((p.y-1.7)/12.3
  C.aomap_fragment+=`
 #if defined( RE_IndirectDiffuse )
 if(svK>0.){vec3 wq=cameraPosition-vViewPosition*mat3(viewMatrix),wm=normal*mat3(viewMatrix);float sv=mix(1.,skyV(wq,wm),svK);reflectedLight.indirectDiffuse*=mix(vec3(.29,.285,.28),vec3(1.),sv);reflectedLight.indirectSpecular*=mix(.3,1.,sv);if(bnC.r>.001)reflectedLight.indirectDiffuse+=bnC*mix(.3,1.,cldV)*bncV(wq,wm)*BRDF_Lambert(material.diffuseColor);}
-if(inK>0.){vec3 wq=cameraPosition-vViewPosition*mat3(viewMatrix),wm=normal*mat3(viewMatrix);reflectedLight.directDiffuse+=inC*inK*roomL(wq,wm)*BRDF_Lambert(material.diffuseColor);}
+if(inK>0.){vec3 wq=cameraPosition-vViewPosition*mat3(viewMatrix),wm=normal*mat3(viewMatrix);float rv=1.;if(inG.w>0.){vec4 q=lgV(wq,wm);rv=q.a;reflectedLight.indirectDiffuse=q.rgb*inC*inK*BRDF_Lambert(material.diffuseColor);reflectedLight.indirectSpecular*=clamp(dot(q.rgb,vec3(3.4))+q.a*.35,.12,1.15);}reflectedLight.directDiffuse+=inC*inK*rv*roomL(wq,wm)*BRDF_Lambert(material.diffuseColor);}
 if(lmK>0.){vec3 wq=cameraPosition-vViewPosition*mat3(viewMatrix),wm=normal*mat3(viewMatrix);if(wq.y<9.)reflectedLight.directDiffuse+=lmC*lmK*lampsAt(wq,wm)*BRDF_Lambert(material.diffuseColor);if(wq.y<7.)reflectedLight.directDiffuse+=shopsAt(wq,wm)*lmK*.016*BRDF_Lambert(material.diffuseColor);}
 #endif
 `;

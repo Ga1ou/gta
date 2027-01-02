@@ -44,6 +44,8 @@ function pose(st,i,clip,ph,dt,o){const B=BODY[i],q=st.q;if(st.c!=clip){if(st.c)f
   // Layers on top are written to a copy so they never feed back into the blend
   const s=st.sq;s.set(q);const pt=o?.pitch||0;st.pitch=lerp(st.pitch,pt,1-exp(-16*dt));if(abs(st.pitch)>.003){rotSub(s,2,st.pitch*.45,0,0);rotSub(s,3,st.pitch*.45,0,0);rotSub(s,5,st.pitch*.1,0,0)}
   st.look=lerp(st.look,clamp(o?.look||0,-1.1,1.1),1-exp(-6*dt));if(abs(st.look)>.01){rotSub(s,4,0,st.look*.4,0);rotSub(s,5,0,st.look*.6,0)}
+  // Men let their arms hang closer to the body than the recorded motion does, as long as the hands are free
+  {const k=U||o?.wp||B.g!='m'?0:clip=='idle'?.09:clip=='walk'||clip=='look'?.04:0;st.rx=lerp(st.rx||0,k,1-exp(-7*dt));if(st.rx>.004){rotSub(s,7,0,0,-st.rx);rotSub(s,11,0,0,st.rx)}}
   if(st.smp!==undefined){// Stamping: knee up, then straight down
     const p=st.smp,u=p<.42?smooth3(p/.42):p<.52?1-(p-.42)/.1:0;rotSub(s,18,-1.3*u,0,0);rotSub(s,19,1.55*u,0,0);rotSub(s,2,.12+.3*(p>.42&&p<.75?1:0)*(1-u),0,0)}
   if(o?.rd)ridePose(B,s,st,o.rd);if(o?.bat)batPose(B,s,st,o.bat,dt);else st.bk=null;if(o?.hand)reach(B,s,st,...o.hand);if(o?.hands){for(const h of o.hands){reach(B,s,st,...h);for(const j of SUB[h[0]?13:9])qmul(CAB.turnQ,0,q,j*4,s,j*4)}}

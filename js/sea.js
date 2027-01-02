@@ -11,8 +11,8 @@ float c=f<.5?exp(-f*f*24.):exp(-(1.-f)*(1.-f)*100.),en=smoothstep(52.,17.,sh)*sm
  // Depth of the water, 0 to 12 metres, over the whole map
  const Q=mob?256:512,X0=-760,Z0=-900,W=2200,dd=new Uint8Array(Q*Q*4);for(let j=0;j<Q;j++)for(let i=0;i<Q;i++){const x=X0+(i+.5)/Q*W,z=Z0+(j+.5)/Q*W,sh=max(abs(x),abs(z))-SHORE;let q=sh<26.7?sh*.1124-.64:2.36+(sh-26.7)*.11;if(x>TX0+4&&x<TX0+(TNX-2)*TCELL&&z>TZ0+4&&z<TZ0+(TNZ-2)*TCELL)q=min(q,-.7-tH(x,z));const v=clamp(q/12,0,1);const o=(j*Q+i)*4;dd[o]=dd[o+1]=dd[o+2]=Math.sqrt(v)*255;dd[o+3]=255}
  const dT=new T.DataTexture(dd,Q,Q);dT.magFilter=dT.minFilter=T.LinearFilter;dT.wrapS=dT.wrapT=T.ClampToEdgeWrapping;dT.needsUpdate=true;
- water.material.dispose();water.material=new T.ShaderMaterial({transparent:true,uniforms:{...skyU,cp:{value:new T.Vector3},wT:{value:wT},dT:{value:dT},nR:SEA.R},vertexShader:`varying vec3 w;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}`,
- fragmentShader:NO+SWG+RLG+`varying vec3 w;uniform vec3 top,hor,hw,sun,sc,cp;uniform float t,n,ov,nR,cK,cO;uniform vec4 cW;uniform sampler2D wT,dT,cA,cB;
+ water.material.dispose();water.material=new T.ShaderMaterial({transparent:true,uniforms:{...skyU,cp:{value:new T.Vector3},wT:{value:wT},dT:{value:dT},nR:SEA.R,kT:HILL.kT,kO:HILL.kO},vertexShader:`varying vec3 w;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}`,
+ fragmentShader:NO+SWG+RLG+`varying vec3 w;uniform vec3 top,hor,hw,sun,sc,cp;uniform float t,n,ov,nR,cK,cO;uniform vec4 cW;uniform sampler2D wT,dT,cA,cB,kT;uniform float kO;
 vec2 skU(vec3 v,vec2 w){vec2 q=v.xz/max(v.y,.02)*1.7-w;v=normalize(vec3(q.x,1.7,q.y));return vec2(atan(v.x,v.z)/6.28318+.5,pow(asin(clamp(v.y,0.,1.))/1.5708,.6));}
 vec3 horC(vec3 v){float q=dot(normalize(v.xz+1e-4),normalize(sun.xz+1e-4))*.5+.5;return mix(hw,hor,q*q*(3.-2.*q));}
 vec3 skyC(vec3 v){vec3 H=horC(v);if(cO>.5){float y=max(v.y,.012),s=max(dot(v,sun),0.);vec3 c=mix(H,top,pow(smoothstep(0.,.62,y),.62))+(1.-ov)*sc*(pow(s,9.)*.2+pow(s,90.)*.35);v.y=y;vec4 k=mix(textureLod(cA,skU(v,cW.xy),0.),textureLod(cB,skU(v,cW.zw),0.),cK);return c*k.a+k.rgb;}
@@ -28,6 +28,8 @@ if(distance(p,cp.xz)<nR)discard;dv=max(dv,0.);
 float calm=.35+.65*smoothstep(.2,3.5,dv);vec2 sl=((a.rg-.5)*.38+(b.gr-.5)*.5+(c.rg-.5)*.62+(e.gr-.5)*.6*exp(-dist*.014))*calm*mix(1.,.62,smoothstep(20.,260.,dist));vec3 N=normalize(vec3(-sl.x-rg.x,1.,-sl.y-rg.y));
 // Facets that would face away are hidden behind the wave in front of them
 float nv=dot(N,V);nv=max(nv,V.y*.45+.02);float F=.02+.98*pow(1.-nv,5.);vec3 r=reflect(-V,N);r.y=abs(r.y)+.01;r=normalize(r);vec3 sk=skyC(r);
+// The mountains stand in the water upside down
+if(kO>.5){vec2 rd=normalize(r.xz+1e-5);float rb=dot(p,rd),rs=-rb+sqrt(max(rb*rb-dot(p,p)+2.25e6,1.));vec2 rq=p+rd*rs;float mh=texture2D(kT,vec2(atan(rq.y,rq.x)/6.28318,.5)).r*400./rs;if(mh>.004){vec3 mc=(hor*.3+top*.25)*vec3(.2,.215,.14)+sc*vec3(.2,.17,.1)*max(sun.y+.1,0.)*(.5-.42*dot(rd,normalize(sun.xz+1e-4)));sk=mix(sk,mix(mc,horC(r),.45),smoothstep(mh*1.15+.02,mh*.7,r.y/length(r.xz+1e-4))*.72);}}
 float day=mix(1.,.05,smoothstep(.1,.9,n));vec3 li=(hor*.42+top*.35+sc*.5*max(sun.y,0.))*mix(1.,.55,ov);float hh=(a.b*.45+b.b*.35+c.b*.2);
 vec3 ex=exp(-dv*vec3(.62,.115,.085));vec3 body=mix(vec3(.004,.042,.075),vec3(.05,.42,.40),ex.y*.72+ex.x*.28)*li*2.1;body+=vec3(.0,.10,.085)*li*smoothstep(.52,.86,hh)*(1.-ex.x);body*=mix(1.,.6,1.-day);
 #ifdef NEAR

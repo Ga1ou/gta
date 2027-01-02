@@ -187,7 +187,7 @@ On foot, use the stick on the left to walk. Drag on the screen to look around.
 - Pigeons that peck on the squares and take off when you, a car or a shot comes too near, leaves and newspapers that tumble in the wind of passing cars, and steam from the drains at night
 - People wait at the lights, press on over the zebra stripes when it is their turn, and drivers stop for them. About 300 are around near you, each with a walk of their own: nine gaits, from a stroll to a hurry. They text, make calls, film, stretch and look around
 - Traffic that obeys the lights, and a street full of things you can knock over: benches, post boxes, parking meters, menu boards, cafe tables with cups on them, garden fences, potted plants, rubbish bins, vending machines, bus shelters with people waiting, and hydrants that burst
-- Volumetric clouds that drift with the wind, turn orange in the evening, are mirrored in the sea and throw moving shadows on the city. Mountains with lit houses on the other side of the bay
+- Volumetric clouds that drift with the wind, turn orange in the evening, are mirrored in the sea and throw moving shadows on the city. Across the bay stand real mountains: grown in a small simulation of uplift, rivers and landslides, with woods, rock faces, cloud shadows, winding roads, villages that light up at night, an observatory and the name of the city in big white letters
 - Rain and lightning, with wet roads that mirror the city lights and grip less
 - A day and night cycle of about 27 minutes, with warm light and cool shade when the sun is low, and 7 jump ramps on the beach
 - A title screen filmed live in the city: six places at six times of day

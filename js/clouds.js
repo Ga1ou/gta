@@ -27,8 +27,8 @@ void main(){float az=(u.x-.5)*6.28318,el=pow(u.y,1.6667)*1.5708;vec3 d=vec3(sin(
 for(int i=0;i<${Q.it};i++){if(t>t1)break;vec3 p=d*t;if(fi==0){if(dn(p,false)>0.){t-=dt*(.8+.2*j);fi=8;}else t+=dt;continue;}float q=dn(p,true);t+=fd;if(q<.003){fi--;continue;}fi=8;{float h=(length(p+vec3(0.,RE,0.))-RE-H0)/(H1-H0),od=0.,ls=.05;vec3 s=p;for(int k=0;k<${Q.ls};k++){s+=sd*ls;od+=dn(s,k<2)*ls;ls*=1.8;}
 // Light that was scattered many times gets deeper into the cloud and has no direction left
 float a=exp(-od*24.),a2=exp(-od*6.)*.5,a3=exp(-od*1.5)*.2;vec3 sun=sc*(a*ph*6.4+a2*(ph*.5+.05)*5.6+a3*.66)*(1.-.5*exp(-q*8.))*2.1,am=mix(hr*.55+sc*max(sd.y,0.)*.08,tp*.6+hr*.5,h)*(.5+.55*h)*(1.-dk*.5);float sg=q*34.,e=exp(-sg*fd);vec3 S=sun*(1.-dk*.8)+am;L+=T1*S*(1.-e);far+=t*T1*(1.-e);fw+=T1*(1.-e);T1*=e;if(T1<.012){T1=0.;break;}}}
-// Distant clouds sink into the haze
-float f=fw>0.?far/fw:0.,hz=1.-exp(-f*f*.0016);L=mix(L,hr*(1.-T1),hz);gl_FragColor=vec4(L,T1);}`});
+// Distant clouds sink into the haze: they fade out, so the sky behind them keeps its own colour on every side
+float f=fw>0.?far/fw:0.,hz=1.-exp(-f*f*.0016);gl_FragColor=vec4(L*(1.-hz),mix(T1,1.,hz));}`});
  const sM=new T.ShaderMaterial({uniforms:U,depthTest:false,vertexShader:V0,fragmentShader:D+`void main(){vec2 g=(u-.5)*1.6+vec2(.365,0.);vec3 d=normalize(vec3(sd.x,max(sd.y,.16),sd.z));float o=0.;for(int i=0;i<14;i++){float h=H0+(H1-H0)*(float(i)+.5)/14.,t=h/d.y;o+=dn(vec3(g.x,0.,g.y)+d*t,false);}o*=(H1-H0)/14./max(d.y,.3);gl_FragColor=vec4(exp(-o*9.),0.,0.,1.);}`});
  const P3=[0,1,2].map(()=>new T.WebGLRenderTarget(Q.w,Q.h,{type:T.HalfFloatType,depthBuffer:false,wrapS:T.RepeatWrapping,minFilter:T.LinearFilter,magFilter:T.LinearFilter})),tm3=[0,0,0];for(const p of P3)p.scissorTest=true;
  const q0=new T.Mesh(new T.PlaneGeometry(2,2),nM),S0=new T.Scene,o0=new T.OrthographicCamera(-1,1,1,-1,0,1);q0.frustumCulled=false;S0.add(q0);const go=(m,rt,l)=>{q0.material=m;const a=ren.autoClear;ren.autoClear=false;ren.setRenderTarget(rt,l);ren.render(S0,o0);ren.autoClear=a};

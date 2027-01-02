@@ -95,7 +95,7 @@ addEventListener('error',e=>{const g=document.getElementById('go');if(!g.disable
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
 // Fetch the artwork first, then run the game files in order. They share one scope, so the order matters
-const VER='20270102zd',mob=matchMedia('(pointer:coarse)').matches,AS={img:{}},QT=['brick','whitebrick','concrete','plaster'];
+const VER='20270102ze',mob=matchMedia('(pointer:coarse)').matches,AS={img:{}},QT=['brick','whitebrick','concrete','plaster'];
 // The version stands on the title and on the pause screen. When the server already has a newer one, a button loads it
 (()=>{const Q=s=>document.querySelectorAll('.ver '+s);for(const e of Q('span'))e.textContent=`版本 ${VER.slice(0,4)}-${VER.slice(4,6)}-${VER.slice(6,8)} ${VER.slice(8)}`;
 fetch('index.html?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const n=/VER='(\w+)'/.exec(t)?.[1];if(n>VER)for(const e of Q('a')){e.href='?v='+n;e.hidden=false}}).catch(()=>{})})();

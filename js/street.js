@@ -34,7 +34,7 @@ const cJet=new T.Color('#cfdde2'),PROPS={},propGrid=new Map,jets=[];let propStep
   plantTrees(bush);
   const MS2={};for(const k in PROPS){const p=PROPS[k];if(!p.L.length)continue;const m=MS2[k]=new T.InstancedMesh(p.g,p.m,min(p.L.length,mob?60:240));const fit=(m,cast=true)=>{if(p.tint)m.setColorAt(0,new T.Color('#fff'));m.instanceMatrix.setUsage(T.DynamicDrawUsage);m.count=0;m.castShadow=cast;m.receiveShadow=true;m.frustumCulled=false;m.layers.set(1);scene.add(m)};fit(m);if(p.g2)fit(MS2[k+'2']=new T.InstancedMesh(p.g2,p.m,min(p.L.length,240)),!/^(cone|can|canr|box|bag|pp1|pp2|pp4|hydrant|meter|ub1)$/.test(k));(p.x||[]).forEach((e,i)=>{const q=new T.InstancedMesh(e.g,e.m,min(p.L.length,120));q.instanceMatrix.setUsage(T.DynamicDrawUsage);q.count=0;q.castShadow=false;q.receiveShadow=e.cast!==0;q.frustumCulled=false;q.layers.set(1);scene.add(q);e.I=MS2[k+'_'+i]=q})}
   propFine=(k,g)=>{if(!PROPS[k]||!MS2[k])return;PROPS[k].g=g;MS2[k].geometry=g};
-  propPhoto=(k,hi,lo,m)=>{const P1=PROPS[k];if(!P1)return;P1.g=hi;P1.g2=lo;P1.m=m;for(const[q,g]of[[k,hi],[k+'2',lo]])if(MS2[q]){MS2[q].geometry=g;MS2[q].material=m}return[MS2[k],MS2[k+'2']].filter(Boolean)};
+  propPhoto=(k,hi,lo,m)=>{const P1=PROPS[k];return P1?{set(){P1.g=hi;P1.g2=lo;P1.m=m},L:[[MS2[k],hi,m],[MS2[k+'2'],lo,m]].filter(q=>q[0])}:null};
   const shI=MS2.sh_=new T.InstancedMesh(scSG,scSM,mob?24:90);shI.instanceMatrix.setUsage(T.DynamicDrawUsage);shI.count=0;shI.frustumCulled=false;shI.renderOrder=1;scene.add(shI);
   let lx=1e9,lz=0,n2=0;const dv=new T.Vector3;
   // Which props are near enough to be drawn

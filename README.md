@@ -4,47 +4,59 @@ A 3D open-world game that runs in the browser. You are the new courier in Salt B
 
 **[Play it now](https://ga1ou.github.io/gta/)** on a phone or a computer. Nothing to install.
 
-![Speedboat at sunset](screenshots/boat.jpg)
+![Neon hotels and a wet road at night](screenshots/night.jpg)
 
-| Behind the wheel in the rain | A scene between two jobs |
+| Title screen | The opening scene |
 |---|---|
-| ![Behind the wheel in the rain](screenshots/cockpit.jpg) | ![A scene between two jobs](screenshots/scene.jpg) |
+| ![Title screen](screenshots/title.jpg) | ![The opening scene](screenshots/scene.jpg) |
 
-| People in the street | Everyday traffic |
+| First steps on the job | Everyday traffic |
 |---|---|
-| ![People in the street](screenshots/people.jpg) | ![Everyday traffic](screenshots/traffic.jpg) |
+| ![First steps on the job](screenshots/street.jpg) | ![Everyday traffic](screenshots/traffic.jpg) |
 
-| First person | Hand grenade |
+| People in the street | Buskers on the square |
 |---|---|
-| ![First person](screenshots/first-person.jpg) | ![Hand grenade](screenshots/grenade.jpg) |
+| ![People in the street](screenshots/people.jpg) | ![Buskers on the square](screenshots/square.jpg) |
+
+| The beach | Speedboat at sunset |
+|---|---|
+| ![The beach](screenshots/beach.jpg) | ![Speedboat at sunset](screenshots/boat.jpg) |
+
+| The promenade at night | Hotels at dusk |
+|---|---|
+| ![The promenade at night](screenshots/promenade.jpg) | ![Hotels at dusk](screenshots/hotels.jpg) |
+
+| The city at night | From the helicopter |
+|---|---|
+| ![The city at night](screenshots/city-night.jpg) | ![From the helicopter](screenshots/helicopter.jpg) |
+
+| Behind the wheel in the rain | A rainy night |
+|---|---|
+| ![Behind the wheel in the rain](screenshots/cockpit.jpg) | ![A rainy night](screenshots/rain.jpg) |
+
+| Dockside fight | Hand grenade |
+|---|---|
+| ![Dockside fight](screenshots/fight.jpg) | ![Hand grenade](screenshots/grenade.jpg) |
+
+| First person | Stopped by the police |
+|---|---|
+| ![First person](screenshots/first-person.jpg) | ![Stopped by the police](screenshots/police.jpg) |
+
+| Inside the noodle shop | The hardware shop, with more behind the counter |
+|---|---|
+| ![Inside the noodle shop](screenshots/noodles.jpg) | ![The hardware shop, with more behind the counter](screenshots/hardware.jpg) |
+
+| The clothes shop | Robbing a store |
+|---|---|
+| ![The clothes shop](screenshots/clothes.jpg) | ![Robbing a store](screenshots/robbery.jpg) |
 
 | Race start | Racing through a corner |
 |---|---|
 | ![Race start](screenshots/race-start.jpg) | ![Racing through a corner](screenshots/race-corner.jpg) |
 
-| Buskers on the square | Beach party |
+| In the tunnel at 188 km/h | Crash damage |
 |---|---|
-| ![Buskers on the square](screenshots/square.jpg) | ![Beach party](screenshots/beach.jpg) |
-
-| Five stars | Rain at night |
-|---|---|
-| ![Police helicopter at five stars](screenshots/police.jpg) | ![Rain at night](screenshots/rain.jpg) |
-
-| Crash damage | Dockside fight |
-|---|---|
-| ![Crash damage](screenshots/race-damage.jpg) | ![Dockside fight](screenshots/fight.jpg) |
-
-| Inside the noodle shop | Robbing a store |
-|---|---|
-| ![Inside the noodle shop](screenshots/noodles.jpg) | ![Robbing a store](screenshots/robbery.jpg) |
-
-| City street | Helicopter |
-|---|---|
-| ![City street](screenshots/street.jpg) | ![Helicopter](screenshots/helicopter.jpg) |
-
-| Bridge at 201 km/h | Title screen |
-|---|---|
-| ![Bridge at 201 km/h](screenshots/race-bridge.jpg) | ![Title screen](screenshots/title.jpg) |
+| ![In the tunnel at 188 km/h](screenshots/race-tunnel.jpg) | ![Crash damage](screenshots/race-damage.jpg) |
 
 ## How to play
 
@@ -144,7 +156,7 @@ On foot, use the stick on the left to walk. Drag on the screen to look around.
 - More than 1,200 parked cars and about 80 vehicles in traffic: saloons, estates, hatchbacks, people carriers, off-roaders, pickups, taxis, supercars, box trucks, scooters and city buses with passengers on board. They have number plates, interiors and drivers, they indicate before they turn, and every one of them can be yours
 - 16 kinds of passers-by, each person with their own clothes, hair colour and height. They blink, look at you, talk, smile, and look angry or frightened when they have reason to. Skin lets light through, hair shines along its strands, and cloth shows its threads close up
 - People chat in groups, sit on benches and at cafe tables, listen to buskers, dance at the beach, work out, fish from the pier and put up umbrellas when it rains. Run into them and they tell you what they think, out loud
-- Ten shops you can walk into, marked on the map: noodles that heal you, ammunition and a bulletproof vest, five outfits to try on in front of a mirror, coffee and scratch cards. What you see through the glass is the real shop
+- Ten shops you can walk into, marked on the map: noodles that heal you, ammunition and a bulletproof vest, five outfits to try on in front of a mirror, coffee and scratch cards. They are furnished with photo-scanned tables, stools, lamps and tools, and lit like real rooms, with soft shadows and light that comes back from the walls. What you see through the glass is the real shop
 - Point a gun at the person behind the counter and they empty the till. Then the alarm goes off, and the longer you stay, the more police wait outside
 - Scooters lean into bends, and their riders put a foot on the ground when they stop
 - People wait at the lights, press on over the zebra stripes when it is their turn, and drivers stop for them. About 300 are around near you, each with a walk of their own: nine gaits, from a stroll to a hurry. They text, make calls, film, stretch and look around
@@ -193,10 +205,11 @@ Violence with guns, knives, a bat and explosions, and blood. Not suitable for yo
 - People blend about 105 motion clips on the CPU and are skinned on the GPU, with one draw call per model and detail level. Eyelids, jaw, mouth, brows and eyes move in the vertex shader. Falls are simulated with Verlet integration
 - Parked cars, street furniture, trees and crowds are drawn in batches with a level of detail chosen every frame
 - Wounds are stored on the body itself, so they move with the skin and clothes
+- The light in every shop is worked out once on a grid of 17 cm cells, next to the running game in a web worker: how much of the lamps each cell sees, and what walls, floor and shelves send back, for six directions
 - Windows are recessed into the walls in the pixel shader, with real depth, side faces and sun shadows
 - Hand-written shaders for per-object motion blur, bloom, ambient occlusion, depth of field, colour grading, the road mirror, rain on the windscreen and the 3D rooms behind every window
 - Sound is mixed live with Web Audio: position, distance, Doppler shift, walls and echo for every source. The spoken lines were recorded beforehand with an open speech model, [Kokoro](https://github.com/hexgrad/kokoro)
-- About 14 MB to start. Sounds and voices (10 MB) load while you read the title screen. On a computer, another 17 MB of sharper people, house fronts and street objects loads during play. Songs are streamed
+- About 14 MB to start. Sounds and voices (10 MB) load while you read the title screen. On a computer, another 20 MB of sharper people, house fronts, street objects and shop furniture loads during play. Songs are streamed
 - Effects and resolution drop automatically when the graphics card cannot keep up
 
 ## Known limitations

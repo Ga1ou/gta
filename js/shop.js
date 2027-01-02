@@ -189,7 +189,7 @@ const shC={value:new T.Vector4(0,0,0,0)},jnC={value:new T.Vector4(0,0,0,0)};
   if(SHOP.safe=k==2){P.w=0;P.rel=0}SHOP.rob=0;SHOP.rt2=0;SHOP.alarm=0;SHOP.took=0;SHOP.hi=.6;SHOP.t=0;SHOP.am=P.clip.reduce((a,b)=>a+b,0);msgT=0}
  SHOP.leave=()=>{if(SHOP.on&&!SHOP.fd&&!P.dead)fade(()=>exitShop())};
  function exitShop(dead){if(!SHOP.on)return;const D=SHOP.door;menuOff();for(const p of SHOP.pp)if(p.on)npcOff(p);inside(SHOP.k,0);gridOn(-1);SHOP.on=0;envH=99;cam.far=2600;cam.updateProjectionMatrix();$('map').style.visibility='';sun.shadow.autoUpdate=true;for(const l of SUNS)l.c0=null;for(let i=kits.length-1;i>=0;i--)if(kits[i].x<-1500)kits.splice(i,1);
-  if(!dead){Object.assign(P,{x:D.x+D.nx*.7,z:D.z+D.nz*.7,y:0,gy:.15,vy:0,sp:0,h:D.h,md:D.h,atk:null});yaw=D.h;pit=.1;lookT=0;first=true;const k=SHOP.took;if(SHOP.rob){SHOP.shut[SHOP.k]=tm+240;const w=SHOP.alarm?tm-SHOP.al0:0;crime((k>1?6.4:3.4)+min(3,w/7));lose=-14;
+  if(!dead){Object.assign(P,{x:D.x+D.nx*.7,z:D.z+D.nz*.7,y:0,gy:.15,vy:0,sp:0,h:D.h,md:D.h,atk:null});yaw=D.h;pit=.1;lookT=0;first=true;const k=SHOP.took;if(SHOP.rob){SHOP.shut[SHOP.k]=tm+240;const w=SHOP.alarm?tm-SHOP.al0:0;crime((k>1?6.4:3.4)+min(3,w/7),2);lose=-14;
    // Stay too long and they are already waiting outside
    for(let i=0;i<min(2,floor(w/6));i++){const c=new Car('cop');if(place(c,P.x,P.z,15,46)){c.mode='cop';c.vx=sin(c.h)*6;c.vz=cos(c.h)*6}else c.gone=1}say('港警','各單位注意，'+K4[SHOP.k].nm+'被搶，嫌犯在附近。')}}pvOK=0}
 

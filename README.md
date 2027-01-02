@@ -8,6 +8,14 @@ A 3D open-world game that runs in the browser. You are the new courier in Salt B
 
 All pictures on this page were taken in the game.
 
+| The pier at sunset | A street fight draws a crowd |
+|---|---|
+| ![The pier at sunset](screenshots/pier.jpg) | ![A street fight draws a crowd](screenshots/brawl.jpg) |
+
+| At anchor in the bay | The beach bar in the evening |
+|---|---|
+| ![At anchor in the bay](screenshots/yacht.jpg) | ![The beach bar in the evening](screenshots/beach-bar.jpg) |
+
 | Shop windows in the evening | The same kind of street at night |
 |---|---|
 | ![Shop windows in the evening](screenshots/windows.jpg) | ![Shops at night](screenshots/shops-night.jpg) |
@@ -113,7 +121,7 @@ To run your own copy, download the repository and serve the folder with any web 
 | `N` | Change radio station |
 | `H` | Horn |
 | `R` | Put the car back on the road |
-| `M` or `P` | Map, pause, leave a race, switch blood and voices on or off, fix the picture quality |
+| `M` or `P` | Map, pause, leave a race, switch blood and voices on or off, choose how many police there are, fix the picture quality |
 | `Space`, `Enter` or a click during a scene | Skip it |
 
 In a helicopter, `Space` climbs, `Shift` descends and `W A S D` flies. In a boat, `W` and `S` are the throttle and `A` and `D` steer.
@@ -159,7 +167,8 @@ On foot, use the stick on the left to walk. Drag on the screen to look around.
 - Guns are held properly with both hands, by you and by everybody else. Slides, bolts and pumps move, and magazines come out when you reload
 - First person on foot: aim along the sights, feel the kick, look down at your own feet. The sniper rifle has a scope you zoom with the mouse wheel
 - Finishing blows on somebody who is dazed, and stamping on somebody who is down
-- People react to where they are hit, fall with physical ragdolls, get back up if they can, limp, crawl or put their hands up
+- People react to where they are hit: they stumble, double over, press a hand on the wound, sway after a blow to the head, crash into the wall behind them, leave a trail of blood. They fall as physical ragdolls or sink to their knees, reach for the ground to break the fall, and sit up or push themselves up again if they can. Others limp, crawl or put their hands up
+- Not everybody runs away. Some passers-by hit back, and a fist fight draws people who watch from a safe distance or hold up a phone
 - Enemies bring knives, bats and guns. What they drop, you can pick up
 - Bodies dent cars and break windows, and parked cars sound their alarm
 - Blood on clothes, walls and the ground. It can be switched off
@@ -175,11 +184,11 @@ On foot, use the stick on the left to walk. Drag on the screen to look around.
 - Sunlight that bounces: bright walls and bright ground light up the shaded side of the street
 - Towers with glass balconies, rounded corners, fins, pillars and plant on the roofs
 - A beach road with pastel hotels, neon that comes on at dusk, cafe terraces under the arcades, and the sun going down over the sea
-- Four beaches with waves that roll in, break and run up the sand: umbrellas, loungers, towels, lifeguard huts, straw bars, volleyball nets, catamarans, a boardwalk, a lighthouse and a big wheel that lights up at night. Most of it can be knocked over. On a computer the busy stretches are full of people: lying and sitting on towels, talking in groups, strolling, swimming, playing volleyball
+- Four beaches with waves that roll in, break and run up the sand: umbrellas, loungers, towels, lifeguard huts, straw bars, volleyball nets, catamarans, a boardwalk, a lighthouse and a big wheel that lights up at night. Most of it can be knocked over. On a computer the busy stretches are full of people in swimwear: lying and sitting on towels, talking in groups, strolling, swimming, playing volleyball
 - Feather palms and tall fan palms with a skirt of dead leaves. Their leaves were modelled blade by blade
 - Grass made of single blades on lawns, in parks and along the race track. It moves in the wind and bends under feet and wheels
 - More than 1,200 parked cars and about 80 vehicles in traffic: saloons, estates, hatchbacks, people carriers, off-roaders, pickups, taxis, supercars, box trucks, scooters and city buses with passengers on board. They have number plates, interiors and drivers, they indicate before they turn, and every one of them can be yours
-- 16 kinds of passers-by, each person with their own clothes, hair colour and height. They blink, look at you, talk, smile, and look angry or frightened when they have reason to. Skin lets light through, hair shines along its strands, and cloth shows its threads close up
+- 18 kinds of people in the streets and on the beach, each person with their own clothes, hair colour and height. They blink, look at you, talk, smile, and look angry or frightened when they have reason to. Skin lets light through, hair shines along its strands, and cloth shows its threads close up
 - People chat in groups, sit on benches and at cafe tables, listen to buskers, dance at the beach, work out, fish from the pier and put up umbrellas when it rains. Run into them and they tell you what they think, out loud
 - Ten shops you can walk into, marked on the map: noodles that heal you, ammunition and a bulletproof vest, five outfits to try on in front of a mirror, coffee and scratch cards. They are furnished with photo-scanned tables, stools, lamps and tools, and lit like real rooms, with soft shadows and light that comes back from the walls. What you see through the glass is the real shop
 - Point a gun at the person behind the counter and they empty the till. Then the alarm goes off, and the longer you stay, the more police wait outside
@@ -209,8 +218,10 @@ On foot, use the stick on the left to walk. Drag on the screen to look around.
 
 **Police**
 
-- Five wanted levels. Officers get out of their cars, road blocks appear from three stars, and from four stars a helicopter with a searchlight and a marksman hunts you
-- Get out of sight long enough and they give up
+- Nobody comes unless somebody saw it. An officer nearby reacts at once. A passer-by needs a few seconds on the phone, and if you stop the call, nobody comes
+- Five wanted levels. Officers get out of their cars, later there are road blocks, and at the top a helicopter with a searchlight and a marksman hunts you
+- Get out of sight and they search the place where they last saw you, then they give up
+- Choose how many there are in the pause menu: 警察：關 (none), 少 (few, the default) or 正常 (normal)
 
 **Story**
 
@@ -226,7 +237,7 @@ Violence with guns, knives, a bat and explosions, and blood. Not suitable for yo
 ## Tech
 
 - [three.js](https://threejs.org/) r160, MIT licensed. No build step: `index.html`, the `js` folder and the `assets` folder are the whole game
-- The city plan, the circuit, the helicopters, the speedboats and all effects are generated in code. House fronts and many street objects are put together from photo-scanned parts out of the free Poly Haven library. The scooters, buses, trucks, jet skis, street lamps, traffic lights, the street furniture, the big wheel, the lighthouse and everything on the beach are our own models: smooth surfaces written as Python functions, cut into panels, shaded in Blender
+- The city plan, the circuit, the helicopters, the speedboats and all effects are generated in code. House fronts and many street objects are put together from photo-scanned parts out of the free Poly Haven library. The scooters, buses, trucks, jet skis, street lamps, traffic lights, the street furniture, the big wheel, the lighthouse, the yachts, the sailing boats and everything on the beach are our own models: smooth surfaces written as Python functions, cut into panels, shaded in Blender
 - Two-axle tyre model with a friction circle, weight transfer, traction control and aerodynamic grip
 - The racing line is computed from the shape of the track, together with how fast every metre can be taken
 - People blend about 105 motion clips on the CPU and are skinned on the GPU, with one draw call per model and detail level. Eyelids, jaw, mouth, brows and eyes move in the vertex shader. Falls are simulated with Verlet integration

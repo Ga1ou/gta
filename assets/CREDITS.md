@@ -2,10 +2,10 @@
 
 | Files | Source | Author | Licence |
 |---|---|---|---|
-| `people.bin`, `people_hi.bin`, `people.json`, and the images whose names start with `courier`, `cop`, `gangA`, `gangB` or `p0` to `p15`; `masks.webp` | [Microsoft Rocketbox Avatar Library](https://github.com/microsoft/Microsoft-Rocketbox) | Microsoft | MIT, see `LICENSE-Rocketbox.txt` |
+| `people.bin`, `people_hi.bin`, `people.json`, and the images whose names start with `courier`, `cop`, `gangA`, `gangB` or `p0` to `p17`; `masks.webp` | [Microsoft Rocketbox Avatar Library](https://github.com/microsoft/Microsoft-Rocketbox) | Microsoft | MIT, see `LICENSE-Rocketbox.txt` |
 | Fighting, hit, get-up, reload and gun movements inside `people.bin` | [Mesh2Motion](https://github.com/Mesh2Motion/mesh2motion-app) | Mesh2Motion | CC0 |
 | Talking, listening, laughing, sitting, waving and umbrella movements inside `moves.bin`, `moves.json` | [Microsoft Rocketbox Avatar Library](https://github.com/microsoft/Microsoft-Rocketbox) | Microsoft | MIT, see `LICENSE-Rocketbox.txt` |
-| Swimming, climbing, jumping, rolling, dancing, guitar, fishing and work-out movements inside `moves.bin`, `moves.json` | [Mesh2Motion](https://github.com/Mesh2Motion/mesh2motion-app) | Mesh2Motion | CC0 |
+| Swimming, climbing, jumping, rolling, dancing, guitar, fishing, work-out, kneeling and dying movements inside `moves.bin`, `moves.json` | [Mesh2Motion](https://github.com/Mesh2Motion/mesh2motion-app) | Mesh2Motion | CC0 |
 | `car.bin`, `car.json` | [Car Concept](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept), (c) 2024 Darmstadt Graphics Group GmbH | Eric Chadwick | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `car2.bin`, `car2.json` | [Fictional supercar - V12 Goblin](https://sketchfab.com/3d-models/fictional-supercar-v12-goblin-0a20e49ad5774d778567cb5c3f345786) | ollitei | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `autos.bin`, `autos.json`, `autos_r.webp`, `autos_g.webp`, `autos_b.webp`, `lens.webp` | [Generic passenger car pack](https://sketchfab.com/3d-models/generic-passenger-car-pack-20f9af9b8a404d5cb022ac6fe87f21f5) | Comrade1280 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |

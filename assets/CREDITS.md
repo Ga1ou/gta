@@ -69,7 +69,7 @@ Cut to length and levelled; nothing else was changed.
 
 ### Voices
 
-All lines are spoken by [Kokoro-82M v1.1-zh](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh) (Apache 2.0) before the game was built. The text is prepared by [misaki](https://github.com/hexgrad/misaki) (Apache 2.0), and pace, pauses, melody and loudness were set line by line for each character and mood. No real person was recorded or imitated.
+All lines are spoken by [Kokoro-82M v1.1-zh](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh) (Apache 2.0), run with [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) (Apache 2.0) before the game was built. No real person was recorded or imitated.
 
 ### Recordings
 
@@ -79,75 +79,72 @@ The short melodies and the street guitar were made for this game.
 
 | Used for | Recording | Author | Licence |
 | --- | --- | --- | --- |
-| bus horn | [Bus horn long.wav](https://freesound.org/s/403981/) | arundasstp | CC BY 3.0 |
 | women screaming | [Female screams / High pitch scream sounds(2)](https://opengameart.org/content/female-screams) | congusbongus (from recordings by thanvannispen, tcrocker68, pushkin and Archeos); pauliuw | CC BY 3.0 |
 | stone | [Bathroom\_Tiles-Handled-04.wav](https://freesound.org/s/145124/) | D W | CC BY 3.0 |
 | stone | [Bathroom\_Tiles-Handled-03.wav](https://freesound.org/s/145125/) | D W | CC BY 3.0 |
 | crash | [Crash02.wav](https://freesound.org/s/20791/) | FreqMan | CC BY 3.0 |
 | crash, heavy crash | [Barrelland2.wav](https://freesound.org/s/52063/) | jobro | CC BY 3.0 |
 | punches | [hand punch.aif](https://freesound.org/s/120569/) | mredig | CC BY 3.0 |
-| steps on sand | [Footsteps\_In\_Sand 01.wav](https://freesound.org/s/321841/) | n\_audioman | CC BY 3.0 |
-| steps on sand | [Footsteps\_In\_Dirt 02.wav](https://freesound.org/s/321848/) | n\_audioman | CC BY 3.0 |
 | waves | [On the beach, Antalya, Turkey - 1225 XY Waves at evening on empty beach](https://archive.org/details/aporee_70563_82275) | Piotrek Zyla | Public Domain Mark 1.0 |
-| racing engine | [F1.BR.08.StartPractice.Barrichello.wav](https://freesound.org/s/101338/) | rfhache | CC BY 3.0 |
 | tyres | [A car approaching, braking on gravel, Ford Mustang](https://freesound.org/s/253286/) | YleArkisto | CC BY 3.0 |
 | gear change | [řazení.wav](https://freesound.org/s/377295/) | 13GPanska\_Sekera\_Krystof | CC0 1.0 |
 | horns | [05 Horn.wav](https://freesound.org/s/461679/) | 15HPanska\_Ruttner\_Jan | CC0 1.0 |
 | crash, glass, light crash | [Glass Shattering and Falling](https://freesound.org/s/336425/) | 221Beimesche | CC0 1.0 |
 | dogs | [Animal Dog Bark 01.wav](https://freesound.org/s/625498/) | abhisheky948 | CC0 1.0 |
 | dogs | [Animal Dog Bark 08.wav](https://freesound.org/s/625497/) | abhisheky948 | CC0 1.0 |
+| crash, heavy crash, metal | [Clang metallic 2.wav](https://freesound.org/s/164561/) | Adam\_N | CC0 1.0 |
+| crash, heavy crash, metal | [Clang metallic 1.wav](https://freesound.org/s/164562/) | Adam\_N | CC0 1.0 |
 | falling bodies | [Body fall\_04.wav](https://freesound.org/s/346692/) | Adam\_N | CC0 1.0 |
 | falling bodies | [Body fall\_03.wav](https://freesound.org/s/346693/) | Adam\_N | CC0 1.0 |
 | falling bodies | [Body fall\_02.wav](https://freesound.org/s/346694/) | Adam\_N | CC0 1.0 |
 | falling bodies | [Body fall\_01.wav](https://freesound.org/s/346695/) | Adam\_N | CC0 1.0 |
-| crash, heavy crash, metal | [Clang metallic 2.wav](https://freesound.org/s/164561/) | Adam\_N | CC0 1.0 |
-| crash, heavy crash, metal | [Clang metallic 1.wav](https://freesound.org/s/164562/) | Adam\_N | CC0 1.0 |
 | quiet streets | [Quiet Neighborhood Ambience (light wind, no people)](https://freesound.org/s/481964/) | ahriik | CC0 1.0 |
+| scooter engine | [bike, ignition, start, idle, working, rev, bmw f800gs](https://freesound.org/s/641223/) | AlexanderChe | CC0 1.0 |
 | scraping metal | [Metal scrapes on sand paper](https://freesound.org/s/391752/) | Alexbuk | CC0 1.0 |
 | bolt | [.22 Bolt Action Long Rifle Rechambering](https://freesound.org/s/706404/) | AlexCoover | CC0 1.0 |
 | street music | [accordion street performance](https://freesound.org/s/347219/) | andrebola | CC0 1.0 |
 | harbour | [Steel chain hard clicking](https://freesound.org/s/167916/) | ani\_music | CC0 1.0 |
 | shotgun | [Mossberg 500A - 1 shot and pump](https://freesound.org/s/159710/) | AnthonyChan0 | CC0 1.0 |
-| metal | [hit - metallic 01.wav](https://freesound.org/s/406562/) | Anthousai | CC0 1.0 |
 | pistol | [Glock 19X](https://freesound.org/s/828786/) | areniporgen | CC0 1.0 |
-| tyres | [Chrysler LHS tire squeal 03](https://freesound.org/s/71738/) | audible-edge | CC0 1.0 |
+| tyres | [Chrysler LHS tire squeal 01 (04-25-2009).wav](https://freesound.org/s/71736/) | audible-edge | CC0 1.0 |
+| tyres | [Chrysler LHS tire squeal 02 (04-25-2009).wav](https://freesound.org/s/71737/) | audible-edge | CC0 1.0 |
 | tyres | [Chrysler LHS tire squeal 04](https://freesound.org/s/71739/) | audible-edge | CC0 1.0 |
 | rain | [Heavy Rain and gutter.WAV](https://freesound.org/s/640651/) | barkenov | CC0 1.0 |
+| hits, punches | [Micro Pack: Melon](https://gumroad.com/ben_burnes) | Ben Burnes (Abstraction) | CC0 1.0 |
+| hits | [Micro Pack: Kitchen Knives](https://gumroad.com/ben_burnes) | Ben Burnes (Abstraction) | CC0 1.0 |
+| handbrake | [Smol Mechanisms](https://gumroad.com/ben_burnes) | Ben Burnes (Abstraction) | CC0 1.0 |
+| submachine gun | [The Free Firearm Sound Library, Carl Gustav M45](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) | Ben Jaszczak and others | CC0 1.0 |
+| submachine gun | [The Free Firearm Sound Library, PPSh](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) | Ben Jaszczak and others | CC0 1.0 |
 | pistol, sniper rifle | [The Free Firearm Sound Library, Walther PPQ](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) | Ben Jaszczak and others | CC0 1.0 |
 | wood | [Wood Crash.mp3](https://freesound.org/s/343164/) | benjaminpotter | CC0 1.0 |
 | shop bell | [DoorBell.wav](https://freesound.org/s/348322/) | BlackNeon1234 | CC0 1.0 |
-| wind | [Wind in Trees](https://freesound.org/s/520183/) | bone666138 | CC0 1.0 |
 | crickets | [Crickets chirping in the Night at the Forest 001](https://freesound.org/s/751465/) | Borgory | CC0 1.0 |
 | shells | [Shotgun Shell Load](https://freesound.org/s/500293/) | Bratish | CC0 1.0 |
 | helicopter | [Helicopter blades.wav](https://freesound.org/s/528542/) | C-V | CC0 1.0 |
-| steps | [Footsteps on concrete](https://freesound.org/s/431902/) | callumgrgbrrgbrvb | CC0 1.0 |
 | signals | [Cash Register Fake.wav](https://freesound.org/s/184438/) | CapsLok | CC0 1.0 |
 | crash, glass | [Glass Smash.wav](https://freesound.org/s/244238/) | chewiesmissus | CC0 1.0 |
 | women hurt | [Female RPG Voice Starter Pack](https://opengameart.org/content/female-rpg-voice-starter-pack) | cicifyre | CC0 1.0 |
 | heavy crash | [Explosion and Rubble/Debris](https://freesound.org/s/132929/) | CkSned | CC0 1.0 |
 | shotgun | [Shotgun 02.wav](https://freesound.org/s/544676/) | Clueless79 | CC0 1.0 |
 | gear change | [S07-08 Car gear shift lever.wav](https://freesound.org/s/675264/) | craigsmith | CC0 1.0 |
-| steps | [Footsteps On Sidewalk.wav](https://freesound.org/s/272380/) | danhelbling | CC0 1.0 |
 | bolt | [22 Bolt.wav](https://freesound.org/s/204204/) | Danwardvs | CC0 1.0 |
 | shotgun pump | [SXP\_SHOTGUN\_RACK\_01](https://freesound.org/s/449614/) | dasBUTCHER84 | CC0 1.0 |
 | glass | [Breaking a glass bottle](https://freesound.org/s/212698/) | dasebr | CC0 1.0 |
+| bus horn, horns | [Car\_horn\_long.wav](https://freesound.org/s/164627/) | deleted\_user\_2104797 | CC0 1.0 |
 | falling bodies | [Body fall\_02.wav](https://freesound.org/s/346694/) | deleted\_user\_2104797 | CC0 1.0 |
-| horns | [Car\_horn\_long.wav](https://freesound.org/s/164627/) | deleted\_user\_2104797 | CC0 1.0 |
 | race crowd | [Crowd cheer 2.wav](https://freesound.org/s/346689/) | deleted\_user\_2104797 | CC0 1.0 |
 | alarm bell | [School bell.wav](https://freesound.org/s/378394/) | deleted\_user\_7020630 | CC0 1.0 |
 | shotgun pump | [Shotgun Pump.wav](https://freesound.org/s/673320/) | Dentrabert | CC0 1.0 |
 | explosion | [explosion\_big\_02.ogg](https://freesound.org/s/587193/) | derplayer | CC0 1.0 |
 | explosion | [explosion\_big\_01.ogg](https://freesound.org/s/587194/) | derplayer | CC0 1.0 |
 | horns | [Car Horn Honk.wav](https://freesound.org/s/349922/) | DeVern | CC0 1.0 |
-| handbrake | [Car parking brake tighten and loosen .wav](https://freesound.org/s/439251/) | devy32 | CC0 1.0 |
 | passing bullets | [Arrows Fly By.mp3](https://freesound.org/s/394004/) | DigPro120 | CC0 1.0 |
 | steps on tiles | [Indoor Footsteps.wav](https://freesound.org/s/366111/) | dkiller2204 | CC0 1.0 |
 | passing cars | [Car by Med Smart Car DonFX.wav](https://freesound.org/s/233465/) | Donmann | CC0 1.0 |
 | scooter engine | [Vespa Scooter PX 200 GS old exhaust wav](https://freesound.org/s/158891/) | druki | CC0 1.0 |
-| steps on grass | [grass footsteps.mp3](https://freesound.org/s/362250/) | DSOADigital | CC0 1.0 |
 | rifle | [AK-47](https://freesound.org/s/156073/) | duesto | CC0 1.0 |
 | building site | [Hammering.wav](https://freesound.org/s/207782/) | Dvideoguy | CC0 1.0 |
-| V8 engine, six-cylinder engine | [Import car revs on Chassis Dyno with Turbo.wav](https://freesound.org/s/496171/) | editboy23 | CC0 1.0 |
+| six-cylinder engine | [Import car revs on Chassis Dyno with Turbo.wav](https://freesound.org/s/496171/) | editboy23 | CC0 1.0 |
 | wood | [Smash.ogg](https://freesound.org/s/536777/) | egomassive | CC0 1.0 |
 | swimming | [Water\_Paddle\_med\_018.wav](https://freesound.org/s/316580/) | EpicWizard | CC0 1.0 |
 | swimming | [Water\_Paddle\_med\_004.wav](https://freesound.org/s/316589/) | EpicWizard | CC0 1.0 |
@@ -156,12 +153,10 @@ The short melodies and the street guitar were made for this game.
 | swimming | [Water\_Paddle\_med\_013.wav](https://freesound.org/s/316596/) | EpicWizard | CC0 1.0 |
 | heavy crash | [Crash.wav](https://freesound.org/s/420356/) | Eponn | CC0 1.0 |
 | diesel engine | [vw diesel engine.mp3](https://freesound.org/s/448217/) | Evilmikie | CC0 1.0 |
-| steps on grass | [Hiking Boot Footsteps on Grass](https://freesound.org/s/521587/) | Fission9 | CC0 1.0 |
-| hits | [Hitting in a Face](https://freesound.org/s/460509/) | florianreichelt | CC0 1.0 |
+| wind | [Wind blowing in the bush on the top of Kitt Peak mountain. (USA, Arizona)](https://freesound.org/s/135193/) | felix.blume | CC0 1.0 |
 | street | [Shopping Street Ambience](https://freesound.org/s/451734/) | florianreichelt | CC0 1.0 |
 | race crowd | [Crowd Cheer](https://freesound.org/s/397434/) | FoolBoyMedia | CC0 1.0 |
 | passing cars | [Car\_passing\_by.wav](https://freesound.org/s/128124/) | Framefive | CC0 1.0 |
-| submachine gun | [MP5 submachine gun down the street.aif](https://freesound.org/s/201671/) | Franki-01234 | CC0 1.0 |
 | rifle | [AK47 down the block.aif](https://freesound.org/s/201669/) | Franki-01234 | CC0 1.0 |
 | pistol | [9mm pistol shoot short reverb.wav](https://freesound.org/s/217805/) | gattoangus | CC0 1.0 |
 | steps on metal | [Footstep\_Metal\_1.wav](https://freesound.org/s/421134/) | GiocoSound | CC0 1.0 |
@@ -182,13 +177,14 @@ The short melodies and the street guitar were made for this game.
 | street music | [Saxophone Being Played on City Street](https://freesound.org/s/711048/) | inkedflorist | CC0 1.0 |
 | truck engine | [Isuzu Diesel Engine Sound](https://freesound.org/s/546740/) | ithoanglong26 | CC0 1.0 |
 | wood | [wood\_hit.wav](https://freesound.org/s/79391/) | j1987 | CC0 1.0 |
-| rain on a roof | [Rain on car roof.wav](https://freesound.org/s/73260/) | jakobhandersen | CC0 1.0 |
+| rain on a roof | [Rain light 2 (rural)](https://freesound.org/s/200273/) | jmbphilmes | CC0 1.0 |
 | crash | [Metal Boom](https://freesound.org/s/209772/) | Johnnyfarmer | CC0 1.0 |
 | light crash | [Impact on metal](https://freesound.org/s/726486/) | JoMungus | CC0 1.0 |
 | car door | [Truck Door Open and Close](https://freesound.org/s/361823/) | josepharaoh99 | CC0 1.0 |
 | crash, glass | [Breaking glass](https://freesound.org/s/321139/) | jsbarrett | CC0 1.0 |
 | passing trucks | [PassingTruck1.wav](https://freesound.org/s/663368/) | JuhaniSankari | CC0 1.0 |
 | horns | [JM\_TRANSPORT\_EXT\_Horn 01a - Car\_Short\_Mini Countryman.wav](https://freesound.org/s/436589/) | Julien\_Matthey | CC0 1.0 |
+| metal, punches, running, steps, steps on grass, steps on sand | [Impact Sounds](https://kenney.nl/assets/impact-sounds) | Kenney | CC0 1.0 |
 | signals | [Interface Sounds](https://kenney.nl/assets/interface-sounds) | Kenney | CC0 1.0 |
 | fire | [Fire Crackling 02.wav](https://freesound.org/s/181562/) | kingsrow | CC0 1.0 |
 | far explosion | [Explosion, Medium Blast](https://freesound.org/s/516914/) | Kinoton | CC0 1.0 |
@@ -235,7 +231,6 @@ The short melodies and the street guitar were made for this game.
 | explosion | [Real explosion recording (new year's eve, no effects)](https://freesound.org/s/784163/) | modusmogulus | CC0 1.0 |
 | far explosion | [Explosion Pine Forest 200m](https://freesound.org/s/734094/) | modusmogulus | CC0 1.0 |
 | exhaust | [Car Antilag](https://freesound.org/s/797835/) | modusmogulus | CC0 1.0 |
-| tyres | [palenie\_opon.wav](https://freesound.org/s/628044/) | monosfera | CC0 1.0 |
 | steps on wood | [WoodType\_1\_Footstep\_Sneakers.wav](https://freesound.org/s/405114/) | monte32 | CC0 1.0 |
 | men hurt | [Voice\_AdultMale\_PainGrunts\_01.wav](https://freesound.org/s/547203/) | MrFossy | CC0 1.0 |
 | men hurt | [Voice\_AdultMale\_PainGrunts\_02.wav](https://freesound.org/s/547202/) | MrFossy | CC0 1.0 |
@@ -259,8 +254,7 @@ The short melodies and the street guitar were made for this game.
 | men hurt badly | [Voice\_AdultMale\_DeathScream\_10.wav](https://freesound.org/s/547189/) | MrFossy | CC0 1.0 |
 | V8 engine | [mustang 7.wav](https://freesound.org/s/205510/) | music.boy | CC0 1.0 |
 | V8 engine | [mustang 6.wav](https://freesound.org/s/205505/) | music.boy | CC0 1.0 |
-| V8 engine, six-cylinder engine | [Car Engine: Maserati GranTurismo Switch to Sport Mode and Launch](https://freesound.org/s/585215/) | myeclecticself | CC0 1.0 |
-| steps on grass | [steps\_dry\_grass.wav](https://freesound.org/s/377323/) | Mystikuum | CC0 1.0 |
+| six-cylinder engine | [Car Engine: Maserati GranTurismo Switch to Sport Mode and Launch](https://freesound.org/s/585215/) | myeclecticself | CC0 1.0 |
 | shop bell | [Shop Bell](https://freesound.org/s/556710/) | NachtmahrTV | CC0 1.0 |
 | ship horn | [Staten Island Ferry Horn.mp3](https://freesound.org/s/261846/) | nathanvladimirovich | CC0 1.0 |
 | drawing a gun | [Pistol Cock.wav](https://freesound.org/s/405538/) | nebulasnails | CC0 1.0 |
@@ -277,7 +271,7 @@ The short melodies and the street guitar were made for this game.
 | small car engine | [Vehicle\_Car\_Peugeot\_308\_Idle\_Exterior\_Loop\_Mono\_02.wav](https://freesound.org/s/522225/) | Nox\_Sound | CC0 1.0 |
 | clothes | [Cloth\_1(rustle, fabric, clothes).WAV](https://freesound.org/s/475440/) | o\_ciz | CC0 1.0 |
 | head hits | [Headshot.wav](https://freesound.org/s/511194/) | Pablobd | CC0 1.0 |
-| hits | [Melee Weapon hit with male moan & body fall ](https://freesound.org/s/264062/) | Paul368 | CC0 1.0 |
+| running, steps | [concrete footsteps 1.wav](https://freesound.org/s/535052/) | patchytherat | CC0 1.0 |
 | crash, heavy crash | [Car Crash\_EXT.wav](https://freesound.org/s/346299/) | PauliusI | CC0 1.0 |
 | crash, heavy crash | [Car Crash\_INT.wav](https://freesound.org/s/346300/) | PauliusI | CC0 1.0 |
 | passing bus | [PassingBus1.wav](https://freesound.org/s/657457/) | PetKos | CC0 1.0 |
@@ -292,20 +286,20 @@ The short melodies and the street guitar were made for this game.
 | light crash | [Rubber Metal Wood Impact Collision Bang](https://freesound.org/s/54850/) | qubodup | CC0 1.0 |
 | glass | [Glass Bottle Shatter.wav](https://freesound.org/s/273647/) | qyxs | CC0 1.0 |
 | plane | [Small-Jet-Flyover.wav](https://freesound.org/s/131315/) | rickbuzzin | CC0 1.0 |
-| road and wind | [Sound of the wind](https://freesound.org/s/425044/) | ritacataludo | CC0 1.0 |
+| road and wind, wind | [Sound of the wind](https://freesound.org/s/425044/) | ritacataludo | CC0 1.0 |
 | debris, heavy crash | [Concrete and Glass breaking in dumpster](https://freesound.org/s/321143/) | rodincoil | CC0 1.0 |
-| V8 engine | [Chevrolet Caprice (motor at different speeds & driving away)](https://freesound.org/s/391671/) | romanholtwick | CC0 1.0 |
 | whistle | [Referee whistle sound.wav](https://freesound.org/s/538422/) | Rosa-Orenes256 | CC0 1.0 |
 | steps in water | [Walking through water](https://freesound.org/s/627004/) | rosenberg3 | CC0 1.0 |
+| punches | [100 CC0 SFX](https://opengameart.org/content/100-cc0-sfx) | rubberduck | CC0 1.0 |
+| punches | [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) | rubberduck | CC0 1.0 |
 | empty cases | [100 CC0 SFX, metal](https://opengameart.org/content/100-cc0-sfx) | rubberduck | CC0 1.0 |
-| running | [Footsteps Running Away Fading 2](https://freesound.org/s/316922/) | Rudmer\_Rotteveel | CC0 1.0 |
-| running | [Footsteps Running Away Fading](https://freesound.org/s/316924/) | Rudmer\_Rotteveel | CC0 1.0 |
 | car door | [Car Door Porter Closing Muffled.wav](https://freesound.org/s/50698/) | RutgerMuller | CC0 1.0 |
 | starting a car | [Car Ignition Key - Engine Starting Running Idle 2.wav](https://freesound.org/s/50898/) | RutgerMuller | CC0 1.0 |
 | steps in water | [Wading in Shallow Water.wav](https://freesound.org/s/342932/) | ryansitz | CC0 1.0 |
 | swings | [Whoosh - Long Bamboo stick - OS ST 13](https://freesound.org/s/855844/) | Sadiquecat | CC0 1.0 |
 | harbour | [MarinePileDriver\_sel.wav](https://freesound.org/s/222037/) | Sailor55 | CC0 1.0 |
 | heavy crash | [CrashingMetalAndGlass.wav](https://freesound.org/s/177959/) | Sclolex | CC0 1.0 |
+| running, steps | [Footsteps - Stone, Rock, Concrete, Cement](https://freesound.org/s/813622/) | SecureSubset | CC0 1.0 |
 | wood | [wood knocking](https://freesound.org/s/395282/) | Sejebel | CC0 1.0 |
 | passing cars | [TRANSPORTATION CAR PASS BY 01.wav](https://freesound.org/s/176215/) | sengjinn | CC0 1.0 |
 | empty gun | [A rifle being dry fired once](https://freesound.org/s/725402/) | serøutōnin--deprivəd | CC0 1.0 |
@@ -315,7 +309,6 @@ The short melodies and the street guitar were made for this game.
 | shells | [shotgun reload](https://freesound.org/s/728613/) | Siirxe | CC0 1.0 |
 | heavy crash | [crashing.wav](https://freesound.org/s/136629/) | smmassuda | CC0 1.0 |
 | gulls | [sea gulls.wav](https://freesound.org/s/166703/) | Snapper4298 | CC0 1.0 |
-| metal | [Shovel Thwack 1.wav](https://freesound.org/s/73200/) | snardin42 | CC0 1.0 |
 | car alarm | [caralarm.wav](https://freesound.org/s/150981/) | soundingoffagain | CC0 1.0 |
 | birds | [Bird Noise - 6.wav](https://freesound.org/s/507264/) | SpaceJoe | CC0 1.0 |
 | birds | [Bird Noise - 9.wav](https://freesound.org/s/507267/) | SpaceJoe | CC0 1.0 |
@@ -323,7 +316,6 @@ The short melodies and the street guitar were made for this game.
 | whistle | [Referee whistle blow, gymnasium.wav](https://freesound.org/s/218318/) | SpliceSound | CC0 1.0 |
 | heavy crash | [Car Crash](https://freesound.org/s/237375/) | squareal | CC0 1.0 |
 | crash | [breaking glass with feet.wav](https://freesound.org/s/404923/) | squidge316 | CC0 1.0 |
-| submachine gun | [Submachine gun automatic fire.wav](https://freesound.org/s/417689/) | SuperPhat | CC0 1.0 |
 | rifle | [AssaultRifle1.wav](https://freesound.org/s/404562/) | SuperPhat | CC0 1.0 |
 | rifle | [Ar15-Real Recording.wav](https://freesound.org/s/432366/) | SuperPhat | CC0 1.0 |
 | sniper rifle | [Sniper Rifle](https://freesound.org/s/514228/) | SuperPhat | CC0 1.0 |
@@ -343,11 +335,9 @@ The short melodies and the street guitar were made for this game.
 | bolt | [Mauser 98k - bolt-action mechanism sound](https://freesound.org/s/802673/) | Walking.With.Microphones | CC0 1.0 |
 | clothes | [Clothes Rustling 1](https://freesound.org/s/334219/) | WasabiWielder | CC0 1.0 |
 | wood | [wood crackling-31.wav](https://freesound.org/s/537459/) | wavecal22 | CC0 1.0 |
-| tyres | [car screech](https://freesound.org/s/233557/) | waveplay | CC0 1.0 |
 | dogs | [Dogs bark and howl](https://freesound.org/s/612856/) | Weak\_Hero | CC0 1.0 |
 | heavy crash | [Bang/Explosion Metallic](https://freesound.org/s/244394/) | Werra | CC0 1.0 |
 | clothes | [Clothing Ruffle 01.wav](https://freesound.org/s/641383/) | WhiteFire43 | CC0 1.0 |
 | swings | [Fast whoosh, bamboo swoosh through air, version 1](https://freesound.org/s/719636/) | zapsplat.com | CC0 1.0 |
 | swings | [Fast whoosh, bamboo swoosh through air, version 2](https://freesound.org/s/719637/) | zapsplat.com | CC0 1.0 |
-| metal | [Repair\_metal.wav](https://freesound.org/s/244985/) | zbig77 | CC0 1.0 |
 | signals | [Cash Register Purchase](https://freesound.org/s/209578/) | Zott820 | CC0 1.0 |

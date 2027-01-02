@@ -201,8 +201,8 @@ On foot, use the stick on the left to walk. Drag on the screen to look around.
 
 **Sound**
 
-- Recorded sound everywhere: 270 recordings of engines, tyres, guns, impacts, glass, sirens, waves, birds, crowds and rain
-- Nine different engines, recorded from real cars, trucks, scooters and boats at several speeds and blended as the revs rise
+- Recorded sound everywhere: 260 recordings of engines, tyres, guns, impacts, glass, sirens, waves, birds, crowds and rain
+- Nine different engines, recorded from real cars, trucks, motorcycles and boats at several speeds. The race cars do not all have the same one
 - Steps that change with the ground, echoes between tall buildings and in the tunnel, and muffled sound behind walls or inside a car
 - Three radio stations with music by independent artists and a host who talks between the songs
 - Passers-by, drivers and officers who say something when you bump into them, block them or frighten them, and a police radio that follows the chase

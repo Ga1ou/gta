@@ -6,49 +6,49 @@ A 3D open-world game that runs in the browser. You are the new courier in Salt B
 
 ![Neon hotels and a wet road at night](screenshots/night.jpg)
 
-| Title screen | The opening scene |
+| Boxed in by the police | Police chase at night |
 |---|---|
-| ![Title screen](screenshots/title.jpg) | ![The opening scene](screenshots/scene.jpg) |
+| ![Boxed in by the police](screenshots/police.jpg) | ![Police chase at night](screenshots/chase.jpg) |
 
 | First steps on the job | Everyday traffic |
 |---|---|
 | ![First steps on the job](screenshots/street.jpg) | ![Everyday traffic](screenshots/traffic.jpg) |
 
-| People in the street | Buskers on the square |
+| Rain in the daytime | A rainy night |
 |---|---|
-| ![People in the street](screenshots/people.jpg) | ![Buskers on the square](screenshots/square.jpg) |
-
-| The beach | Speedboat at sunset |
-|---|---|
-| ![The beach](screenshots/beach.jpg) | ![Speedboat at sunset](screenshots/boat.jpg) |
+| ![Rain in the daytime](screenshots/rain-day.jpg) | ![A rainy night](screenshots/rain.jpg) |
 
 | The promenade at night | Hotels at dusk |
 |---|---|
 | ![The promenade at night](screenshots/promenade.jpg) | ![Hotels at dusk](screenshots/hotels.jpg) |
 
+| Downtown at night | Behind the wheel in the rain |
+|---|---|
+| ![Downtown at night](screenshots/night-walk.jpg) | ![Behind the wheel in the rain](screenshots/cockpit.jpg) |
+
+| The beach | Speedboat at sunset |
+|---|---|
+| ![The beach](screenshots/beach.jpg) | ![Speedboat at sunset](screenshots/boat.jpg) |
+
 | The city at night | From the helicopter |
 |---|---|
 | ![The city at night](screenshots/city-night.jpg) | ![From the helicopter](screenshots/helicopter.jpg) |
-
-| Behind the wheel in the rain | A rainy night |
-|---|---|
-| ![Behind the wheel in the rain](screenshots/cockpit.jpg) | ![A rainy night](screenshots/rain.jpg) |
 
 | Dockside fight | Hand grenade |
 |---|---|
 | ![Dockside fight](screenshots/fight.jpg) | ![Hand grenade](screenshots/grenade.jpg) |
 
-| First person | Stopped by the police |
+| First person | Robbing a store |
 |---|---|
-| ![First person](screenshots/first-person.jpg) | ![Stopped by the police](screenshots/police.jpg) |
+| ![First person](screenshots/first-person.jpg) | ![Robbing a store](screenshots/robbery.jpg) |
 
 | Inside the noodle shop | The hardware shop, with more behind the counter |
 |---|---|
 | ![Inside the noodle shop](screenshots/noodles.jpg) | ![The hardware shop, with more behind the counter](screenshots/hardware.jpg) |
 
-| The clothes shop | Robbing a store |
+| People in the street | The clothes shop |
 |---|---|
-| ![The clothes shop](screenshots/clothes.jpg) | ![Robbing a store](screenshots/robbery.jpg) |
+| ![People in the street](screenshots/people.jpg) | ![The clothes shop](screenshots/clothes.jpg) |
 
 | Race start | Racing through a corner |
 |---|---|
@@ -57,6 +57,10 @@ A 3D open-world game that runs in the browser. You are the new courier in Salt B
 | In the tunnel at 188 km/h | Crash damage |
 |---|---|
 | ![In the tunnel at 188 km/h](screenshots/race-tunnel.jpg) | ![Crash damage](screenshots/race-damage.jpg) |
+
+| The opening scene | Title screen |
+|---|---|
+| ![The opening scene](screenshots/scene.jpg) | ![Title screen](screenshots/title.jpg) |
 
 ## How to play
 

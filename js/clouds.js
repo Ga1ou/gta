@@ -3,7 +3,7 @@
 // That is far too much work for every picture, so the whole sky is painted into a panorama, one narrow strip per picture.
 // Two panoramas are kept; the sky glides from the older to the newer one while the wind carries both. The same clouds throw shadows on the city.
 const CLD=(()=>{const gpu=(()=>{const g=ren.getContext(),e=g.getExtension('WEBGL_debug_renderer_info');return e?String(g.getParameter(e.UNMASKED_RENDERER_WEBGL)):''})(),soft=/swiftshader|llvmpipe|software|basic render/i.test(gpu),
-  Q=soft?{n:window.CLN||32,w:768,h:256,st:14,it:44,ls:3,s:12}:mob?{n:48,w:1024,h:400,st:22,it:80,ls:4,s:32}:{n:112,w:2560,h:896,st:44,it:190,ls:5,s:40},B={on:0,Q,t:0},W0=[.034,.014],
+  Q=soft?{n:32,w:768,h:256,st:14,it:44,ls:3,s:12}:mob?{n:48,w:1024,h:400,st:22,it:80,ls:4,s:32}:{n:112,w:2560,h:896,st:44,it:190,ls:5,s:40},B={on:0,Q,t:0},W0=[.034,.014],
   V0='varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}';
  // A block of noise that fits together at its borders: billows in red, finer and finer cells in green, blue and alpha
  const nM=new T.ShaderMaterial({uniforms:{z:{value:0}},depthTest:false,vertexShader:V0,fragmentShader:`varying vec2 u;uniform float z;

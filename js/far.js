@@ -17,4 +17,4 @@ vec2 fq=fP.xz*.02;float fw1=f2(fP.xz*.05)*.5+f2(fP.xz*.16+fP.y*.1)*.3+f2(fP.xz*.
  const M=new T.Mesh(g,m);M.frustumCulled=false;scene.add(M);
  // Lights on the slopes
  const L=[];let s=99;const rn=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<4000&&L.length<(mob?160:420);i++){const a=rn()*2*PI,r=lerp(r0+90,r0+430,rn()**1.4),y=hgt(a,r);if(y>6&&y<120&&n9(cos(a)*9+20,sin(a)*9+20)>.42)L.push([cos(a)*r,y+4,sin(a)*r])}
- const p=points(L,'#ffcf8a',13);p.material.sizeAttenuation=true;p.material.fog=false;const FAR9={m:M,p};window.FARL=p;M.onBeforeRender=()=>{p.material.opacity=night*.75}}
+ const p=points(L,'#ffcf8a',13);p.material.sizeAttenuation=true;p.material.fog=false;M.onBeforeRender=()=>{p.material.opacity=night*.75}}

@@ -6,9 +6,9 @@ A 3D open-world game that runs in the browser. You are the new courier in Salt B
 
 ![Neon hotels and a wet road at night](screenshots/night.jpg)
 
-| Boxed in by the police | Police chase at night |
+| Night drive along the beach | Boxed in by the police |
 |---|---|
-| ![Boxed in by the police](screenshots/police.jpg) | ![Police chase at night](screenshots/chase.jpg) |
+| ![Night drive along the beach](screenshots/night-drive.jpg) | ![Boxed in by the police](screenshots/police.jpg) |
 
 | First steps on the job | Everyday traffic |
 |---|---|
@@ -18,9 +18,9 @@ A 3D open-world game that runs in the browser. You are the new courier in Salt B
 |---|---|
 | ![Rain in the daytime](screenshots/rain-day.jpg) | ![A rainy night](screenshots/rain.jpg) |
 
-| The promenade at night | Hotels at dusk |
+| The promenade at night | Police chase at night |
 |---|---|
-| ![The promenade at night](screenshots/promenade.jpg) | ![Hotels at dusk](screenshots/hotels.jpg) |
+| ![The promenade at night](screenshots/promenade.jpg) | ![Police chase at night](screenshots/chase.jpg) |
 
 | Downtown at night | Behind the wheel in the rain |
 |---|---|

@@ -269,7 +269,7 @@ const hwC0=col('#dcbcc8');GLU.hwC=skyU.hw;
 function daylight(px,pz,py=0){let i=0;while(keys[i+1][0]<=hour)i++;const a=keys[i],b=keys[i+1],t=(hour-a[0])/(b[0]-a[0]);skyU.top.value.lerpColors(a[1],b[1],t);skyU.hor.value.lerpColors(a[2],b[2],t);skyU.sc.value.lerpColors(a[3],b[3],t);night=lerp(a[6],b[6],t);
   const el=(hour-6)/13*PI,day=hour>6&&hour<19;if(day)sdir.set(cos(el)*.86,sin(el)*.8+.05,.42).normalize();else sdir.set(.35,.75,-.5).normalize();
   skyU.sun.value.copy(sdir);skyU.n.value=night;skyU.sc.value.multiplyScalar(day?1:.35);sun.color.lerpColors(a[3],b[3],t);sun.intensity=lerp(a[4],b[4],t);GLU.sdW.value.copy(sdir);SUNS.forEach((l,i)=>{if(i<SUNS.length-1){if(i){// the middle map takes turns with the reflections
-        l.shadow.autoUpdate=false;l.n=(l.n||0)+1;if(l.n%2){l.shadow.needsUpdate=true;aimSun(l,px,py,pz)}}else aimSun(l,NSP[0],py,NSP[1]);return}
+        l.shadow.autoUpdate=false;l.n=(l.n||0)+1;if(l.n%(l.n<9||P.car||!started?2:3)==1){l.shadow.needsUpdate=true;aimSun(l,px,py,pz)}}else aimSun(l,NSP[0],py,NSP[1]);return}
     // The far map only changes when the player has moved on or the sun has
     if(!l.c0||hypot(px-l.c0[0],pz-l.c0[1])>55||abs(hour-l.c0[2])>.035){l.c0=[px,pz,hour];aimSun(l,px,py,pz);l.shadow.autoUpdate=false;l.shadow.needsUpdate=true}});
   hemi.intensity=lerp(a[5],b[5],t)*1.5;scene.fog.color.copy(skyU.hor.value);hills.forEach((h,k)=>h.material.color.copy(skyU.hor.value).lerp(skyU.top.value,.35+k*.25).multiplyScalar(.85-k*.12));

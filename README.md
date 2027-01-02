@@ -174,7 +174,7 @@ On foot, use the stick on the left to walk. Drag on the screen to look around.
 - Rain and lightning, with wet roads that mirror the city lights and grip less
 - A day and night cycle of about 27 minutes, with warm light and cool shade when the sun is low, and 7 jump ramps on the beach
 - A title screen filmed live in the city: six places at six times of day
-- A film camera for driving and a photo mode that saves pictures of up to 3840 pixels width
+- A film camera for driving and a photo mode that saves pictures of up to 3840 pixels width. Put the controls down for a while and the camera looks at you from here and there, like in a film
 
 **On the water and in the air**
 

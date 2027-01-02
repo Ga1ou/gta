@@ -86,7 +86,7 @@ body.touch #msg{bottom:auto;top:14px;width:38vw;font-size:14px;padding:0}body.to
 <div id="cut" hidden><h2></h2><p></p><small>按空白鍵或點一下跳過</small><i></i></div>
 <div id="pause" hidden><canvas id="bigmap" width="1240" height="714"></canvas><div><button id="res">繼續遊戲</button><button id="pr" class="sub">去賽車</button><button id="pw" class="sub">去打架</button><button id="pq" class="sub" hidden>退出比賽</button><button id="pg" class="sub">血：開</button><button id="pv" class="sub">語音：開</button><button id="po" class="sub">拍照</button><button id="pk" class="sub">畫質：自動</button></div><div class="ver"><span></span><a hidden>有新版，按這裡更新</a></div></div>
 <div id="rm" class="pan" hidden><div><h2>東岬大獎賽</h2><p>六台車，跑完圈數看名次。貼著前車可以吃尾流，甩尾會補氮氣。</p><div class="grps"><div><h3>選車</h3><button class="car on" data-v="race">浪刃 GT-R</button><button class="car" data-v="race2">蒼牙 GT-R</button></div><div><h3>難度</h3><button class="dif" data-v="easy">輕鬆</button><button class="dif on" data-v="normal">普通</button><button class="dif" data-v="hard">困難</button></div><div><h3>圈數</h3><button class="lap" data-v="1">1 圈</button><button class="lap" data-v="2">2 圈</button><button class="lap on" data-v="3">3 圈</button></div></div><div class="act"><button id="rgo" class="pri">開始比賽</button><button id="rno">先不要</button></div></div></div>
-<div id="rr" class="pan" hidden><div><h2 id="rrT"></h2><p id="rrP"></p><table id="rt"></table><button id="rag" class="pri">再比一次</button><button id="rex">離開賽道</button></div></div>
+<div id="rr" class="pan" hidden><div><h2 id="rrT"></h2><p id="rrP"></p><table id="rt"></table><button id="rag" class="pri">再比一次</button><button id="rrp">看重播</button><button id="rex">離開賽道</button></div></div>
 <script>
 // Say why the game cannot start instead of showing "loading" forever
 addEventListener('error',e=>{const g=document.getElementById('go');if(!g.disabled||e.target!==window&&e.target.tagName!='SCRIPT')return;let gl;try{gl=document.createElement('canvas').getContext('webgl2')}catch{}
@@ -95,7 +95,7 @@ addEventListener('error',e=>{const g=document.getElementById('go');if(!g.disable
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
 // Fetch the artwork first, then run the game files in order. They share one scope, so the order matters
-const VER='20270102za',mob=matchMedia('(pointer:coarse)').matches,AS={img:{}},QT=['brick','whitebrick','concrete','plaster'];
+const VER='20270102zb',mob=matchMedia('(pointer:coarse)').matches,AS={img:{}},QT=['brick','whitebrick','concrete','plaster'];
 // The version stands on the title and on the pause screen. When the server already has a newer one, a button loads it
 (()=>{const Q=s=>document.querySelectorAll('.ver '+s);for(const e of Q('span'))e.textContent=`版本 ${VER.slice(0,4)}-${VER.slice(4,6)}-${VER.slice(6,8)} ${VER.slice(8)}`;
 fetch('index.html?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const n=/VER='(\w+)'/.exec(t)?.[1];if(n>VER)for(const e of Q('a')){e.href='?v='+n;e.hidden=false}}).catch(()=>{})})();

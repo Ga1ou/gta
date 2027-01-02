@@ -132,6 +132,7 @@ On foot, use the stick on the left to walk. Drag on the screen to look around.
 - Three difficulty levels, 1 to 3 laps, and two race cars to choose from
 - Slipstreaming, a launch boost for good timing at the start lights, and nitro that refills when you drift
 - Tyres that grip and slide, a car body that leans and dives, and a gearbox you can hear. Stability control keeps the car catchable on a keyboard, and the handbrake still breaks it loose
+- A replay after the race, cut like a television broadcast: long lenses at the barriers, a camera at the wheel, one in the air. With slow motion, and for every car in the field
 - A driver's seat view in every car: hands that turn the wheel, dials that move, a map on the screen, mirrors that show what is behind you, and wipers that clear the rain
 - Motion blur, camera shake, tyre smoke, sparks, spray in the rain and skid marks that stay
 - Cars that crumple where they were hit. Doors, bonnets and bumpers hang loose and fly off, glass shatters, wheels bend, and a badly damaged engine smokes and burns

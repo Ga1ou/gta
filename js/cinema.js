@@ -1,14 +1,17 @@
 // ---------- Film camera and photo mode ----------
 // V while driving hands the picture to a camera crew: long lenses at the roadside, a camera at the wheel, one beside the car, one in the air.
 // A new shot begins when the car is past or something stands in the way
-const FILM=(()=>{const Q={on:false,shot:''};let s=null,t=0,bad=0,fv=40,m0=0,last='',n=0,hs=0,cut=false;const A=new T.Vector3,B=new T.Vector3,rnd=(a,b)=>a+random()*(b-a),pick=L=>L[floor(random()*L.length)];
- // Is the line of sight free? The car itself and people do not count
- const los=(x,y,z,X,Y,Z)=>{const a=X-x,b=Y-y,c=Z-z,l=hypot(a,b,c);return l<2.6||ray([x,y,z],[a/l,b/l,c/l],l-2.2,2).t>=l-2.21};
+const FILM=(()=>{const Q={on:false,shot:'',tgt:null};let s=null,t=0,bad=0,fv=40,m0=0,last='',n=0,hs=0,cut=false;const A=new T.Vector3,B=new T.Vector3,rnd=(a,b)=>a+random()*(b-a),pick=L=>L[floor(random()*L.length)];
+ // Is the line of sight free? The car itself and people do not count. Beside the circuit the barriers do
+ const wall=(x,y,z)=>{const t=trk(x,z);return!!t&&abs(t.l)>TB[t.l>0?0:1][t.i]-.15&&y<groundY(x,z,y+1)+1.3};
+ const los=(x,y,z,X,Y,Z)=>{const a=X-x,b=Y-y,c=Z-z,l=hypot(a,b,c);if(l<2.6)return true;if(ray([x,y,z],[a/l,b/l,c/l],l-2.2,2).t<l-2.21)return false;if(x>SHORE)for(let k=0,n=min(14,Math.ceil(l/3));k<n;k++)if(wall(x+a*k/n,y+b*k/n,z+c*k/n))return false;return true};
+ // Another car where the camera would be
+ const inCar=(x,y,z,me)=>cars.some(q=>{if(q==me||q.heli&&!q.boat||abs(q.x-x)>9||abs(q.z-z)>9||abs(q.y+1-y)>(q.big?4:1.5))return false;const S=sin(q.h),K=cos(q.h),u=x-q.x,w=z-q.z;return abs(u*K-w*S)<(q.hw||.95)+.45&&abs(u*S+w*K)<(q.hl||2.25)+.55});
  // Where the car will be after d metres: along the circuit, otherwise straight on
- const ahead=(c,d)=>{const v=hypot(c.vx,c.vz),a=v>3?atan2(c.vx,c.vz):c.h,q=c.x>SHORE&&trk(c.x,c.z);if(q){const k=c.vx*TK.tx[q.i]+c.vz*TK.tz[q.i]<0?-1:1,j=((q.i+k*round(d/TK.ds))%TN+TN)%TN;return[TK.x[j],TK.z[j],atan2(TK.tx[j]*k,TK.tz[j]*k)]}return[c.x+sin(a)*d,c.z+cos(a)*d,a]};
+ const ahead=(c,d)=>{const v=hypot(c.vx,c.vz),a=v>3?atan2(c.vx,c.vz):c.h,q=c.x>SHORE&&trk(c.x,c.z);if(q){const k=c.vx*TK.tx[q.i]+c.vz*TK.tz[q.i]<0?-1:1,j=((q.i+k*round(d/TK.ds))%TN+TN)%TN;return[TK.x[j],TK.z[j],atan2(TK.tx[j]*k,TK.tz[j]*k),j]}return[c.x+sin(a)*d,c.z+cos(a)*d,a]};
  // A tripod beside the road. w: metres of road the picture shows, f: shortest and longest angle of the lens
- const stand=(c,d0,d1,o0,o1,h0,h1,w,f0,f1)=>{const v=hypot(c.vx,c.vz),trackK=c.x>SHORE?2:1;for(let i=0;i<16;i++){const[x0,z0,a]=ahead(c,clamp(v*rnd(d0,d1),10,95)),sd=random()<.5?-1:1,o=rnd(o0,o1)*trackK,x=x0+cos(a)*sd*o,z=z0-sin(a)*sd*o,g=groundY(x,z,c.y+1.5);
-   if(abs(g-c.y)>4||deep(x,z)>.2||hit(x,z,.45,g)||P.block2&&P.block2(x,z,.4))continue;const y=g+rnd(h0,h1),m=.5;
+ const stand=(c,d0,d1,o0,o1,h0,h1,w,f0,f1)=>{const v=hypot(c.vx,c.vz);for(let i=0;i<18;i++){const[x0,z0,a,j]=ahead(c,clamp(v*rnd(d0,d1),10,95)),sd=random()<.5?-1:1;let o=rnd(o0,o1),x,z;if(j!==undefined){o=min(TB[sd>0?0:1][j]-.9,TW+o-3);if(o<TW+.4)continue;x=x0+TK.tz[j]*o*sd;z=z0-TK.tx[j]*o*sd}else{x=x0+cos(a)*sd*o;z=z0-sin(a)*sd*o}const g=groundY(x,z,c.y+1.5);
+   if(abs(g-c.y)>4||deep(x,z)>.2||hit(x,z,.45,g)||P.block2&&P.block2(x,z,.4))continue;const y=g+rnd(h0,h1),m=.5;if(inCar(x,y,z,c))continue;
    if(los(x,y,z,x0,c.y+.7,z0)&&los(x,y,z,lerp(c.x,x0,m),c.y+.7,lerp(c.z,z0,m))&&los(x,y,z,c.x,c.y+.9,c.z))return{p:[x,y,z],w,f0,f1}}return null};
  const make=(k,c)=>{const sd=random()<.5?-1:1,X=c.boat?1.7:c.heli?2.5:c.r<.7?.8:(c.hw||.95)/.95,Z=c.boat?1.6:c.heli?2.5:c.r<.7?.72:(c.hl||2.2)/2.2,up=c.boat?.8:c.heli?1.3:0;
   if(k=='road')return stand(c,1.1,2,4.3,8.6,.35,2.1,5,13,56);if(k=='tele')return stand(c,2.6,3.9,2.6,5.4,.8,1.7,3.6,6,26);if(k=='high')return stand(c,1,1.7,5.5,8,4.5,7.5,8,20,58);
@@ -17,19 +20,21 @@ const FILM=(()=>{const Q={on:false,shot:''};let s=null,t=0,bad=0,fv=40,m0=0,last
   if(k=='side')return{o:[sd*rnd(4.8,6)*X,rnd(.6,1.15)+up,rnd(-1,1.8)*Z],a:[0,.58+up*.6,.15],f:rnd(30,38),d:rnd(3.4,5.5)};
   if(k=='orbit')return{r:rnd(5,6.3)*X,h:rnd(.55,1.5)+up,b:random()*6.28,v:sd*.17,f:rnd(34,42),d:rnd(6,9)};
   return{air:1,r:rnd(13,19),h:rnd(8,17)+(c.heli&&!c.boat?-5:0),b:atan2(-c.vx,-c.vz)+sd*rnd(.1,.8),v:sd*.1,f:rnd(34,42),d:rnd(5,7.5)}};
- const next=c=>{const v=hypot(c.vx,c.vz),L=c.heli?['air','side','orbit','air']:v<5?['orbit','orbit','side','air']:v<13?['road','road','high','side','low','air','wheel']:['road','road','road','tele','high','low','wheel','side','air'];for(let i=0;i<9;i++){const k=pick(L);if(k==last&&i<7)continue;const q=make(k,c);if(q){Q.shot=last=q.k=k;return q}}Q.shot=last='air';return make('air',c)};
- Q.set=v=>{if(v==Q.on)return;const c=P.car;if(v&&(!c||RACE.on&&RACE.st=='grid'))return;Q.on=v;s=null;if(v){m0=camMode;camMode=0}else camMode=m0;first=true;pvOK=0;document.body.classList.toggle('film',v);if(v)tipS(touch?'電影鏡頭：再按「鏡頭」關掉':'電影鏡頭：再按 V 關掉')};
+ // Is there room for a camera that travels with the car?
+ const room=(q,c)=>{const S=sin(c.h),K=cos(c.h),x=c.x+K*q.o[0]+S*q.o[2],z=c.z-S*q.o[0]+K*q.o[2],y=c.y+(c.cy||0)+q.o[1];return!hit(x,z,.25,y-.2)&&!inCar(x,y,z,c)&&los(x,y,z,c.x,c.y+.9,c.z)};
+ const next=c=>{const v=hypot(c.vx,c.vz),L=c.heli?['air','side','orbit','air']:c.x>SHORE&&v>20?['road','road','tele','tele','high','high','air','low','side','wheel']:v<5?['orbit','orbit','side','air']:v<13?['road','road','high','side','low','air','wheel']:['road','road','road','tele','high','low','wheel','side','air'];for(let i=0;i<9;i++){const k=pick(L);if(k==last&&i<7)continue;const q=make(k,c);if(q&&(!q.o||room(q,c))){Q.shot=last=q.k=k;return q}}Q.shot=last='air';return make('air',c)};
+ Q.cut=()=>{s=null};Q.set=v=>{if(v==Q.on)return;const c=P.car;if(v&&(!c||RACE.on&&RACE.st=='grid'))return;Q.on=v;s=null;if(v){m0=camMode;camMode=0}else camMode=m0;first=true;pvOK=0;document.body.classList.toggle('film',v);if(v&&!RPL.on)tipS(touch?'電影鏡頭：再按「鏡頭」關掉':'電影鏡頭：再按 V 關掉')};
  // Runs after the ordinary camera, which goes on working unseen
- Q.cam=rt=>{const c=P.car;if(!Q.on)return;if(!c||P.dead||P.dn||c.mode=='wreck'){Q.set(false);return}if(RACE.on&&RACE.st!='go'||CUT.on){s=null;return}
+ Q.cam=rt=>{const c=Q.tgt||P.car;if(!Q.on)return;if(!c||P.dead||P.dn||c.mode=='wreck'){Q.set(false);return}if(RACE.on&&RACE.st!='go'&&!RPL.on||CUT.on){s=null;return}
   const v=hypot(c.vx,c.vz),cy=c.y+(c.cy||0)+(c.boat?.5:0);hs+=angd(hs,c.h)*(1-exp(-(s?.k=='low'?7:12)*rt));t+=rt;n++;
   if(s){let end=false;const q=cam.position;if(s.p){const dx=c.x-s.p[0],dz=c.z-s.p[2],d=hypot(dx,dz,cy-s.p[1]);end=dx*c.vx+dz*c.vz>0&&d>max(13,v*.72)||t>11||d<1.9||v<2.5&&t>3.5||d>130}else end=t>s.d||!s.air&&!s.r&&v<2&&t>2.5;
-   if(n%5==0&&t>.3){const o=s.air?cy+2:cy+.9;bad=los(q.x,q.y,q.z,c.x,o,c.z)&&(s.p||!hit(q.x,q.z,.2,q.y-.2))?0:bad+rt*5}if(s.air&&bad>.05)s.h+=rt*9;else if(bad>(s.p?.45:.16))end=true;if(end&&t>.25)s=null}
+   if(!s.air&&t>.1&&inCar(q.x,q.y,q.z,c))end=true;if(n%5==0&&t>.3){const o=s.air?cy+2:cy+.9;bad=los(q.x,q.y,q.z,c.x,o,c.z)&&(s.p||!hit(q.x,q.z,.2,q.y-.2))?0:bad+rt*5}if(s.air&&bad>.05)s.h+=rt*9;else if(bad>(s.p?.45:.16))end=true;if(end&&t>.25)s=null}
   if(!s){s=next(c);t=bad=0;cut=true;hs=c.h}
   const S1=sin(hs),K1=cos(hs),sh=.003+min(.02,v*.00035);let f,x,y,z;B.set(c.x+c.vx*.09,cy+.62,c.z+c.vz*.09);
   if(s.p){[x,y,z]=s.p;const d=hypot(c.x-x,cy-y,c.z-z),k=v>2?min(1.4,d*.035)/v:0;B.x+=c.vx*k;B.z+=c.vz*k;f=clamp(2*Math.atan(s.w/2/max(d,1))*180/PI,s.f0,s.f1)}
   else if(s.o){x=c.x+K1*s.o[0]+S1*s.o[2];z=c.z-S1*s.o[0]+K1*s.o[2];y=max(cy+s.o[1],groundY(x,z,cy+1.5)+.22);B.set(c.x+K1*s.a[0]+S1*s.a[2],cy+s.a[1],c.z-S1*s.a[0]+K1*s.a[2]);x+=sn(tm,1)*sh;y+=sn(tm,4)*sh;f=s.f}
   else{s.b+=s.v*rt;let r=s.r;if(s.air){x=c.x+sin(s.b)*r;z=c.z+cos(s.b)*r;y=max(cy+s.h,roofAt(x,z,900)+3.5);B.x+=c.vx*.12;B.z+=c.vz*.12}else{for(let d=1.8;d<r;d+=.3)if(hit(c.x+sin(s.b)*d,c.z+cos(s.b)*d,.3,cy+.6)){r=max(3,d-.4);break}x=c.x+sin(s.b)*r;z=c.z+cos(s.b)*r;y=max(cy+s.h,groundY(x,z,cy+1.5)+.3)}f=s.f}
-  if(cut){A.copy(B);fv=f}else{A.lerp(B,1-exp(-(s.o?30:11)*rt));fv=lerp(fv,f,1-exp(-5*rt))}
+  if(cut||s.o){A.copy(B);if(cut)fv=f}else{A.lerp(B,1-exp(-11*rt));fv=lerp(fv,f,1-exp(-5*rt))}
   // The hand of whoever holds the camera
   const d=hypot(A.x-x,A.y-y,A.z-z),w=s.o?0:d*(s.air?.0015:.0032)*min(1,30/fv);cam.near=.1;cam.position.set(x,y,z);cam.up.set(0,1,0);cam.lookAt(A.x+w*(sin(t*1.7)*.6+sin(t*2.9+1)*.4),A.y+w*(sin(t*1.3+2)*.6+sin(t*3.1)*.3),A.z+w*(sin(t*1.5+4)*.6+sin(t*2.3)*.4));
   if(shake>.02)cam.rotateZ(sn(tm,2)*shake*.03);cam.fov=fv*(cam.aspect<1?1.5:1);cam.updateProjectionMatrix();fovV=58;ZF=clamp(fv/56,.3,1);if(cut){pvOK=0;first=true;cut=false}};
@@ -67,4 +72,23 @@ const PHOTO=(()=>{const Q={on:false,pose:null,pt:0,blur:0,foc:6,rt:0,ui:true,sat
  const snap=async()=>{const p0=pr,hi=!mob&&QL.lv<=2?clamp(3840/innerWidth,pr,2.5):pr;if(hi>p0+.05)setPr(hi);pvOK=0;for(let i=0;i<2;i++)present(.016);const got=new Promise(r=>ren.domElement.toBlob(r,'image/jpeg',.94));if(hi>p0+.05)setPr(p0);saved=.5;const b=await got;if(!b)return;const D=new Date,two=v=>String(v).padStart(2,'0'),n=`SaltBay-${D.getFullYear()}${two(D.getMonth()+1)}${two(D.getDate())}-${two(D.getHours())}${two(D.getMinutes())}${two(D.getSeconds())}.jpg`,file=new File([b],n,{type:'image/jpeg'});Q.last=[n,b.size];
   if(touch&&navigator.canShare?.({files:[file]}))try{await navigator.share({files:[file]});return}catch{}const u=document.createElement('a');u.href=URL.createObjectURL(b);u.download=n;document.body.append(u);u.click();u.remove();setTimeout(()=>URL.revokeObjectURL(u.href),2e4);B.sv.textContent='已存檔';setTimeout(()=>{B.sv.textContent='存檔'},1600)};Q.snap=snap;
  Q.key=k=>{if(k=='KeyL'){Q.set(!Q.on);return true}if(!Q.on)return false;if(k=='Escape')Q.set(false);if(k=='Enter')snap();if(k=='KeyH'){Q.ui=!Q.ui;el.hidden=!Q.ui}return true};
+ return Q})();
+
+// ----- Replay of a race: every car is noted down twenty times a second and later driven along its notes, while the film cameras watch -----
+const RPL=(()=>{const Q={on:false,play:true,slow:false,t:0},NF=12,HZ=20,B={};let R=null,el=null,keep=null,tk=0;
+ Q.rec=()=>{if(Q.on||!RACE.on||!RACE.me)return;const T1=RACE.t;if(RACE.st=='grid'&&T1<-2||RACE.st=='end'&&RACE.endT>2.4)return;if(!R||R.me!=RACE.me)R={me:RACE.me,cars:[...RACE.cars],d:[],l:-99};if(T1-R.l<1/HZ)return;R.l=T1;
+  const n=R.cars.length,a=new Float32Array(n*NF+3);R.cars.forEach((c,i)=>{a.set([c.x,c.y,c.z,c.h,c.steer||0,c.spin||0,c.lat||0,c.slip||0,c.rpm||0,c.thr||0,c.br?1:0,c.air?1:0],i*NF)});a[n*NF]=T1;a[n*NF+1]=RACE.me.lap;a[n*NF+2]=RACE.pos;R.d.push(a);if(R.d.length>HZ*900)R.d.shift()};
+ Q.has=()=>!!R&&R.me==RACE.me&&R.d.length>HZ*4;Q.rate=()=>Q.play?Q.slow?.25:1:0;
+ const ui=()=>{const mk=(t,p,h='')=>{const q=document.createElement(t);q.innerHTML=h;p.append(q);return q},css=mk('style',document.head);css.textContent='body.replay #hud,body.replay #touch{display:none}#rpl{position:fixed;left:50%;bottom:calc(7.5vh + 10px);transform:translateX(-50%);z-index:5;background:#0b0f11c4;border-radius:12px;padding:10px 14px;width:min(860px,calc(100vw - 24px));box-sizing:border-box;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center;font-size:15px;transition:opacity .4s}#rpl button{background:#fff7ea22;border-radius:8px;padding:8px 14px;font-weight:900;min-height:40px}#rpl input{flex:1 1 200px;accent-color:#f4c634;height:26px;margin:0}#rpl b{font-variant-numeric:tabular-nums;min-width:15em;text-align:center}@media(max-height:460px){#rpl{bottom:6px;padding:5px 8px;font-size:13px}#rpl button{min-height:36px;padding:4px 10px}#rpl b{min-width:12em}}';
+  el=mk('div',document.body);el.id='rpl';const bt=(k,n,f)=>{const b=mk('button',el,n);b.onclick=()=>{b.blur();f()};B[k]=b};bt('p','暫停',()=>Q.key('Space'));bt('s','慢動作',()=>Q.key('ArrowDown'));const i=B.r=mk('input',el);i.type='range';i.min=0;i.step=.1;i.oninput=()=>{Q.t=+i.value;FILM.cut()};i.onpointerup=()=>i.blur();B.b=mk('b',el);bt('v','換鏡頭',()=>FILM.cut());bt('c','換車',()=>Q.key('KeyC'));bt('q','結束',()=>Q.end())};
+ const label=()=>{B.p.textContent=Q.play?'暫停':'播放';B.s.textContent=Q.slow?'正常速度':'慢動作'};
+ Q.start=()=>{if(!Q.has()||Q.on)return;if(!el)ui();keep=R.cars.map(c=>[c,{x:c.x,y:c.y,z:c.z,h:c.h,vx:c.vx,vz:c.vz,spin:c.spin,steer:c.steer,lat:c.lat,slip:c.slip,br:c.br,air:c.air}]);Object.assign(Q,{on:true,play:true,slow:false,t:0});tk=R.cars.indexOf(R.me);FILM.tgt=R.me;B.r.max=(R.d.length-4)/HZ;$('rr').hidden=true;el.hidden=false;document.body.classList.add('replay');FILM.set(true);FILM.cut();label()};
+ Q.end=()=>{if(!Q.on)return;Q.on=false;for(const[c,s]of keep)Object.assign(c,s,{lx:undefined});keep=null;FILM.tgt=null;FILM.set(false);el.hidden=true;document.body.classList.remove('replay');first=true;if(RACE.st=='end')$('rr').hidden=false};
+ const cr=(a,b,c,d,t)=>b+.5*t*(c-a+t*(2*a-5*b+4*c-d+t*(3*(b-c)+d-a)));
+ Q.step=dt=>{const D=R.d,N=D.length;Q.t+=dt;if(Q.t*HZ>N-4){Q.end();return}const u=max(0,Q.t*HZ),i=floor(u),f=u-i,a=D[max(0,i-1)],b=D[i],c=D[i+1],d=D[min(N-1,i+2)],e=D[max(0,i-1)],k=Q.rate();
+  R.cars.forEach((q,n)=>{const o=n*NF,far=abs(c[o]-b[o])+abs(c[o+2]-b[o+2])>9||abs(a[o]-b[o])+abs(a[o+2]-b[o+2])>9||abs(d[o]-c[o])+abs(d[o+2]-c[o+2])>9,g=j=>far?b[o+j]:cr(a[o+j],b[o+j],c[o+j],d[o+j],f),l=j=>lerp(b[o+j],c[o+j],f);q.x=g(0);q.y=g(1);q.z=g(2);q.h=b[o+3]+angd(b[o+3],c[o+3])*f;q.vx=far?0:(c[o]-b[o])*HZ*k;q.vz=far?0:(c[o+2]-b[o+2])*HZ*k;q.steer=l(4);q.spin=l(5)*k;q.lat=l(6);q.slip=l(7);q.rpm=l(8);q.thr=l(9);q.br=b[o+10]>.5;q.air=b[o+11]>.5?1:0;q.lg=q.y;q.wspin=0;
+   // Smoke from sliding tyres once more
+   const s=clamp((q.slip-3.5)/9,0,1);if(s>.2&&dt>0&&q.m.visible&&random()<dt*45)smoke(q.x-sin(q.h)*1.35,q.y+.25,q.z-cos(q.h)*1.35,q.vx*.25,.8,q.vz*.25,1.3,.4,{a:.16+.22*s,grow:4})});
+  const m=FILM.tgt||R.me;P.x=m.x;P.z=m.z;yaw=m.h;fxStep(dt);if(fr%6==0||!Q.play){const L=R.cars.length*NF;B.b.textContent=`${m==R.me?'':m.nm+'　'}第 ${clamp(b[L+1],1,RACE.laps)} 圈　第 ${b[L+2]} 名　${fmtT(max(.01,b[L]))}`;if(document.activeElement!=B.r)B.r.value=Q.t}};
+ Q.key=k=>{if(!Q.on)return false;if(k=='Space'){Q.play=!Q.play;label()}if(k=='ArrowDown'||k=='KeyS'){Q.slow=!Q.slow;label()}if(k=='ArrowLeft'||k=='KeyA'){Q.t=max(0,Q.t-5);FILM.cut()}if(k=='ArrowRight'||k=='KeyD'){Q.t+=5;FILM.cut()}if(k=='KeyV')FILM.cut();if(k=='KeyC'){tk=(tk+1)%R.cars.length;FILM.tgt=R.cars[tk];FILM.cut()}if(k=='Escape'||k=='Enter')Q.end();return true};
  return Q})();

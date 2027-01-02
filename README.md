@@ -4,6 +4,22 @@ A 3D open-world game that runs in the browser. You are the new courier in Salt B
 
 **[Play it now](https://ga1ou.github.io/gta/)** on a phone or a computer. Nothing to install.
 
+![Twelve seconds of Salt Bay: the skyline, a walk past the shops, the courier, a drive, a race and the beach road in the rain](screenshots/demo.webp)
+
+All pictures on this page were taken in the game.
+
+| Shop windows in the evening | The same kind of street at night |
+|---|---|
+| ![Shop windows in the evening](screenshots/windows.jpg) | ![Shops at night](screenshots/shops-night.jpg) |
+
+| The courier | A street corner at noon |
+|---|---|
+| ![The courier](screenshots/portrait.jpg) | ![A street corner at noon](screenshots/corner.jpg) |
+
+| Film camera: beside the car | Film camera: at the wheel |
+|---|---|
+| ![Film camera beside the car](screenshots/film-side.jpg) | ![Film camera at the wheel](screenshots/film-wheel.jpg) |
+
 ![Neon hotels and a wet road at night](screenshots/night.jpg)
 
 | Night drive along the beach | Boxed in by the police |
@@ -155,7 +171,7 @@ On foot, use the stick on the left to walk. Drag on the screen to look around.
 - Shop windows full of what the shop sells: bookshelves, records, flowers, fruit, cakes, shoes, glasses, washing machines, and dummies in tweed. 24 different displays with real depth behind the glass, and doors with handles, opening hours and a sign that says 營業中 (open)
 - Pavements from photographed stone, different in every block, with kerbstones, yellow tactile tiles at the crossings, gutters, drains, dirt and chewing gum. In the rain they turn dark and shine
 - Sunbeams in the haze between houses and trees, worked out from the shadow maps
-- Shadows that are sharp at your feet and grow softer the further away the thing is that casts them
+- Shadows that are sharp at your feet and grow softer the further away the thing is that casts them. The ground gets darker under cars, around shoes and next to everything that stands on it, in the sun and in the shade
 - Sunlight that bounces: bright walls and bright ground light up the shaded side of the street
 - Towers with glass balconies, rounded corners, fins, pillars and plant on the roofs
 - A beach road with pastel hotels, neon that comes on at dusk, cafe terraces under the arcades, and the sun going down over the sea

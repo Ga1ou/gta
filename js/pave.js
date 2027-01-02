@@ -17,7 +17,7 @@ function pvBlock(b,x,z){const P0=[],c=new T.Color('#fff'),n=mob?4:8;for(let k=0;
 const PVG=`float pvh(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*7.13);}float pvn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(pvh(i),pvh(i+vec2(1,0)),f.x),mix(pvh(i+vec2(0,1)),pvh(i+vec2(1,1)),f.x),f.y);}
 float pvD(vec2 p,out vec2 q){q=p-${C.toFixed(1)}*floor(p/${C.toFixed(1)}+.5);vec2 a=abs(q)-${PVB.toFixed(2)};return ${PVR.toFixed(2)}-(length(max(a,0.))+min(max(a.x,a.y),0.));}
 `;
-function paveMat(){const m=new T.MeshStandardMaterial({vertexColors:true,roughness:.9,envMapIntensity:.35});m.onBeforeCompile=s=>{Object.assign(s.uniforms,pvU,rfU);s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nuniform mat4 rm;varying vec4 vR;varying vec3 vPw,vPn;').replace('#include <project_vertex>','#include <project_vertex>\nvPw=(modelMatrix*vec4(transformed,1.)).xyz;vPn=objectNormal;vR=rm*vec4(vPw,1.);');
+function paveMat(){const m=new T.MeshStandardMaterial({vertexColors:true,roughness:.9,envMapIntensity:.35});m.defines={...m.defines,LMR:'mix(1.,.66,wet)'};m.onBeforeCompile=s=>{Object.assign(s.uniforms,pvU,rfU);s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nuniform mat4 rm;varying vec4 vR;varying vec3 vPw,vPn;').replace('#include <project_vertex>','#include <project_vertex>\nvPw=(modelMatrix*vec4(transformed,1.)).xyz;vPn=objectNormal;vR=rm*vec4(vPw,1.);');
   s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
 precision highp sampler2DArray;uniform sampler2DArray pvT;uniform vec4 pvK[21];uniform sampler2D rf;uniform float wet,on;varying vec4 vR;varying vec3 vPw,vPn;float pvRo,pvPd=0.;vec3 pvNw;
 ${PVG}

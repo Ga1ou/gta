@@ -45,7 +45,11 @@ float bncV(vec3 p,vec3 n){vec2 q=svU(p.xz+n.xz*1.9);float k=clamp((p.y-1.7)/12.3
 #if defined( RE_IndirectDiffuse )
 if(svK>0.){vec3 wq=cameraPosition-vViewPosition*mat3(viewMatrix),wm=normal*mat3(viewMatrix);float sv=mix(1.,skyV(wq,wm),svK);reflectedLight.indirectDiffuse*=mix(vec3(.29,.285,.28),vec3(1.),sv);reflectedLight.indirectSpecular*=mix(.3,1.,sv);if(bnC.r>.001)reflectedLight.indirectDiffuse+=bnC*mix(.3,1.,cldV)*bncV(wq,wm)*BRDF_Lambert(material.diffuseColor);}
 if(inK>0.){vec3 wq=cameraPosition-vViewPosition*mat3(viewMatrix),wm=normal*mat3(viewMatrix);float rv=1.;if(inG.w>0.){vec4 q=lgV(wq,wm);rv=q.a;reflectedLight.indirectDiffuse=q.rgb*inC*inK*BRDF_Lambert(material.diffuseColor);reflectedLight.indirectSpecular*=clamp(dot(q.rgb,vec3(3.4))+q.a*.35,.12,1.15);}reflectedLight.directDiffuse+=inC*inK*rv*roomL(wq,wm)*BRDF_Lambert(material.diffuseColor);}
-if(lmK>0.){vec3 wq=cameraPosition-vViewPosition*mat3(viewMatrix),wm=normal*mat3(viewMatrix);if(wq.y<9.)reflectedLight.directDiffuse+=lmC*lmK*lampsAt(wq,wm)*BRDF_Lambert(material.diffuseColor);if(wq.y<7.)reflectedLight.directDiffuse+=shopsAt(wq,wm)*lmK*.016*BRDF_Lambert(material.diffuseColor);}
+if(lmK>0.){vec3 wq=cameraPosition-vViewPosition*mat3(viewMatrix),wm=normal*mat3(viewMatrix);if(wq.y<9.)reflectedLight.directDiffuse+=lmC*lmK*lampsAt(wq,wm)
+#ifdef LMR
+*LMR
+#endif
+*BRDF_Lambert(material.diffuseColor);if(wq.y<7.)reflectedLight.directDiffuse+=shopsAt(wq,wm)*lmK*.016*BRDF_Lambert(material.diffuseColor);}
 #endif
 `;
  C.fog_pars_vertex=C.fog_pars_vertex.replace('varying float vFogDepth;','varying float vFogDepth;varying vec3 vFogV;');C.fog_vertex=C.fog_vertex.replace('vFogDepth = - mvPosition.z;','vFogDepth = - mvPosition.z;vFogV=mvPosition.xyz;');

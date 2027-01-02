@@ -63,7 +63,7 @@ Cut to length and levelled; nothing else was changed.
 
 ### Voices
 
-All lines are spoken by [Kokoro-82M v1.1-zh](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh) (Apache 2.0), run with [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) (Apache 2.0) before the game was built. No real person was recorded or imitated.
+All lines are spoken by [Kokoro-82M v1.1-zh](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh) (Apache 2.0) before the game was built. The text is prepared by [misaki](https://github.com/hexgrad/misaki) (Apache 2.0), and pace, pauses, melody and loudness were set line by line for each character and mood. No real person was recorded or imitated.
 
 ### Recordings
 

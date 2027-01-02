@@ -1,15 +1,15 @@
 // ---------- Light shared by every material ----------
 // Three shadow maps (near, middle, far), how much sky each spot in the streets can see, and haze that glows towards the sun.
 // The engine's own shader blocks are changed before the first material is made, so everything in the world follows the same rules.
-const GLU={svT:{value:null},svK:{value:0},svS:{value:1},bnC:{value:new T.Color(0,0,0)},clK:{value:0},sdW:{value:new T.Vector3(0,1,0)},sunC:{value:new T.Color(0,0,0)},hz:{value:.0010},lmK:{value:0},lmC:{value:new T.Color("#ffc888")},inK:{value:0},inC:{value:new T.Color("#fff")},inL:{value:[...Array(6)].map(()=>new T.Vector3)},inG:{value:new T.Vector4(0,0,1,0)},inN:{value:new T.Vector4(1,1,1,1)}};
-{const C=T.ShaderChunk,A=C.lights_fragment_begin,a=A.indexOf('#if ( NUM_DIR_LIGHTS > 0 ) && defined( RE_Direct )'),b=A.indexOf('#if ( NUM_RECT_AREA_LIGHTS > 0 )'),S=i=>`getShadow(directionalShadowMap[${i}],directionalLightShadows[${i}].shadowMapSize,directionalLightShadows[${i}].shadowBias,directionalLightShadows[${i}].shadowRadius,vDirectionalShadowCoord[${i}])`,Q=i=>`(1.-smoothstep(.84,.97,max(abs(vDirectionalShadowCoord[${i}].x*2.-1.),abs(vDirectionalShadowCoord[${i}].y*2.-1.))))`;
+const GLU={pcQ:{value:mob?0:1},svT:{value:null},svK:{value:0},svS:{value:1},bnC:{value:new T.Color(0,0,0)},clK:{value:0},sdW:{value:new T.Vector3(0,1,0)},sunC:{value:new T.Color(0,0,0)},hz:{value:.0010},lmK:{value:0},lmC:{value:new T.Color("#ffc888")},inK:{value:0},inC:{value:new T.Color("#fff")},inL:{value:[...Array(6)].map(()=>new T.Vector3)},inG:{value:new T.Vector4(0,0,1,0)},inN:{value:new T.Vector4(1,1,1,1)}};
+{const C=T.ShaderChunk,A=C.lights_fragment_begin,a=A.indexOf('#if ( NUM_DIR_LIGHTS > 0 ) && defined( RE_Direct )'),b=A.indexOf('#if ( NUM_RECT_AREA_LIGHTS > 0 )'),S=i=>`getShadow(directionalShadowMap[${i}],directionalLightShadows[${i}].shadowMapSize,directionalLightShadows[${i}].shadowBias,directionalLightShadows[${i}].shadowRadius,vDirectionalShadowCoord[${i}])`,F=(i,k)=>mob?S(i):`sunSoft(directionalShadowMap[${i}],directionalLightShadows[${i}].shadowMapSize.x,directionalLightShadows[${i}].shadowBias,vDirectionalShadowCoord[${i}].xyz,${k})`,Q=i=>`(1.-smoothstep(.84,.97,max(abs(vDirectionalShadowCoord[${i}].x*2.-1.),abs(vDirectionalShadowCoord[${i}].y*2.-1.))))`;
  // One sun, several shadow maps: the sharpest one that covers the spot is used, with a soft hand-over
  C.lights_fragment_begin=A.slice(0,a)+`#if ( NUM_DIR_LIGHTS > 0 ) && defined( RE_Direct )
 {DirectionalLight dl0=directionalLights[0];getDirectionalLightInfo(dl0,directLight);
 #if defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS > 0
 if(receiveShadow&&directLight.visible){float s=1.;
 #if NUM_DIR_LIGHT_SHADOWS > 2
-float e0=${Q(0)},e1=${Q(1)};if(e0>0.)s=${S(0)};if(e0<1.){float s1=1.;if(e1>0.)s1=${S(1)};if(e1<1.)s1=mix(${S(2)},s1,e1);s=mix(s1,s,e0);}
+float e0=${Q(0)},e1=${Q(1)};if(e0>0.)s=${F(0,'.02,419.,.3')};if(e0<1.){float s1=1.;if(e1>0.)s1=${F(1,'.00543478,419.,.42')};if(e1<1.)s1=mix(${S(2)},s1,e1);s=mix(s1,s,e0);}
 #elif NUM_DIR_LIGHT_SHADOWS > 1
 float e0=${Q(0)};if(e0>0.)s=${S(0)};if(e0<1.)s=mix(${S(1)},s,e0);
 #else
@@ -55,6 +55,15 @@ if(lmK>0.){vec3 wq=cameraPosition-vViewPosition*mat3(viewMatrix),wm=normal*mat3(
  C.fog_pars_vertex=C.fog_pars_vertex.replace('varying float vFogDepth;','varying float vFogDepth;varying vec3 vFogV;');C.fog_vertex=C.fog_vertex.replace('vFogDepth = - mvPosition.z;','vFogDepth = - mvPosition.z;vFogV=mvPosition.xyz;');
  C.fog_pars_fragment=C.fog_pars_fragment.replace('varying float vFogDepth;','varying float vFogDepth;varying vec3 vFogV;uniform vec3 sdW,sunC,hwC;uniform float hz;');
  C.fog_fragment=C.fog_fragment.replace('gl_FragColor.rgb = mix( gl_FragColor.rgb, fogColor, fogFactor );','{vec3 fv=normalize(vFogV)*mat3(viewMatrix);float sa=max(dot(fv,sdW),0.),lf=length(vFogV),h1=(1.-exp(-lf*hz*exp(-max(cameraPosition.y+fv.y*lf*.5,0.)*.011)));fogFactor=max(fogFactor,h1);float sh=dot(normalize(fv.xz+1e-4),normalize(sdW.xz+1e-4))*.5+.5;gl_FragColor.rgb=mix(gl_FragColor.rgb,mix(hwC,fogColor,sh*sh*(3.-2.*sh))*.92+sunC*(pow(sa,5.)*.1+pow(sa,28.)*.24),fogFactor);}');
+ // The sun is a disc, not a point: a shadow is sharp where it begins and grows softer with the distance to what casts it.
+ // um: map units per metre, zm: metres per unit of depth, rs: widest blur in metres. First look how far away the thing is, then filter as wide as that calls for
+ if(!mob)C.shadowmap_pars_fragment=C.shadowmap_pars_fragment.replace('float texture2DCompare(',`uniform float pcQ;
+float sunSoft(sampler2D m,float sz,float bias,vec3 c,float um,float zm,float rs){float z=c.z+bias;if(z>1.)return 1.;
+float a=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))*6.2831853,n=0.,b=0.,zb=z-rs*.2/zm,r=1.5/(sz*um),s=0.;vec2 v=vec2(cos(a),sin(a));int n1=int(pcQ*12.),n2=int(8.+pcQ*12.);
+for(int i=0;i<n1;i++){v=vec2(-.7373688*v.x-.6754903*v.y,.6754903*v.x-.7373688*v.y);float d=unpackRGBAToDepth(texture2DLodEXT(m,c.xy+v*((float(i)+.5)/12.*rs*um),0.));if(d<zb){b+=d;n+=1.;}}
+if(n1>0){if(n<.5)return 1.;r=clamp((z-b/n)*zm*.0085,.8/(sz*um),rs);if(n>11.5&&r>rs*.6)return 0.;}z-=r*.9/zm;
+for(int i=0;i<n2;i++){v=vec2(-.7373688*v.x-.6754903*v.y,.6754903*v.x-.7373688*v.y);s+=step(z,unpackRGBAToDepth(texture2DLodEXT(m,c.xy+v*(sqrt((float(i)+.5)/float(n2))*r*um),0.)));}return s/float(n2);}
+float texture2DCompare(`);
  const base=q=>{Object.assign(q.uniforms,GLU)},P0=T.Material.prototype;
  Object.defineProperty(P0,'onBeforeCompile',{configurable:true,get(){const f=this._obc,m=this;return f?(q,r)=>{base(q);f.call(m,q,r)}:base},set(f){this._obc=f}});P0.customProgramCacheKey=function(){return this._obc?this._obc.toString():''}}
 

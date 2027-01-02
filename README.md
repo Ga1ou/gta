@@ -95,7 +95,7 @@ To run your own copy, download the repository and serve the folder with any web 
 | `N` | Change radio station |
 | `H` | Horn |
 | `R` | Put the car back on the road |
-| `M` or `P` | Map, pause, leave a race, switch blood and voices on or off |
+| `M` or `P` | Map, pause, leave a race, switch blood and voices on or off, fix the picture quality |
 | `Space`, `Enter` or a click during a scene | Skip it |
 
 In a helicopter, `Space` climbs, `Shift` descends and `W A S D` flies. In a boat, `W` and `S` are the throttle and `A` and `D` steer.
@@ -151,6 +151,7 @@ On foot, use the stick on the left to walk. Drag on the screen to look around.
 - Streets you can look at up close: brick and plaster houses with porches, chimneys, tiled roofs and gardens, shop fronts with awnings, roller shutters, fire escapes and air conditioners, utility poles with wires, and vending machines that light up at night
 - Pavements from photographed stone, different in every block, with kerbstones, yellow tactile tiles at the crossings, gutters, drains, dirt and chewing gum. In the rain they turn dark and shine
 - Sunbeams in the haze between houses and trees, worked out from the shadow maps
+- Shadows that are sharp at your feet and grow softer the further away the thing is that casts them
 - Sunlight that bounces: bright walls and bright ground light up the shaded side of the street
 - Towers with glass balconies, rounded corners, fins, pillars and plant on the roofs
 - A beach road with pastel hotels, neon that comes on at dusk, cafe terraces under the arcades, and the sun going down over the sea
@@ -163,6 +164,7 @@ On foot, use the stick on the left to walk. Drag on the screen to look around.
 - Ten shops you can walk into, marked on the map: noodles that heal you, ammunition and a bulletproof vest, five outfits to try on in front of a mirror, coffee and scratch cards. They are furnished with photo-scanned tables, stools, lamps and tools, and lit like real rooms, with soft shadows and light that comes back from the walls. What you see through the glass is the real shop
 - Point a gun at the person behind the counter and they empty the till. Then the alarm goes off, and the longer you stay, the more police wait outside
 - Scooters lean into bends, and their riders put a foot on the ground when they stop
+- Pigeons that peck on the squares and take off when you, a car or a shot comes too near, leaves and newspapers that tumble in the wind of passing cars, and steam from the drains at night
 - People wait at the lights, press on over the zebra stripes when it is their turn, and drivers stop for them. About 300 are around near you, each with a walk of their own: nine gaits, from a stroll to a hurry. They text, make calls, film, stretch and look around
 - Traffic that obeys the lights, and a street full of things you can knock over: benches, post boxes, parking meters, menu boards, cafe tables with cups on them, garden fences, potted plants, rubbish bins, vending machines, bus shelters with people waiting, and hydrants that burst
 - Volumetric clouds that drift with the wind, turn orange in the evening, are mirrored in the sea and throw moving shadows on the city. Mountains with lit houses on the other side of the bay
@@ -212,9 +214,9 @@ Violence with guns, knives, a bat and explosions, and blood. Not suitable for yo
 - The light in every shop is worked out once on a grid of 17 cm cells, next to the running game in a web worker: how much of the lamps each cell sees, and what walls, floor and shelves send back, for six directions
 - Windows are recessed into the walls in the pixel shader, with real depth, side faces and sun shadows
 - Hand-written shaders for per-object motion blur, bloom, ambient occlusion, depth of field, colour grading, the road mirror, rain on the windscreen and the 3D rooms behind every window
-- Sound is mixed live with Web Audio: position, distance, Doppler shift, walls and echo for every source. The spoken lines were recorded beforehand with an open speech model, [Kokoro](https://github.com/hexgrad/kokoro)
-- About 14 MB to start. Sounds and voices (10 MB) load while you read the title screen. On a computer, another 20 MB of sharper people, house fronts, street objects and shop furniture loads during play. Songs are streamed
-- Effects and resolution drop automatically when the graphics card cannot keep up
+- Sound is mixed live with Web Audio: position, distance, Doppler shift, walls and echo for every source. The 503 spoken lines were made beforehand with an open speech model, [Kokoro](https://github.com/hexgrad/kokoro), with pace, melody and loudness set line by line
+- About 14 MB to start. Sounds and voices (13 MB) load while you read the title screen. On a computer, another 20 MB of sharper people, house fronts, street objects and shop furniture loads during play. Songs are streamed
+- Effects and resolution adapt to the machine, one step at a time, judged by pictures that arrive late. The pause menu can fix them at the best level
 
 ## Known limitations
 

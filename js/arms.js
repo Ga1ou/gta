@@ -58,6 +58,7 @@ function gunPose(B,s,st,o,dt){const W=WPN[o.wp],two=W.l,al=st.al=lerp(st.al??(o.
   if(!two||rl>.01&&!W.sh){reach(B,s,st,0,L.x,L.y,L.z,1);for(const j of SUB[9])qmul(gQ4,0,gK,j*4,s,j*4)}
   if(two&&(rl<.99||W.sh)){// The left hand lies under the barrel; if the arm is too short it slides back along the gun
     gK.set(s);aJ[0]=st.p[0];aJ[1]=st.p[1];aJ[2]=st.p[2];fk(B,s,aJ);bA.setFromMatrixColumn(gN,2);const u=B.off,len=hypot(u[24],u[25],u[26])+hypot(u[27],u[28],u[29])+.05;let z=two[0]-(o.bk||0)*.075;if(W.sh&&rl>.01)z=lerp(z,.47+(o.rz||0),rl);for(let n=0;n<8;n++){bH.set(0,two[1],z).applyMatrix4(gN);if(hypot(bH.x-aJ[21],bH.y-aJ[22],bH.z-aJ[23])<len||z<.14)break;z-=.02}
+    if(W.sh&&o.ru>0){/* a new rocket comes from the belt */const f=ss(0,.13,o.ru)*(1-ss(.24,.41,o.ru));bH.lerp(bH3.set(aJ[42]+.13,aJ[43]+.02,aJ[44]-.05),f)}
     bH2.setFromMatrixColumn(gN,0).multiplyScalar(-1).addScaledVector(bH3.setFromMatrixColumn(gN,1),GT[0]);bH.addScaledVector(bH2,-GT[3]);armGrip(B,s,0,bH,bA,GT[1],two[2]+GT[2],GT3,bH2);{const w=W.sh?fr:rl;if(w>.01)for(const j of SUB[7])qlerp(s,j*4,gK,j*4,w,s,j*4)}}}
 // ---------- Riding ----------
 // Scooters and jet skis: forward on the seat, feet on the floor board, both hands on the bars. A scooter that stands still needs a foot on the ground

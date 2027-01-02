@@ -110,8 +110,8 @@ To run your own copy, download the repository and serve the folder with any web 
 | Mouse | Look around |
 | Left click or `J` | Punch, slash, swing, shoot |
 | Right click or `E` | Aim, or block with fists, a knife or the bat. A block at the last moment parries |
-| `1` to `8`, `Q` or the mouse wheel | Fists, knife, pistol, rifle, shotgun, bat, sniper rifle, hand grenades |
-| `G` | Throw a hand grenade, whatever you are holding. Hold right click with the grenades in hand to see where one will land |
+| `1` to `0`, `Q` or the mouse wheel | Fists, knife, pistol, rifle, shotgun, bat, sniper rifle, hand grenades, petrol bombs, rocket launcher |
+| `G` | Throw a hand grenade, whatever you are holding. Hold right click with grenades or petrol bombs in hand to see where one will land: it goes where you look |
 | Hold `Tab` | Weapon wheel, with time slowed down |
 | `T` | Reload |
 | `C` | Change camera. In a car: close, far, driver's seat, bonnet, film camera. On foot: behind you or through your own eyes |
@@ -163,7 +163,9 @@ On foot, use the stick on the left to walk. Drag on the screen to look around.
 
 **Fighting**
 
-- Fists, a knife, a nail bat, a pistol, a rifle, a pump shotgun, a sniper rifle and hand grenades, with combos, blocking, parries, side steps and combat rolls
+- Fists, a knife, a nail bat, a pistol, a rifle, a pump shotgun, a sniper rifle, hand grenades, petrol bombs and a rocket launcher, with combos, blocking, parries, side steps and combat rolls
+- A petrol bomb leaves a burning puddle. Fire clings to people, walls and cars. Whoever is alight runs without knowing where to, beats at the flames, sets others on fire, then sinks to the knees and lies there, charred and smoking. If it is you: roll, or jump into the water
+- The launcher lies on your shoulder and blows dust out of its back. One rocket is enough for a car or the police helicopter, and the next one is pushed in from the front
 - Guns are held properly with both hands, by you and by everybody else. Slides, bolts and pumps move, and magazines come out when you reload
 - First person on foot: aim along the sights, feel the kick, look down at your own feet. The sniper rifle has a scope you zoom with the mouse wheel
 - Finishing blows on somebody who is dazed, and stamping on somebody who is down
@@ -232,7 +234,7 @@ On foot, use the stick on the left to walk. Drag on the screen to look around.
 
 ## Content note
 
-Violence with guns, knives, a bat and explosions, and blood. Not suitable for young children. To turn the blood off, open the pause menu and press 血：開 so that it reads 血：關. All people and places are fictional.
+Violence with guns, knives, a bat, fire and explosions, and blood. Not suitable for young children. To turn the blood off, open the pause menu and press 血：開 so that it reads 血：關. All people and places are fictional.
 
 ## Tech
 
@@ -242,7 +244,8 @@ Violence with guns, knives, a bat and explosions, and blood. Not suitable for yo
 - The racing line is computed from the shape of the track, together with how fast every metre can be taken
 - People blend about 105 motion clips on the CPU and are skinned on the GPU, with one draw call per model and detail level. Eyelids, jaw, mouth, brows and eyes move in the vertex shader. Falls are simulated with Verlet integration
 - Parked cars, street furniture, trees and crowds are drawn in batches with a level of detail chosen every frame
-- Wounds are stored on the body itself, so they move with the skin and clothes
+- Flames and explosions come from a 3D flow simulation written for this game: hot gas that rises, pulls in air, curls up, cools down and turns into soot. The game plays the pictures on cards that face the camera
+- Wounds and burns are stored on the body itself, so they move with the skin and clothes
 - The light in every shop is worked out once on a grid of 17 cm cells, next to the running game in a web worker: how much of the lamps each cell sees, and what walls, floor and shelves send back, for six directions
 - Windows are recessed into the walls in the pixel shader, with real depth, side faces and sun shadows
 - Hand-written shaders for per-object motion blur, bloom, ambient occlusion, depth of field, colour grading, the road mirror, rain on the windscreen and the 3D rooms behind every window

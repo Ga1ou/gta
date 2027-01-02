@@ -1,7 +1,7 @@
 // ---------- Two hands on one thing ----------
 // Puts both hands on a bat and swings it: chest turn, then two-bone arms to the handle, then the wrists
 // Keys: time, handle x y z from the middle of the shoulders, bat direction x y z, chest turn, lean
-const BATK={thr:[[0,-.25,-.55,.06,-.1,.3,.9,0,0],[.27,-.36,.12,-.17,-.1,.7,-.6,-.75,-.12],[.4,-.27,.33,.02,0,.95,.1,-.25,0],[.5,-.13,.3,.4,.05,.5,.85,.3,.16],[.66,.08,-.14,.42,.2,-.4,.9,.55,.28],[1,-.25,-.55,.06,-.1,.3,.9,0,0]],rest:[[0,-.27,-.16,.12,-.1,.62,-.78,0,0]],ready:[[0,-.2,-.09,.21,-.3,.86,-.4,-.42,.05]],guard:[[0,-.2,.06,.33,.9,.42,.1,-.08,-.04]],
+const BATK={molo:[[0,-.235,-.2,.27,.06,.985,.16,0,0]],thr:[[0,-.25,-.55,.06,-.1,.3,.9,0,0],[.27,-.36,.12,-.17,-.1,.7,-.6,-.75,-.12],[.4,-.27,.33,.02,0,.95,.1,-.25,0],[.5,-.13,.3,.4,.05,.5,.85,.3,.16],[.66,.08,-.14,.42,.2,-.4,.9,.55,.28],[1,-.25,-.55,.06,-.1,.3,.9,0,0]],rest:[[0,-.27,-.16,.12,-.1,.62,-.78,0,0]],ready:[[0,-.2,-.09,.21,-.3,.86,-.4,-.42,.05]],guard:[[0,-.2,.06,.33,.9,.42,.1,-.08,-.04]],
  side:[[0,-.2,-.09,.21,-.3,.86,-.4,-.42,.05],[.26,-.32,-.02,.02,-.25,.5,-.83,-.85,.02],[.42,-.25,-.08,.32,-.93,.1,.36,-.32,.12],[.5,.02,-.06,.47,-.12,.2,.97,.2,.17],[.6,.3,-.02,.32,.86,.28,.42,.72,.14],[.72,.34,.05,.12,.72,.5,-.48,.9,.05],[1,-.2,-.09,.21,-.3,.86,-.4,-.42,.05]],
  back:[[0,-.2,-.09,.21,-.3,.86,-.4,-.42,.05],[.28,.34,.04,.1,.6,.5,-.62,.85,.03],[.43,.28,-.05,.34,.95,.08,.3,.4,.12],[.5,.02,-.06,.47,.14,.12,.98,-.05,.17],[.6,-.3,-.02,.34,-.88,.25,.4,-.55,.14],[.74,-.34,.02,.14,-.75,.5,-.42,-.72,.05],[1,-.2,-.09,.21,-.3,.86,-.4,-.42,.05]],
  over:[[0,-.2,-.09,.21,-.3,.86,-.4,-.42,.05],[.3,-.08,.3,.02,-.05,.25,-.97,-.3,-.2],[.4,-.04,.33,.2,-.02,.95,-.2,-.12,-.1],[.5,0,.02,.5,0,.18,.98,.06,.28],[.62,.02,-.32,.42,.05,-.62,.78,.12,.5],[.78,.02,-.34,.34,.05,-.6,.79,.08,.4],[1,-.2,-.09,.21,-.3,.86,-.4,-.42,.05]],
@@ -21,16 +21,19 @@ function armGrip(B,s,side,H,A,tilt,rad=0,cl=rad?[.72,.95]:[1.15,1.45],to){const 
   subQ(s,h);
   // Fingers close around the handle
   const g=side?24:22,a=side?1:-1;for(const j of[g,g+1]){aR.set(B.R0[j*4],B.R0[j*4+1],B.R0[j*4+2],B.R0[j*4+3]).premultiply(aT);s[j*4]=aR.x;s[j*4+1]=aR.y;s[j*4+2]=aR.z;s[j*4+3]=aR.w}for(const[j,w]of[[g,cl[0]],[g+1,cl[1]]]){const k=sin(a*w/2);aq[0]=aZ.x*k;aq[1]=aZ.y*k;aq[2]=aZ.z*k;aq[3]=cos(w/2);subQ(s,j)}}
-const GT=[.12,.3,.01,.022],GT3=[.9,1.15],bH3=new T.Vector3,bA=new T.Vector3,bH=new T.Vector3,bH2=new T.Vector3;
+const BOTG=[.78,1.02],GT=[.12,.3,.01,.022],GT3=[.9,1.15],bH3=new T.Vector3,bA=new T.Vector3,bH=new T.Vector3,bH2=new T.Vector3;
 /* bat: {k: name in BATK, t: 0..1, one: only the right hand} */
 function batPose(B,s,st,b,dt){batKey(BATK[b.k],b.t||0);const c=st.bk||(st.bk=bK.slice()),r=1-exp(-(b.t?46:b.k=='guard'?20:11)*dt);for(let i=0;i<8;i++)c[i]=lerp(c[i],bK[i],r);const tw=c[6],ln=c[7];if(!b.one||abs(tw)>.01){rotSub(s,1,ln*.4,tw*.36,0);rotSub(s,2,ln*.35,tw*.34,0);rotSub(s,3,ln*.25,tw*.3,0);rotSub(s,5,-ln*.5,-tw*.86,0)}
-  aJ[0]=st.p[0];aJ[1]=st.p[1];aJ[2]=st.p[2];fk(B,s,aJ);const k=B.P0[16]/BODY[0].P0[16];bH.set((aJ[21]+aJ[33])/2+c[0]*k,(aJ[22]+aJ[34])/2+c[1]*k,(aJ[23]+aJ[35])/2+c[2]*k);bA.set(c[3],c[4],c[5]).normalize();armGrip(B,s,1,bH,bA,.72);if(!b.one){bH2.copy(bH).addScaledVector(bA,-.098);armGrip(B,s,0,bH2,bA,.5)}}
+  aJ[0]=st.p[0];aJ[1]=st.p[1];aJ[2]=st.p[2];fk(B,s,aJ);const k=B.P0[16]/BODY[0].P0[16];bH.set((aJ[21]+aJ[33])/2+c[0]*k,(aJ[22]+aJ[34])/2+c[1]*k,(aJ[23]+aJ[35])/2+c[2]*k);bA.set(c[3],c[4],c[5]).normalize();if(b.rad)armGrip(B,s,1,bH,bA,.06,b.rad,BOTG);else armGrip(B,s,1,bH,bA,.72);if(!b.one){bH2.copy(bH).addScaledVector(bA,-.098);armGrip(B,s,0,bH2,bA,.5)}}
+// Somebody on fire beats about with both arms. t: for how long, k: how much strength is left, s: a number of their own
+const flO={t:0,k:1,s:0},flD=new T.Vector3;function flailPose(B,s,st,f){const t=f.t+f.s*1.7,k=f.k;rotSub(s,1,.16*k*sin(t*4.3),.2*k*sin(t*5.2),0);rotSub(s,2,.1-.25*k+.14*k*sin(t*5.7),.32*k*sin(t*6.6+1),.12*k*sin(t*4.9));rotSub(s,5,-.25*k+.3*k*sin(t*7.1),.4*k*sin(t*5.9),0);aJ[0]=st.p[0];aJ[1]=st.p[1];aJ[2]=st.p[2];fk(B,s,aJ);
+  for(const[u,x,o]of[[7,1,0],[11,-1,2.3]]){const a=t*(10.4+o*.5)+o;flD.set(x*(.6+.4*sin(a*.47)),lerp(-.75,.3,k)+.72*k*sin(a),.35+.5*k*cos(a*.83+o)).normalize();pointBone(B,s,u,u+1,flD);flD.set(x*(.1+.55*sin(a*.71+1)),lerp(-.2,.7,k)+.55*k*sin(a+.9),.45+.5*k*cos(a*.93)).normalize();pointBone(B,s,u+1,u+2,flD)}}
 // What the bat is doing: a swing, a block, ready, or resting on the shoulder
-const thrO={k:'thr',t:0,one:1},batO={k:'rest',t:0,one:1},batState=(a,g,hot)=>{const m=a&&a.m;if(m&&m.bat){batO.k=m.bat;batO.t=min(1,a.t/a.d);batO.one=0}else{batO.k=g?'guard':hot?'ready':'rest';batO.t=0;batO.one=g||hot?0:1}return batO};
+const thrO={k:'thr',t:0,one:1},moloO={k:'molo',t:0,one:1,rad:.031},batO={k:'rest',t:0,one:1},batState=(a,g,hot)=>{const m=a&&a.m;if(m&&m.bat){batO.k=m.bat;batO.t=min(1,a.t/a.d);batO.one=0}else{batO.k=g?'guard':hot?'ready':'rest';batO.t=0;batO.one=g||hot?0:1}return batO};
 // ---------- A gun in first person ----------
 // The gun hangs in front of the eyes (hip, sights, running, reloading, a wall ahead) and both hands go with it,
 // exactly as far apart as in the recorded pose, so reloading still looks right
-const VM={2:{h:[.098,-.136,.43],a:[0,-.0728,.42],k:1.1},3:{h:[.085,-.172,.27],a:[0,-.15,.18],k:.42},4:{h:[.088,-.135,.22],a:[0,-.0715,.18],k:2.1},6:{h:[.088,-.15,.26],a:[0,-.105,.2],k:2.6}},FG={k:0,v:0,y:0,p:0,sx:0,sy:0,run:0,wall:0,wT:0,up:1,w:-1,r:0,hot:0},gG=new T.Matrix4,gL=new T.Matrix4,gN=new T.Matrix4,gE=new T.Euler,gP=new T.Vector3,gS=new T.Vector3(1,1,1),gQ=new T.Quaternion,gQ4=new Float32Array(4),gK=new Float32Array(104),gR=new T.Vector3;
+const VM={2:{h:[.098,-.136,.43],a:[0,-.0728,.42],k:1.1},3:{h:[.085,-.172,.27],a:[0,-.15,.18],k:.42},4:{h:[.088,-.135,.22],a:[0,-.0715,.18],k:2.1},6:{h:[.088,-.15,.26],a:[0,-.105,.2],k:2.6},9:{h:[.135,-.215,.3],a:[.075,-.2,.27],k:3}},FG={k:0,v:0,y:0,p:0,sx:0,sy:0,run:0,wall:0,wT:0,up:1,w:-1,r:0,hot:0},gG=new T.Matrix4,gL=new T.Matrix4,gN=new T.Matrix4,gE=new T.Euler,gP=new T.Vector3,gS=new T.Vector3(1,1,1),gQ=new T.Quaternion,gQ4=new Float32Array(4),gK=new Float32Array(104),gR=new T.Vector3;
 // Where the gun should be, in the space of the body (hm)
 function fpGun(dt,hm){const v=VM[P.w],w=ARMS[P.w],q=FG;if(!v)return null;
   if(q.w!=P.w){q.w=P.w;q.up=0}q.up=min(1,q.up+dt*3.6);q.v+=(-260*q.k-21*q.v)*dt;q.k+=q.v*dt;q.hot=max(0,q.hot-dt);
@@ -43,19 +46,19 @@ function fpGun(dt,hm){const v=VM[P.w],w=ARMS[P.w],q=FG;if(!v)return null;
   gE.set(-q.k*.11-(w.two?.1:.2)*q.r+.34*r-.72*W+.5*up+q.sy*1.1*f,(.022*(1-a)+.72*r-q.sx*1.5*f+.12*q.r),-.42*q.r*(w.two?1:.8)+.16*r+sin(ph)*.012*b+.1*W,'YXZ');
   gQ.setFromEuler(gE);gL.compose(gR.set(0,0,0),gQ,gS);gG.makeRotationY(PI).setPosition(gP).multiply(gL);cam.updateMatrixWorld();gG.premultiply(cam.matrixWorld);return gG.premultiply(gN.copy(hm).invert())}
 // Everybody who carries a gun holds it here. o.wp: which one, o.al: 1 when it points where the body looks, o.gun: an exact place (first person), o.rl: reloading
-function gunPose(B,s,st,o,dt){const W=WPN[o.wp],two=W.l,al=st.al=lerp(st.al??(o.al||0),o.gun?1:o.al||0,1-exp(-13*dt)),rl=st.rl=lerp(st.rl||0,o.rl||0,1-exp(-15*dt)),g=gP;if(!two&&!o.gun)return;
+function gunPose(B,s,st,o,dt){const W=WPN[o.wp],two=W.l,al=st.al=lerp(st.al??(o.al||0),o.gun?1:o.al||0,1-exp(-13*dt)),rl=st.rl=lerp(st.rl||0,o.rl||0,1-exp(-(W.sh?7:15)*dt)),fr=W.sh&&!o.gun?(1-al)*(1-rl):0,g=gP;if(!two&&!o.gun)return;
   // Left shoulder forward, face to the front
   if(two&&al>.01){const a=-.46*al;rotSub(s,2,0,a*.5,0);rotSub(s,3,0,a*.5,0);rotSub(s,4,0,-a*.4,0);rotSub(s,5,o.gun?0:.13*al,-a*.6,o.gun?0:-.13*al)}
   aJ[0]=st.p[0];aJ[1]=st.p[1];aJ[2]=st.p[2];fk(B,s,aJ);const h=B.hand;qmul(s,52,B.inv,52,r4,0);qrot(r4,0,h[1],h[4],h[7],r3,0);aY.set(r3[0],r3[1],r3[2]).normalize();qrot(r4,0,h[2],h[5],h[8],r3,0);aZ.set(r3[0],r3[1],r3[2]).normalize();aX.crossVectors(aZ,aY).normalize();aZ.crossVectors(aY,aX).normalize();
   gL.makeBasis(aX,aZ,aY).setPosition(aJ[39]+aY.x*.075+aZ.x*.012,aJ[40]+aY.y*.075+aZ.y*.012,aJ[41]+aY.z*.075+aZ.z*.012);
   if(o.gun)gG.copy(o.gun);else{// Stock to the shoulder and the barrel where the eyes point, or carried low across the body
-    const p=st.pitch,cp=cos(p),sp=-sin(p),k=.36;gR.set((aJ[21]+aJ[33])/2-.075,(aJ[22]+aJ[34])/2-.285,(aJ[23]+aJ[35])/2+.235);gQ.setFromEuler(gE.set(.5,.62,-.28,'YXZ'));g.set(lerp(aJ[33],aJ[21],k),lerp(aJ[34],aJ[22],k)+.008+sp*W.b,lerp(aJ[35],aJ[23],k)+.02+cp*W.b);gG.compose(gR.lerp(g,al),gQ.slerp(aQ.setFromEuler(gE.set(p,0,0,'YXZ')),al),gS)}
+    const p=W.sh?lerp(-.34,st.pitch,al)*(1-rl)+.3*rl:st.pitch,cp=cos(p),sp=-sin(p),k=W.sk??.36;gR.set((aJ[21]+aJ[33])/2-.075,(aJ[22]+aJ[34])/2-.285,(aJ[23]+aJ[35])/2+.235);gQ.setFromEuler(gE.set(.5,.62,-.28,'YXZ'));g.set(lerp(aJ[33],aJ[21],k),lerp(aJ[34],aJ[22],k)+.008+sp*W.b,lerp(aJ[35],aJ[23],k)+.02+cp*W.b);if(W.sh){g.y-=.15*rl;g.z-=.05*rl;gG.compose(g,gQ.setFromEuler(gE.set(p,.1*(1-al)+.3*rl,0,'YXZ')),gS)}else gG.compose(gR.lerp(g,al),gQ.slerp(aQ.setFromEuler(gE.set(p,0,0,'YXZ')),al),gS)}
   gN.copy(gG);gL.invert().premultiply(gG);gQ.setFromRotationMatrix(gL);gQ4[0]=gQ.x;gQ4[1]=gQ.y;gQ4[2]=gQ.z;gQ4[3]=gQ.w;gK.set(s);const R=gP.set(aJ[39],aJ[40],aJ[41]).applyMatrix4(gL),L=gR.set(aJ[27],aJ[28],aJ[29]).applyMatrix4(gL);
   reach(B,s,st,1,R.x,R.y,R.z,1);for(const j of SUB[13])qmul(gQ4,0,gK,j*4,s,j*4);
-  if(!two||rl>.01){reach(B,s,st,0,L.x,L.y,L.z,1);for(const j of SUB[9])qmul(gQ4,0,gK,j*4,s,j*4)}
-  if(two&&rl<.99){// The left hand lies under the barrel; if the arm is too short it slides back along the gun
-    gK.set(s);aJ[0]=st.p[0];aJ[1]=st.p[1];aJ[2]=st.p[2];fk(B,s,aJ);bA.setFromMatrixColumn(gN,2);const u=B.off,len=hypot(u[24],u[25],u[26])+hypot(u[27],u[28],u[29])+.05;let z=two[0]-(o.bk||0)*.075;for(let n=0;n<8;n++){bH.set(0,two[1],z).applyMatrix4(gN);if(hypot(bH.x-aJ[21],bH.y-aJ[22],bH.z-aJ[23])<len||z<.14)break;z-=.02}
-    bH2.setFromMatrixColumn(gN,0).multiplyScalar(-1).addScaledVector(bH3.setFromMatrixColumn(gN,1),GT[0]);bH.addScaledVector(bH2,-GT[3]);armGrip(B,s,0,bH,bA,GT[1],two[2]+GT[2],GT3,bH2);if(rl>.01)for(const j of SUB[7])qlerp(s,j*4,gK,j*4,rl,s,j*4)}}
+  if(!two||rl>.01&&!W.sh){reach(B,s,st,0,L.x,L.y,L.z,1);for(const j of SUB[9])qmul(gQ4,0,gK,j*4,s,j*4)}
+  if(two&&(rl<.99||W.sh)){// The left hand lies under the barrel; if the arm is too short it slides back along the gun
+    gK.set(s);aJ[0]=st.p[0];aJ[1]=st.p[1];aJ[2]=st.p[2];fk(B,s,aJ);bA.setFromMatrixColumn(gN,2);const u=B.off,len=hypot(u[24],u[25],u[26])+hypot(u[27],u[28],u[29])+.05;let z=two[0]-(o.bk||0)*.075;if(W.sh&&rl>.01)z=lerp(z,.47+(o.rz||0),rl);for(let n=0;n<8;n++){bH.set(0,two[1],z).applyMatrix4(gN);if(hypot(bH.x-aJ[21],bH.y-aJ[22],bH.z-aJ[23])<len||z<.14)break;z-=.02}
+    bH2.setFromMatrixColumn(gN,0).multiplyScalar(-1).addScaledVector(bH3.setFromMatrixColumn(gN,1),GT[0]);bH.addScaledVector(bH2,-GT[3]);armGrip(B,s,0,bH,bA,GT[1],two[2]+GT[2],GT3,bH2);{const w=W.sh?fr:rl;if(w>.01)for(const j of SUB[7])qlerp(s,j*4,gK,j*4,w,s,j*4)}}}
 // ---------- Riding ----------
 // Scooters and jet skis: forward on the seat, feet on the floor board, both hands on the bars. A scooter that stands still needs a foot on the ground
 const rdK=new Float32Array(8),rdH=new T.Vector3,rdC=[1.05,1.5];

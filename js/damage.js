@@ -147,7 +147,7 @@ function damStep(dt){looseStep(dt);for(const c of cars){if(c.heli)continue;const
       // Leaks
       if(hp<62||D.acc[HOOD]>14&&engZ(c)>0){D.drip+=dt*(.35+v*.12);if(D.drip>1){D.drip=0;const p=toW(c,(random()-.5)*.5,0,engZ(c)*.8);decal(p[0],groundY(p[0],p[2],c.y+.5),p[2],0,1,0,{cell:14,s:v>2?.12+random()*.2:.5+random()*.5,dur:v>2?.4:9,a:.85})}}}
     // Steam first, then grey smoke, then black smoke and flames
-    const hot1=D&&D.acc[HOOD]>9&&engZ(c)>0;if((hp<66||hot1)&&c.mode!='wreck'){const z=engZ(c),k=hp<22?26:hp<45?16:8;if(random()<dt*k){const p=toW(c,(random()-.5)*.8,.78*FIT[c.d.fit]?.[1]||.8,z+(random()-.5)*.4);smoke(...p,c.vx*.35+(random()-.5)*.6,1.3+random()*.9,c.vz*.35+(random()-.5)*.6,hp<22?2.6:1.7,hp<22?.34:.22,{c:hp<22?cK:hp<45?cS:cSteam,a:hp<22?.6:hp<45?.42:.26,grow:hp<22?4.2:3.4})}if(hp<13&&random()<dt*22){const p=toW(c,(random()-.5)*.7,.7*(FIT[c.d.fit]?.[1]||1),z+(random()-.5)*.45);fire.add(...p,c.vx*.5+(random()-.5)*.5,1.8+random(),c.vz*.5+(random()-.5)*.5,.45,.2+random()*.16,{c:cH,grow:1.1,spin:3,a:.85})}}
+    const hot1=D&&D.acc[HOOD]>9&&engZ(c)>0;if((hp<66||hot1)&&c.mode!='wreck'){const z=engZ(c),k=hp<22?26:hp<45?16:8;if(random()<dt*k){const p=toW(c,(random()-.5)*.8,.78*FIT[c.d.fit]?.[1]||.8,z+(random()-.5)*.4);smoke(...p,c.vx*.35+(random()-.5)*.6,1.3+random()*.9,c.vz*.35+(random()-.5)*.6,hp<22?2.6:1.7,hp<22?.34:.22,{c:hp<22?cK:hp<45?cS:cSteam,a:hp<22?.6:hp<45?.42:.26,grow:hp<22?4.2:3.4})}}
     // On fire: it burns down and blows up unless it belongs to a race
     if(hp<13&&hp>0&&c.mode!='wreck'&&!RACE.on&&!c.liv){c.hp=hp-dt*1.5;if(c.hp<=0)boom(c)}}}
 // An explosion takes most of the body apart

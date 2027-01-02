@@ -4,7 +4,7 @@
 let AC,mas,fxB,ambB,vocB,duck,rev,revG,inF,inE,nb,eMix,eTone,kerbG,grvG,radioG,station=2,lastHorn=0,heartT=0;
 const SND={I:{},B:{},n:0,last:{}},LS={x:0,y:0,z:0,rx:1,rz:0,fx:0,fz:-1};
 const gn=(v,d)=>{const g=AC.createGain();g.gain.value=v;if(d)g.connect(d);return g},flt=(t,f,q,d)=>{const b=AC.createBiquadFilter();b.type=t;b.frequency.value=f;b.Q.value=q;if(d)b.connect(d);return b},osc=(t,f,g,d)=>{const o=AC.createOscillator();o.type=t;o.frequency.value=f;o.connect(g);o.start(d);return o};
-const R1=(a,b)=>a+random()*(b-a),near=(x,z,r=60)=>clamp(1-hypot(x-P.x,z-P.z)/r,0,1)**1.4,to=(p,v,k=.08)=>p.setTargetAtTime(v,AC.currentTime,k);
+const R1=(a,b)=>a+random()*(b-a),near=(x,z,r=60)=>clamp(1-hypot(x-P.x,z-P.z)/r,0,1)**1.4,to=(p,v,k=.08)=>{if(v-v===0)p.setTargetAtTime(v,AC.currentTime,k)};
 const SNF={},sndGet=n=>SNF[n]||(SNF[n]=fetch(`assets/${n}?v=${VER}`).then(r=>{if(!r.ok)throw Error(n+' '+r.status);return n.endsWith('json')?r.json():r.arrayBuffer()}).catch(e=>{delete SNF[n];throw e})),sndFetch=()=>['voice.json','voice.bin','snd.json','snd_a.mp3','snd_e.mp3','snd_b.mp3'].reduce((p,n)=>p.then(()=>sndGet(n)),Promise.resolve()).catch(()=>{});
 function audio(){if(AC){AC.resume();return}try{AC=new(window.AudioContext||webkitAudioContext)({latencyHint:'interactive'})}catch{return}
   // Everything ends in a compressor that glues the mix and a limiter that keeps explosions from clipping

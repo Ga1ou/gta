@@ -152,6 +152,7 @@ On foot, use the stick on the left to walk. Drag on the screen to look around.
 
 - 81 blocks: downtown, shopping streets, houses, a container harbour, parks and beaches
 - Streets you can look at up close: brick and plaster houses with porches, chimneys, tiled roofs and gardens, shop fronts with awnings, roller shutters, fire escapes and air conditioners, utility poles with wires, and vending machines that light up at night
+- Shop windows full of what the shop sells: bookshelves, records, flowers, fruit, cakes, shoes, glasses, washing machines, and dummies in tweed. 24 different displays with real depth behind the glass, and doors with handles, opening hours and a sign that says 營業中 (open)
 - Pavements from photographed stone, different in every block, with kerbstones, yellow tactile tiles at the crossings, gutters, drains, dirt and chewing gum. In the rain they turn dark and shine
 - Sunbeams in the haze between houses and trees, worked out from the shadow maps
 - Shadows that are sharp at your feet and grow softer the further away the thing is that casts them
@@ -219,7 +220,7 @@ Violence with guns, knives, a bat and explosions, and blood. Not suitable for yo
 - Windows are recessed into the walls in the pixel shader, with real depth, side faces and sun shadows
 - Hand-written shaders for per-object motion blur, bloom, ambient occlusion, depth of field, colour grading, the road mirror, rain on the windscreen and the 3D rooms behind every window
 - Sound is mixed live with Web Audio: position, distance, Doppler shift, walls and echo for every source. The 503 spoken lines were made beforehand with an open speech model, [Kokoro](https://github.com/hexgrad/kokoro), with pace, melody and loudness set line by line
-- About 14 MB to start. Sounds and voices (13 MB) load while you read the title screen. On a computer, another 20 MB of sharper people, house fronts, street objects and shop furniture loads during play. Songs are streamed
+- About 15 MB to start. Sounds and voices (13 MB) load while you read the title screen. On a computer, another 20 MB of sharper people, house fronts, street objects and shop furniture loads during play. Songs are streamed
 - Effects and resolution adapt to the machine, one step at a time, judged by pictures that arrive late. The pause menu can fix them at the best level
 
 ## Known limitations

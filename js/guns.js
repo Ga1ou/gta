@@ -17,7 +17,7 @@ P.gun=WPN.map((w,k)=>{if(!w)return null;const g=gunMesh(k,'a');g.matrixAutoUpdat
 // Slide, pump and magazine of the weapon in your hands. u: how far a reload is (0 when not reloading)
 function gunParts(g,k,dt,u){const p=g.pt,empty=!P.clip[k]&&!ARMS[k].melee;g.sl=max(0,(g.sl||0)-dt*(k==6?0:11));if(p.slide)p.slide.position.z=-(k==2?(empty&&!u||u>0&&u<.86?.024:min(1,g.sl*2)*.026):k==3?min(1,g.sl*2)*.05:k==6?0:0);
   if(k==4||k==6){const t=g.pm>0?1-g.pm:0;g.pm=max(0,(g.pm||0)-dt/.42);const b=t>0?ez(t/.42)*(1-ez((t-.52)/.48)):0;g.bk=b;if(p.pump)p.pump.position.z=-b*.075;if(p.slide)p.slide.position.z=-b*(k==4?.06:.075)}
-  if(k==9){const b=u>0?1-ss(.5,.78,u):0;g.rz=b*.34;p.rkt.position.set(0,0,RKZ+g.rz);p.rkt.visible=P.clip[9]>0||u>.42;return}
+  if(k==9){const b=u>0?1-ss(.5,.78,u):0;g.rz=b*.34;p.rkt.position.set(0,.112,RKZ+g.rz);p.rkt.visible=P.clip[9]>0||u>.42;return}
   if(p.mag){const d=u>0?ss(.16,.3,u)*(1-ss(.52,.68,u)):0;p.mag.position.set(0,-d*.24,-d*.05);p.mag.visible=!(u>.3&&u<.5);if(!u)g.dm=0;else if(u>.3&&!g.dm){g.dm=1;if(!mob)dropMag(g,k)}}}
 // The empty magazine falls to the ground
 function dropMag(g,k){const q=gunG(k,'a','mag'),A=q.attributes.position,I=q.index;if(!q.bc){const lo=[9,9,9],hi=[-9,-9,-9];for(let i=0;i<I.count;i++)for(let j=0;j<3;j++){const v=A.array[I.getX(i)*3+j];lo[j]=min(lo[j],v);hi[j]=max(hi[j],v)}q.bc=lo.map((v,j)=>(v+hi[j])/2);q.be=lo.map((v,j)=>max(.006,(hi[j]-v)/2))}

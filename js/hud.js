@@ -2,7 +2,7 @@
 // The pictures are the side view of the real weapon models, filled in white. The bottle is drawn leaning
 const wIcon=(()=>{const C2={},S=(k,w=220,h=88)=>{const id=k+'/'+w;if(C2[id])return C2[id];return C2[id]=canv(w,h,g=>{g.fillStyle='#fff';g.strokeStyle='#fff';g.lineWidth=1.2;g.lineJoin='round';if(!k){// a fist
       g.translate(w/2,h/2);g.scale(h/88,h/88);g.beginPath();for(let i=0;i<4;i++)g.roundRect(-31+i*15.5,-25+(i==0||i==3?3:0),14,28,6);g.roundRect(-31,-1,61,30,9);g.fill();g.globalCompositeOperation='destination-out';g.beginPath();g.roundRect(-36,2,40,3.2,2);g.fill();return}
-    const T0=[];for(const q of OWNM[k]?OWNM[k].map(n=>prG(n)):[gunG(k)]){const p=q.attributes.position,I=q.index,a=k==5?-.62:k==8?-.95:0,dz=q==prC.rkt?RKZ:0;for(let i=0;i<I.count;i+=3)T0.push([0,1,2].map(j=>{const z=p.getZ(I.getX(i+j))+dz,y=p.getY(I.getX(i+j));return[z*cos(a)-y*sin(a),z*sin(a)+y*cos(a)]}))}
+    const T0=[];for(const q of OWNM[k]?OWNM[k].map(n=>prG(n)):[gunG(k)]){const p=q.attributes.position,I=q.index,a=k==5?-.62:k==8?-.95:0,dz=q==prC.rkt?RKZ:0,dy=dz?.112:0;for(let i=0;i<I.count;i+=3)T0.push([0,1,2].map(j=>{const z=p.getZ(I.getX(i+j))+dz,y=p.getY(I.getX(i+j))+dy;return[z*cos(a)-y*sin(a),z*sin(a)+y*cos(a)]}))}
     let x0=9,x1=-9,y0=9,y1=-9;for(const t of T0)for(const[x,y]of t){x0=min(x0,x);x1=max(x1,x);y0=min(y0,y);y1=max(y1,y)}const s=min((w-16)/(x1-x0),(h-14)/(y1-y0));for(const t of T0){g.beginPath();t.forEach(([x,y],i)=>g[i?'lineTo':'moveTo'](w/2+(x-(x0+x1)/2)*s,h/2-(y-(y0+y1)/2)*s));g.closePath();g.fill();g.stroke()}})};return S})();
 const setW=n=>{if(n==P.w||SHOP.on&&SHOP.safe)return;P.w=n;P.rel=0;P.atk=null;P.combo=0;if(P.st.act?.up)P.st.act=null;clickS()};
 const WHL={on:0,sel:0,mx:0,my:0,k:0},WO=[0,1,5,2,3,4,6,9,8,7];

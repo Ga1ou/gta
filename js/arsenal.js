@@ -1,8 +1,8 @@
 // ---------- Grenades and bottles, and looking through a scope ----------
 const GREN=[],scoped=()=>P.w==6&&!!K.Aim&&!(P.rel>0)&&!P.car&&!RACE.on&&!SHOP.on&&!P.dead;P.zoom=11;P.thT=0;
 const arcI=inst(new T.SphereGeometry(.04,10,8),new T.MeshBasicMaterial({color:new T.Color(2.2,2.1,1.7),transparent:true,opacity:.85,depthWrite:false}),60,0),arcR=new T.Mesh(new T.RingGeometry(.62,.8,48).rotateX(-PI/2),new T.MeshBasicMaterial({color:new T.Color(3,1.2,.15),transparent:true,opacity:.9,depthWrite:false,side:2}));arcI.count=0;arcR.visible=false;arcR.frustumCulled=false;scene.add(arcR);
-// Where a throw starts and how fast it goes: the way you look, and a bit up
-const throwV=()=>{cam.getWorldDirection(aimV);const S=sin(yaw),C2=cos(yaw),s=P.sp*.55,v=15.5;return{p:[P.x+S*.42-C2*.16,P.y+P.gy+1.72,P.z+C2*.42+S*.16],v:[aimV.x*v+sin(P.md)*s,aimV.y*v+4.1,aimV.z*v+cos(P.md)*s]}};
+// Where a throw starts and how fast it goes: it lands on what the middle of the picture shows, as far as an arm can throw
+const throwV=()=>{cam.getWorldDirection(aimV);const S=sin(yaw),C2=cos(yaw),c=cam.position,d=[aimV.x,aimV.y,aimV.z],k=hypot(c.x-P.x,c.z-P.z)*.9+.4,o=[c.x+d[0]*k,c.y+d[1]*k,c.z+d[2]*k],h=ray(o,d,60),L=min(h.what?h.t:60,30),p=[P.x+S*.42-C2*.16,P.y+P.gy+1.72,P.z+C2*.42+S*.16],q=o.map((v,i)=>v+d[i]*L-p[i]),t=clamp(hypot(...q)/15.5,.28,1.75);return{p,v:[q[0]/t,q[1]/t+4.9*t,q[2]/t]}};
 function throwG(){if(P.thT>0||P.rlT>0||P.car||P.sw||P.clb||SHOP.on)return;const k=P.w;if(!(P.ammo[k]>0)){tipS(ARMS[k].n+'用完了，福記五金有賣');ui('no');P.cd=.4;if(P.bkW!=null){const b=P.bkW;P.bkW=null;setW(b)}return}P.thT=1e-4;P.thD=0;P.thW=k;P.cd=.85;P.st.act=null;if(AC)k==7?sfx('mgo',{v:.5,r:1.5}):rec('soft',.6);VOICE.bark('throw',P.st,P.x,P.z,0)}
 function arsenalStep(dt){
   if(P.dead||P.car||P.dn||P.ent||P.sw){P.thT=0;P.thD=0;if(P.bkW!=null){const b=P.bkW;P.bkW=null;setW(b)}}

@@ -1,7 +1,7 @@
 // ---------- Two hands on one thing ----------
 // Puts both hands on a bat and swings it: chest turn, then two-bone arms to the handle, then the wrists
 // Keys: time, handle x y z from the middle of the shoulders, bat direction x y z, chest turn, lean
-const BATK={molo:[[0,-.235,-.2,.27,.06,.985,.16,0,0]],thr:[[0,-.25,-.55,.06,-.1,.3,.9,0,0],[.27,-.36,.12,-.17,-.1,.7,-.6,-.75,-.12],[.4,-.27,.33,.02,0,.95,.1,-.25,0],[.5,-.13,.3,.4,.05,.5,.85,.3,.16],[.66,.08,-.14,.42,.2,-.4,.9,.55,.28],[1,-.25,-.55,.06,-.1,.3,.9,0,0]],rest:[[0,-.27,-.16,.12,-.1,.62,-.78,0,0]],ready:[[0,-.2,-.09,.21,-.3,.86,-.4,-.42,.05]],guard:[[0,-.2,.06,.33,.9,.42,.1,-.08,-.04]],
+const BATK={molo:[[0,-.235,-.2,.27,.06,.985,.16,0,0]],mofp:[[0,-.2,-.035,.43,.1,.97,.16,0,0]],thr:[[0,-.25,-.55,.06,-.1,.3,.9,0,0],[.27,-.36,.12,-.17,-.1,.7,-.6,-.75,-.12],[.4,-.27,.33,.02,0,.95,.1,-.25,0],[.5,-.13,.3,.4,.05,.5,.85,.3,.16],[.66,.08,-.14,.42,.2,-.4,.9,.55,.28],[1,-.25,-.55,.06,-.1,.3,.9,0,0]],rest:[[0,-.27,-.16,.12,-.1,.62,-.78,0,0]],ready:[[0,-.2,-.09,.21,-.3,.86,-.4,-.42,.05]],guard:[[0,-.2,.06,.33,.9,.42,.1,-.08,-.04]],
  side:[[0,-.2,-.09,.21,-.3,.86,-.4,-.42,.05],[.26,-.32,-.02,.02,-.25,.5,-.83,-.85,.02],[.42,-.25,-.08,.32,-.93,.1,.36,-.32,.12],[.5,.02,-.06,.47,-.12,.2,.97,.2,.17],[.6,.3,-.02,.32,.86,.28,.42,.72,.14],[.72,.34,.05,.12,.72,.5,-.48,.9,.05],[1,-.2,-.09,.21,-.3,.86,-.4,-.42,.05]],
  back:[[0,-.2,-.09,.21,-.3,.86,-.4,-.42,.05],[.28,.34,.04,.1,.6,.5,-.62,.85,.03],[.43,.28,-.05,.34,.95,.08,.3,.4,.12],[.5,.02,-.06,.47,.14,.12,.98,-.05,.17],[.6,-.3,-.02,.34,-.88,.25,.4,-.55,.14],[.74,-.34,.02,.14,-.75,.5,-.42,-.72,.05],[1,-.2,-.09,.21,-.3,.86,-.4,-.42,.05]],
  over:[[0,-.2,-.09,.21,-.3,.86,-.4,-.42,.05],[.3,-.08,.3,.02,-.05,.25,-.97,-.3,-.2],[.4,-.04,.33,.2,-.02,.95,-.2,-.12,-.1],[.5,0,.02,.5,0,.18,.98,.06,.28],[.62,.02,-.32,.42,.05,-.62,.78,.12,.5],[.78,.02,-.34,.34,.05,-.6,.79,.08,.4],[1,-.2,-.09,.21,-.3,.86,-.4,-.42,.05]],
@@ -29,7 +29,7 @@ function batPose(B,s,st,b,dt){batKey(BATK[b.k],b.t||0);const c=st.bk||(st.bk=bK.
 const flO={t:0,k:1,s:0},flD=new T.Vector3;function flailPose(B,s,st,f){const t=f.t+f.s*1.7,k=f.k;rotSub(s,1,.16*k*sin(t*4.3),.2*k*sin(t*5.2),0);rotSub(s,2,.1-.25*k+.14*k*sin(t*5.7),.32*k*sin(t*6.6+1),.12*k*sin(t*4.9));rotSub(s,5,-.25*k+.3*k*sin(t*7.1),.4*k*sin(t*5.9),0);aJ[0]=st.p[0];aJ[1]=st.p[1];aJ[2]=st.p[2];fk(B,s,aJ);
   for(const[u,x,o]of[[7,1,0],[11,-1,2.3]]){const a=t*(10.4+o*.5)+o;flD.set(x*(.6+.4*sin(a*.47)),lerp(-.75,.3,k)+.72*k*sin(a),.35+.5*k*cos(a*.83+o)).normalize();pointBone(B,s,u,u+1,flD);flD.set(x*(.1+.55*sin(a*.71+1)),lerp(-.2,.7,k)+.55*k*sin(a+.9),.45+.5*k*cos(a*.93)).normalize();pointBone(B,s,u+1,u+2,flD)}}
 // What the bat is doing: a swing, a block, ready, or resting on the shoulder
-const thrO={k:'thr',t:0,one:1},moloO={k:'molo',t:0,one:1,rad:.031},batO={k:'rest',t:0,one:1},batState=(a,g,hot)=>{const m=a&&a.m;if(m&&m.bat){batO.k=m.bat;batO.t=min(1,a.t/a.d);batO.one=0}else{batO.k=g?'guard':hot?'ready':'rest';batO.t=0;batO.one=g||hot?0:1}return batO};
+const thrO={k:'thr',t:0,one:1},moloO={k:'molo',t:0,one:1,rad:.031},mofpO={k:'mofp',t:0,one:1,rad:.031},batO={k:'rest',t:0,one:1},batState=(a,g,hot)=>{const m=a&&a.m;if(m&&m.bat){batO.k=m.bat;batO.t=min(1,a.t/a.d);batO.one=0}else{batO.k=g?'guard':hot?'ready':'rest';batO.t=0;batO.one=g||hot?0:1}return batO};
 // ---------- A gun in first person ----------
 // The gun hangs in front of the eyes (hip, sights, running, reloading, a wall ahead) and both hands go with it,
 // exactly as far apart as in the recorded pose, so reloading still looks right

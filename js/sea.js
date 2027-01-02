@@ -40,7 +40,7 @@ float wv=sin(dv*7.5+t*.85+(b.b+a.b)*5.),ln=smoothstep(1.15,.0,dv)*smoothstep(.45
 #ifdef NEAR
 vec2 fp=p+vec2(a.b,b.b)*1.5;float b1=texture2D(wT,fp/2.3+t*vec2(.01,.02)).b,b2=texture2D(wT,fp.yx/.9).b,lc=smoothstep(.62,.34,b1*.6+b2*.4);ln=0.;ed=smoothstep(.10,.012,dv);br=clamp(mix(lc,1.,smoothstep(.35,.95,fm+ed*.4)),0.,1.);ln=smoothstep(.02,.55,fm*(.55+.9*lc));br=max(br,.25);
 #endif
-float fo=clamp((ln*.9+ed)*mix(.55,1.25,br)*br,0.,1.)+smoothstep(.8,.97,hh)*smoothstep(.62,.86,c.b*.6+e.b*.4)*smoothstep(2.,7.,dv)*.55*smoothstep(420.,60.,dist);vec3 fc=min(li*1.55,vec3(.95));col=mix(col,fc*mix(.12,1.,day),clamp(fo,0.,1.)*.85);
+float fo=clamp((ln*.9+ed)*mix(.55,1.25,br)*br,0.,1.)+smoothstep(.8,.97,hh)*smoothstep(.62,.86,c.b*.6+e.b*.4)*smoothstep(2.,7.,dv)*.55*smoothstep(420.,60.,dist);vec3 fc=min(li*1.55,vec3(.95));fc=mix(vec3(.062,.074,.1)*mix(1.,.6,ov),fc,day);col=mix(col,fc,clamp(fo,0.,1.)*.85);
 col=mix(col,horC(-V),(1.-exp(-max(dist-90.,0.)*mix(.00095,.00022,smoothstep(20.,120.,cp.y))))*.94);float al=smoothstep(.0,.55,dv);gl_FragColor=vec4(col,clamp(max(al,fo),0.,1.));
 #include <tonemapping_fragment>
 #include <colorspace_fragment>

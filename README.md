@@ -90,7 +90,9 @@ To run your own copy, download the repository and serve the folder with any web 
 | `G` | Throw a hand grenade, whatever you are holding. Hold right click with the grenades in hand to see where one will land |
 | Hold `Tab` | Weapon wheel, with time slowed down |
 | `T` | Reload |
-| `C` | Change camera. In a car: close, far, driver's seat, bonnet. On foot: behind you or through your own eyes |
+| `C` | Change camera. In a car: close, far, driver's seat, bonnet, film camera. On foot: behind you or through your own eyes |
+| `V` | Film camera while driving: long lenses at the roadside, shots at the wheel, beside the car and from the air, cut together as you go. Press it again to leave |
+| `L` | Photo mode, also in the pause menu. The world stands still and you fly the camera: time of day, weather, lens, depth of field, filters and ten poses. `Enter` saves the picture |
 | `B` | Look behind while driving |
 | `N` | Change radio station |
 | `H` | Horn |
@@ -171,6 +173,7 @@ On foot, use the stick on the left to walk. Drag on the screen to look around.
 - Rain and lightning, with wet roads that mirror the city lights and grip less
 - A day and night cycle of about 27 minutes, with warm light and cool shade when the sun is low, and 7 jump ramps on the beach
 - A title screen filmed live in the city: six places at six times of day
+- A film camera for driving and a photo mode that saves pictures of up to 3840 pixels width
 
 **On the water and in the air**
 
